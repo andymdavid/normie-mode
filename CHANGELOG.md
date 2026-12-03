@@ -6,6 +6,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ### Added
 
+- Review-only maintenance V3 definitions using the catch-up model mappings, durable candidate snapshots and recommendation comparisons for no-push and reused-PR runs. Visitor feedback is deferred in favour of reliable model/data refresh.
+
 - A readable software-test audit and linked definition inventory, fewer duplicated/repeated cases, independent fixed-fixture evidence counts and separate no-build/site test commands; paid evaluations are on hold.
 
 - Nine provider-verified November model candidates, exact source aliases, refreshed Google US consumer-plan access and primary-source additions for new Claude/OpenAI availability, prepared for publication review.

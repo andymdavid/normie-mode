@@ -39,3 +39,11 @@ Budgets reserve estimated cost before each call and retain summaries after trans
 ## Remaining editorial work
 
 Review newly discovered models against provider records; decide exact routing/effort aliases and consumer access; verify all four overdue plan catalogues; inspect the refreshed verdict changes; approve the new-model evaluation cohort/budget; complete consumer citation observations where access exists. None of these is implied by a successful data download. Dependency advisories require separate triage before package updates.
+
+## Refresh reliability candidate — 3 December 2026
+
+Visitor feedback is deferred by the owner; reliable model discovery and evidence refresh take priority. Version 3 definitions use `maintenance/model-catchup` while its exact-version mappings await editorial review. The older `maintenance/evidence-loop` branch does not contain those mappings and repeatedly rejects mutable DeepSeek specifications. This source selection is for review candidates only; after approved merges, move to `main` and verify again. Do not weaken the version guard.
+
+Version 3 always records changed picks after validation, including no-push checks and reused PRs. It retains substantive candidate snapshots under the durable run report directory before deleting the isolated clone. `pushReviewBranch: false` validates and retains a candidate without opening or publishing a PR. Installed schedules are a separate operational configuration and must be read back and verified; committed definitions alone do not activate them.
+
+Scheduled launcher sessions must record the outcome, then set their own `nextAction` to `stop` before their final reply using the active Autopilot session CLI and brokered authentication. An unresolved editorial decision belongs on the task, not in an idle live session. This prompt-level closure requirement still needs runtime-enforced completion/error/timeout cleanup.
