@@ -5,7 +5,7 @@
   "url": "https://epoch.ai/benchmarks",
   "licence": "CC BY 4.0",
   "attribution": "Epoch AI, 'Capabilities & Benchmarking', https://epoch.ai/benchmarks",
-  "retrieved_at": "2026-11-20T04:29:37.725Z"
+  "retrieved_at": "2026-12-04T23:00:56.637Z"
  },
  "benchmarks": [
   {
@@ -623,231 +623,272 @@
  ],
  "index": [
   {
-   "model": "gpt-6-2-astra",
-   "source_model": "GPT-6.2 Astra",
-   "eci": 174.17,
-   "low": 170.29,
-   "high": 178.58
-  },
-  {
    "model": "claude-fable-5-2",
    "source_model": "Claude Fable 5.2",
-   "eci": 173.5,
-   "low": 170.09,
-   "high": 177.36
+   "eci": 172.87,
+   "low": 169.46,
+   "high": 176.52
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "Gemini 4 Neon",
+   "eci": 171.58,
+   "low": 168.27,
+   "high": 175.32
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "GPT-6.2 Astra",
+   "eci": 171.38,
+   "low": 168.13,
+   "high": 174.92
   },
   {
    "model": "gemini-4-carbon",
    "source_model": "Gemini 4 Carbon",
-   "eci": 169.78,
-   "low": 166.59,
-   "high": 173.31
+   "eci": 168.89,
+   "low": 166,
+   "high": 172.1
   },
   {
    "model": "gpt-6-astra",
    "source_model": "GPT-6 Astra",
-   "eci": 169.2,
-   "low": 166.33,
-   "high": 172.48
-  },
-  {
-   "model": "claude-opus-5-5",
-   "source_model": "Claude Opus 5.5",
-   "eci": 168.7,
-   "low": 165.87,
-   "high": 171.89
+   "eci": 168.87,
+   "low": 166.01,
+   "high": 171.94
   },
   {
    "model": "gpt-6-1-sol",
    "source_model": "GPT-6.1 Sol",
-   "eci": 168.63,
-   "low": 165.7,
-   "high": 171.91
+   "eci": 168.29,
+   "low": 165.52,
+   "high": 171.41
+  },
+  {
+   "model": "claude-opus-5-5",
+   "source_model": "Claude Opus 5.5",
+   "eci": 168.27,
+   "low": 165.47,
+   "high": 171.32
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "GPT-6.2 Sol",
+   "eci": 168.08,
+   "low": 165.13,
+   "high": 171.37
   },
   {
    "model": "gpt-6-1-terra",
    "source_model": "GPT-6.1 Terra",
-   "eci": 167.72,
-   "low": 164.78,
-   "high": 170.92
+   "eci": 167.13,
+   "low": 164.32,
+   "high": 170.17
   },
   {
    "model": "claude-fable-5-1",
    "source_model": "Claude Fable 5.1",
-   "eci": 167.09,
-   "low": 164.43,
-   "high": 170.11
+   "eci": 166.71,
+   "low": 164.08,
+   "high": 169.58
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "Gemini 4 Hydrogen",
+   "eci": 166.29,
+   "low": 163.51,
+   "high": 169.3
   },
   {
    "model": "claude-sonnet-5-5",
    "source_model": "Claude Sonnet 5.5",
-   "eci": 166.59,
-   "low": 163.83,
-   "high": 169.65
+   "eci": 166.15,
+   "low": 163.56,
+   "high": 168.93
   },
   {
    "model": "claude-opus-5",
    "source_model": "Claude Opus 5",
-   "eci": 164.74,
-   "low": 162.3,
-   "high": 167.66
+   "eci": 164.41,
+   "low": 161.98,
+   "high": 167.07
   },
   {
    "model": "claude-fable-5",
    "source_model": "Claude Fable 5",
-   "eci": 164.21,
-   "low": 161.78,
-   "high": 166.86
+   "eci": 163.93,
+   "low": 161.53,
+   "high": 166.54
   },
   {
    "model": "gpt-6-sol",
    "source_model": "GPT-6 Sol",
-   "eci": 163.82,
-   "low": 161.4,
-   "high": 166.57
+   "eci": 163.54,
+   "low": 161.22,
+   "high": 166.11
   },
   {
    "model": "gpt-5-6-sol",
    "source_model": "GPT-5.6 Sol",
-   "eci": 163.05,
-   "low": 160.76,
-   "high": 165.59
+   "eci": 162.79,
+   "low": 160.51,
+   "high": 165.26
   },
   {
    "model": "kimi-k3-1-pro",
    "source_model": "Kimi K3.1 Pro",
-   "eci": 161.36,
-   "low": 158.97,
-   "high": 163.9
+   "eci": 160.92,
+   "low": 158.72,
+   "high": 163.31
   },
   {
    "model": "gpt-5-5",
    "source_model": "GPT-5.5",
-   "eci": 160.19,
-   "low": 158.2,
-   "high": 162.43
+   "eci": 160.05,
+   "low": 158.01,
+   "high": 162.29
   },
   {
    "model": "claude-opus-4-8",
    "source_model": "Claude Opus 4.8",
-   "eci": 159.91,
-   "low": 157.82,
-   "high": 162.21
+   "eci": 159.71,
+   "low": 157.7,
+   "high": 161.98
   },
   {
    "model": "deepseek-v4-1-flash-1017",
    "source_model": "DeepSeek V4.1 Flash 1017",
-   "eci": 159.4,
-   "low": 157.16,
-   "high": 161.93
+   "eci": 159.23,
+   "low": 157.07,
+   "high": 161.6
   },
   {
    "model": "gemini-3-8-flash",
    "source_model": "Gemini 3.8 Flash",
-   "eci": 158.83,
-   "low": 156.86,
-   "high": 160.97
+   "eci": 158.6,
+   "low": 156.56,
+   "high": 160.85
   },
   {
    "model": "kimi-k3",
    "source_model": "Kimi K3",
-   "eci": 158.6,
-   "low": 156.63,
-   "high": 160.8
+   "eci": 158.37,
+   "low": 156.41,
+   "high": 160.48
   },
   {
    "model": "gemini-3-7-flash",
    "source_model": "Gemini 3.7 Flash",
-   "eci": 158.38,
-   "low": 156.41,
-   "high": 160.53
+   "eci": 158.21,
+   "low": 156.25,
+   "high": 160.32
   },
   {
    "model": "deepseek-v4-1-flash",
    "source_model": "DeepSeek V4.1 Flash",
-   "eci": 157,
-   "low": 155.08,
-   "high": 159.03
+   "eci": 156.86,
+   "low": 155,
+   "high": 158.87
   },
   {
    "model": "claude-sonnet-5",
    "source_model": "Claude Sonnet 5",
-   "eci": 156.9,
-   "low": 154.91,
-   "high": 159.08
+   "eci": 156.75,
+   "low": 154.74,
+   "high": 158.91
   },
   {
    "model": "gpt-5-6-luna",
    "source_model": "GPT-5.6 Luna",
-   "eci": 156.7,
+   "eci": 156.68,
    "low": 154.87,
-   "high": 158.77
+   "high": 158.64
   },
   {
    "model": "gpt-6-luna",
    "source_model": "GPT-6 Luna",
-   "eci": 156.39,
-   "low": 154.5,
-   "high": 158.47
+   "eci": 156.36,
+   "low": 154.49,
+   "high": 158.4
   },
   {
    "model": "claude-opus-4-6",
    "source_model": "Claude Opus 4.6",
-   "eci": 156.35,
-   "low": 154.59,
-   "high": 158.29
+   "eci": 156.21,
+   "low": 154.43,
+   "high": 158.1
   },
   {
    "model": "gemini-3-1-pro",
    "source_model": "Gemini 3.1 Pro",
-   "eci": 156.25,
-   "low": 154.49,
-   "high": 158.15
+   "eci": 156.11,
+   "low": 154.4,
+   "high": 157.94
   },
   {
    "model": "deepseek-v4-pro",
    "source_model": "DeepSeek V4 Pro 0813",
-   "eci": 155.96,
-   "low": 154.1,
-   "high": 157.99
+   "eci": 155.85,
+   "low": 154.01,
+   "high": 157.81
   },
   {
    "model": "gemini-3-6-flash",
    "source_model": "Gemini 3.6 Flash",
-   "eci": 155.24,
-   "low": 153.42,
-   "high": 157.18
+   "eci": 155.14,
+   "low": 153.3,
+   "high": 157.1
   },
   {
    "model": "gpt-5-2",
    "source_model": "GPT-5.2",
-   "eci": 154.52,
-   "low": 152.94,
-   "high": 156.31
+   "eci": 154.46,
+   "low": 152.85,
+   "high": 156.22
   },
   {
    "model": "kimi-k2-5",
    "source_model": "Kimi K2.5",
-   "eci": 148.8,
-   "low": 147.3,
-   "high": 150.35
+   "eci": 148.77,
+   "low": 147.23,
+   "high": 150.39
   },
   {
    "model": "gemini-3-5-flash-lite",
    "source_model": "Gemini 3.5 Flash-Lite",
-   "eci": 145.65,
-   "low": 143.98,
-   "high": 147.32
+   "eci": 145.58,
+   "low": 143.99,
+   "high": 147.18
   },
   {
    "model": "claude-haiku-4-5",
    "source_model": "Claude Haiku 4.5",
-   "eci": 142.76,
-   "low": 141.15,
-   "high": 144.34
+   "eci": 142.68,
+   "low": 140.97,
+   "high": 144.35
   }
  ],
  "results": [
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "GPQA diamond",
+   "value": 0.9621212121212122,
+   "stderr": 0.013273360634005173,
+   "evaluated_on": "2026-11-27",
+   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FD2iF9SqjZaKyP3dyi7vHDq.eval"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "GPQA diamond",
+   "value": 0.9627525252525253,
+   "stderr": 0.012868846530972452,
+   "evaluated_on": "2026-11-19",
+   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoRxFiWKdd7DmcfFkg999ph.eval"
+  },
   {
    "model": "gemini-4-hydrogen",
    "source_model": "gemini-4-hydrogen_xhigh",
@@ -1531,6 +1572,24 @@
    "evaluated_on": "2025-12-11"
   },
   {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "FrontierMath-Tiers-1-3-v2-Private",
+   "value": 0.9263157894736842,
+   "stderr": 0.015502708491824831,
+   "evaluated_on": "2026-11-27"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "FrontierMath-Tiers-1-3-v2-Private",
+   "value": 0.9122807017543859,
+   "stderr": 0.016786209858442095,
+   "evaluated_on": "2026-11-19"
+  },
+  {
    "model": "gemini-4-hydrogen",
    "source_model": "gemini-4-hydrogen_xhigh",
    "effort": "xhigh",
@@ -1839,6 +1898,24 @@
    "stderr": 0.019944477920133024,
    "evaluated_on": "2026-06-09",
    "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FE28uZiJvrPgKtawbJpoZQ8.eval"
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "FrontierMath-Tier-4-v2-Private",
+   "value": 0.9512195121951219,
+   "stderr": 0.03405912205797303,
+   "evaluated_on": "2026-11-27"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "FrontierMath-Tier-4-v2-Private",
+   "value": 0.975609756097561,
+   "stderr": 0.024390243902439025,
+   "evaluated_on": "2026-11-19"
   },
   {
    "model": "gemini-4-hydrogen",
@@ -2183,6 +2260,26 @@
    "value": 0.8691465256797583,
    "stderr": 0.007747551687214772,
    "evaluated_on": "2025-10-16"
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "OTIS Mock AIME 2024-2025",
+   "value": 1,
+   "stderr": 0,
+   "evaluated_on": "2026-11-27",
+   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FZA6kkyfAkRdACfwiGPgab8.eval"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "OTIS Mock AIME 2024-2025",
+   "value": 1,
+   "stderr": 0,
+   "evaluated_on": "2026-11-19",
+   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FYsAqrfCM6uNnSuhZn6VWg5.eval"
   },
   {
    "model": "gemini-4-hydrogen",
@@ -2776,6 +2873,26 @@
    "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FaQiAg6mt8HPHXjKcJvax2d.eval"
   },
   {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "SimpleQA Verified",
+   "value": 0.708,
+   "stderr": 0.014385511563477433,
+   "evaluated_on": "2026-11-27",
+   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FF59Jq8ubsUwmvwK7q7xUfq.eval"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "SimpleQA Verified",
+   "value": 0.752,
+   "stderr": 0.01366318713487752,
+   "evaluated_on": "2026-11-19",
+   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FoNv3qiZwkezTmFHngNKsne.eval"
+  },
+  {
    "model": "gemini-4-hydrogen",
    "source_model": "gemini-4-hydrogen_xhigh",
    "effort": "xhigh",
@@ -3125,6 +3242,26 @@
    "evaluated_on": "2026-08-10"
   },
   {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "Chess Puzzles",
+   "value": 0.78,
+   "stderr": 0.04163331998932266,
+   "evaluated_on": "2026-11-27",
+   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FDeAusSXgZktLhMLY6BisnQ.eval"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "Chess Puzzles",
+   "value": 0.83,
+   "stderr": 0.03775251680686369,
+   "evaluated_on": "2026-11-19",
+   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FfFyrzqsFMrDAqvwRpBvJga.eval"
+  },
+  {
    "model": "gemini-4-hydrogen",
    "source_model": "gemini-4-hydrogen_xhigh",
    "effort": "xhigh",
@@ -3160,6 +3297,16 @@
    "value": 0.78,
    "stderr": 0.041633319989322654,
    "evaluated_on": "2026-10-27"
+  },
+  {
+   "model": "gpt-6-1-terra",
+   "source_model": "gpt-6.1-terra_max",
+   "effort": "max",
+   "benchmark": "Chess Puzzles",
+   "value": 0.66,
+   "stderr": 0.04760952285695234,
+   "evaluated_on": "2026-10-26",
+   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FTW6X3wzd6gh9uRJ3AcPpQm.eval"
   },
   {
    "model": "deepseek-v4-1-flash-1017",
@@ -3652,6 +3799,24 @@
    "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FKSXLphjiiXtuGdqv9f7ENL.eval"
   },
   {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "EBR-bench",
+   "value": 0.6761904761904762,
+   "stderr": 0.027766437594501422,
+   "evaluated_on": "2026-11-27"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "EBR-bench",
+   "value": 0.980952380952381,
+   "stderr": 0.011664236870396099,
+   "evaluated_on": "2026-11-19"
+  },
+  {
    "model": "gemini-4-hydrogen",
    "source_model": "gemini-4-hydrogen_xhigh",
    "effort": "xhigh",
@@ -3817,6 +3982,24 @@
    "benchmark": "EBR-bench",
    "value": 0.14285714285714285,
    "evaluated_on": "2026-06-25"
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "Mystery Game Puzzles",
+   "value": 0.93,
+   "stderr": 0.02564323999762428,
+   "evaluated_on": "2026-11-27"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "Mystery Game Puzzles",
+   "value": 0.85,
+   "stderr": 0.03588702812826367,
+   "evaluated_on": "2026-11-19"
   },
   {
    "model": "gemini-4-hydrogen",
@@ -4293,6 +4476,25 @@
    "evaluated_on": "2026-07-24"
   },
   {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "MirrorCode",
+   "value": 0.7,
+   "stderr": 0.11055415967851333,
+   "evaluated_on": "2026-11-27",
+   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FAysxiyQVs8SxyfUpr6ASfJ.eval"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "MirrorCode",
+   "value": 0.6111111111111112,
+   "stderr": 0.1180380472544648,
+   "evaluated_on": "2026-11-19"
+  },
+  {
    "model": "claude-fable-5",
    "source_model": "claude-fable-5_max",
    "effort": "max",
@@ -4520,16 +4722,6 @@
    "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2Fj3QzF2QVnNghvyFneqEuiu.eval"
   },
   {
-   "model": "kimi-k3",
-   "source_model": "kimi-k3_max",
-   "effort": "max",
-   "benchmark": "MirrorCode",
-   "value": 0.5444444444444444,
-   "stderr": 0.11439589045541113,
-   "evaluated_on": "2026-09-03",
-   "source_link": "https://logs.epoch.ai/inspect-viewer/36231d6d/viewer.html?log_file=https%3A%2F%2Flogs.epoch.ai%2Finspect_ai_logs%2FbeEmcaWF8wxsWTLD5bMYxi.eval"
-  },
-  {
    "model": "gemini-3-8-flash",
    "source_model": "gemini-3.8-flash_high",
    "effort": "high",
@@ -4655,6 +4847,69 @@
    "value": 0.985
   },
   {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_max",
+   "effort": "max",
+   "benchmark": "ARC-AGI",
+   "value": 0.985
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_high",
+   "effort": "high",
+   "benchmark": "ARC-AGI",
+   "value": 0.985
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_xhigh",
+   "effort": "xhigh",
+   "benchmark": "ARC-AGI",
+   "value": 0.985
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_low",
+   "effort": "low",
+   "benchmark": "ARC-AGI",
+   "value": 0.985
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_medium",
+   "effort": "medium",
+   "benchmark": "ARC-AGI",
+   "value": 0.985
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_xhigh",
+   "effort": "xhigh",
+   "benchmark": "ARC-AGI",
+   "value": 0.985
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_high",
+   "effort": "high",
+   "benchmark": "ARC-AGI",
+   "value": 0.985
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_medium",
+   "effort": "medium",
+   "benchmark": "ARC-AGI",
+   "value": 0.985
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_low",
+   "effort": "low",
+   "benchmark": "ARC-AGI",
+   "value": 0.985
+  },
+  {
    "model": "gemini-3-1-pro",
    "source_model": "gemini-3.1-pro-preview",
    "benchmark": "ARC-AGI",
@@ -4774,9 +5029,30 @@
    "value": 0.975
   },
   {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "ARC-AGI",
+   "value": 0.975
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_high",
+   "effort": "high",
+   "benchmark": "ARC-AGI",
+   "value": 0.975
+  },
+  {
    "model": "gpt-5-6-sol",
    "source_model": "gpt-5.6-sol_high",
    "effort": "high",
+   "benchmark": "ARC-AGI",
+   "value": 0.97
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_xhigh",
+   "effort": "xhigh",
    "benchmark": "ARC-AGI",
    "value": 0.97
   },
@@ -4823,6 +5099,13 @@
    "value": 0.965
   },
   {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_high",
+   "effort": "high",
+   "benchmark": "ARC-AGI",
+   "value": 0.965
+  },
+  {
    "model": "claude-fable-5-1",
    "source_model": "claude-fable-5-1_high",
    "effort": "high",
@@ -4853,6 +5136,13 @@
   {
    "model": "gpt-6-1-sol",
    "source_model": "gpt-6.1-sol_medium",
+   "effort": "medium",
+   "benchmark": "ARC-AGI",
+   "value": 0.9550000000000001
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_medium",
    "effort": "medium",
    "benchmark": "ARC-AGI",
    "value": 0.9550000000000001
@@ -4910,6 +5200,13 @@
    "model": "claude-fable-5-2",
    "source_model": "claude-fable-5-2_low",
    "effort": "low",
+   "benchmark": "ARC-AGI",
+   "value": 0.9450000000000001
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_medium",
+   "effort": "medium",
    "benchmark": "ARC-AGI",
    "value": 0.9450000000000001
   },
@@ -5117,6 +5414,13 @@
    "value": 0.8716666666666666
   },
   {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_low",
+   "effort": "low",
+   "benchmark": "ARC-AGI",
+   "value": 0.87
+  },
+  {
    "model": "gpt-6-luna",
    "source_model": "gpt-6-luna_max",
    "effort": "max",
@@ -5172,6 +5476,13 @@
    "effort": "low",
    "benchmark": "ARC-AGI",
    "value": 0.8516666666666666
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_low",
+   "effort": "low",
+   "benchmark": "ARC-AGI",
+   "value": 0.84
   },
   {
    "model": "gpt-6-sol",
@@ -5728,11 +6039,25 @@
    "value": 0.9490000000000001
   },
   {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_unknown",
+   "effort": "unknown",
+   "benchmark": "SimpleBench",
+   "value": 0.9440000000000001
+  },
+  {
    "model": "gemini-4-carbon",
    "source_model": "gemini-4-carbon_unknown",
    "effort": "unknown",
    "benchmark": "SimpleBench",
    "value": 0.9259999999999999
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_unknown",
+   "effort": "unknown",
+   "benchmark": "SimpleBench",
+   "value": 0.917
   },
   {
    "model": "claude-opus-5-5",
@@ -5791,6 +6116,13 @@
    "source_link": "https://simple-bench.com/"
   },
   {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_unknown",
+   "effort": "unknown",
+   "benchmark": "SimpleBench",
+   "value": 0.773
+  },
+  {
    "model": "claude-sonnet-5-5",
    "source_model": "claude-sonnet-5-5_unknown",
    "effort": "unknown",
@@ -5810,6 +6142,13 @@
    "effort": "unknown",
    "benchmark": "SimpleBench",
    "value": 0.7220000000000001
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_unknown",
+   "effort": "unknown",
+   "benchmark": "SimpleBench",
+   "value": 0.6990000000000001
   },
   {
    "model": "gpt-5-5",
@@ -6428,6 +6767,20 @@
    "value": 0.8420000000000001
   },
   {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "APEX-Agents",
+   "value": 0.8290000000000001
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_high",
+   "effort": "high",
+   "benchmark": "APEX-Agents",
+   "value": 0.8270000000000001
+  },
+  {
    "model": "claude-fable-5-2",
    "source_model": "claude-fable-5-2_unknown",
    "effort": "unknown",
@@ -6456,6 +6809,13 @@
    "value": 0.735
   },
   {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_max",
+   "effort": "max",
+   "benchmark": "APEX-Agents",
+   "value": 0.7220000000000001
+  },
+  {
    "model": "deepseek-v4-1-flash-1017",
    "source_model": "deepseek-v4.1-flash-1017_max",
    "effort": "max",
@@ -6482,6 +6842,13 @@
    "effort": "unknown",
    "benchmark": "APEX-Agents",
    "value": 0.6779999999999999
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "APEX-Agents",
+   "value": 0.6659999999999999
   },
   {
    "model": "claude-opus-5",
@@ -6642,11 +7009,32 @@
    "value": 0.29300000000000004
   },
   {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_xhigh",
+   "effort": "xhigh",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.9583333333333335
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_max",
+   "effort": "max",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.9583333333333335
+  },
+  {
    "model": "gpt-6-astra",
    "source_model": "gpt-6-astra_max",
    "effort": "max",
    "benchmark": "ARC-AGI-2",
    "value": 0.9500000000000001
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_high",
+   "effort": "high",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.9458333333333333
   },
   {
    "model": "gpt-6-1-sol",
@@ -6670,6 +7058,20 @@
    "value": 0.9375
   },
   {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_medium",
+   "effort": "medium",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.9375
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_low",
+   "effort": "low",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.9375
+  },
+  {
    "model": "gpt-6-astra",
    "source_model": "gpt-6-astra_xhigh",
    "effort": "xhigh",
@@ -6680,6 +7082,13 @@
    "model": "claude-opus-5-5",
    "source_model": "claude-opus-5-5_high",
    "effort": "high",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.9333333333333333
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_medium",
+   "effort": "medium",
    "benchmark": "ARC-AGI-2",
    "value": 0.9333333333333333
   },
@@ -6701,6 +7110,13 @@
    "model": "claude-fable-5-2",
    "source_model": "claude-fable-5-2_max",
    "effort": "max",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.925
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_xhigh",
+   "effort": "xhigh",
    "benchmark": "ARC-AGI-2",
    "value": 0.925
   },
@@ -6747,6 +7163,20 @@
    "value": 0.9166666666666666
   },
   {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_low",
+   "effort": "low",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.9166666666666666
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_high",
+   "effort": "high",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.9083333333333333
+  },
+  {
    "model": "claude-opus-5",
    "source_model": "claude-opus-5_max",
    "effort": "max",
@@ -6789,6 +7219,13 @@
    "value": 0.9
   },
   {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_high",
+   "effort": "high",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.9
+  },
+  {
    "model": "gpt-6-sol",
    "source_model": "gpt-6-sol_max",
    "effort": "max",
@@ -6813,6 +7250,13 @@
    "model": "gemini-3-8-flash",
    "source_model": "gemini-3.8-flash_high",
    "effort": "high",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.8916666666666667
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_medium",
+   "effort": "medium",
    "benchmark": "ARC-AGI-2",
    "value": 0.8916666666666667
   },
@@ -6880,6 +7324,27 @@
    "value": 0.8625
   },
   {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_xhigh",
+   "effort": "xhigh",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.8583333333333333
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.8583333333333333
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_high",
+   "effort": "high",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.8583333333333333
+  },
+  {
    "model": "gpt-5-6-sol",
    "source_model": "gpt-5.6-sol_high",
    "effort": "high",
@@ -6931,6 +7396,13 @@
   {
    "model": "gemini-3-8-flash",
    "source_model": "gemini-3.8-flash_medium",
+   "effort": "medium",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.8291666666666667
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_medium",
    "effort": "medium",
    "benchmark": "ARC-AGI-2",
    "value": 0.8291666666666667
@@ -7074,6 +7546,13 @@
    "value": 0.6708
   },
   {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_low",
+   "effort": "low",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.6583333333333333
+  },
+  {
    "model": "gemini-3-7-flash",
    "source_model": "gemini-3.7-flash_medium",
    "effort": "medium",
@@ -7149,6 +7628,13 @@
    "effort": "max",
    "benchmark": "ARC-AGI-2",
    "value": 0.5930555555555556
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_low",
+   "effort": "low",
+   "benchmark": "ARC-AGI-2",
+   "value": 0.5791666666666667
   },
   {
    "model": "gpt-6-sol",
@@ -7555,6 +8041,13 @@
    "value": 0.438
   },
   {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_max",
+   "effort": "max",
+   "benchmark": "PostTrainBench",
+   "value": 0.4349
+  },
+  {
    "model": "gpt-6-astra",
    "source_model": "gpt-6-astra_max",
    "effort": "max",
@@ -7567,6 +8060,13 @@
    "effort": "high",
    "benchmark": "PostTrainBench",
    "value": 0.4098
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "PostTrainBench",
+   "value": 0.4061
   },
   {
    "model": "gpt-6-1-sol",
@@ -7631,263 +8131,137 @@
    "value": 0.1811
   },
   {
-   "model": "claude-fable-5-1",
-   "source_model": "claude-fable-5-1_max",
-   "effort": "max",
-   "benchmark": "CursorBench",
-   "value": 0.518
-  },
-  {
-   "model": "claude-fable-5-1",
-   "source_model": "claude-fable-5-1_xhigh",
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
    "effort": "xhigh",
    "benchmark": "CursorBench",
-   "value": 0.516
+   "value": 0.654
   },
   {
-   "model": "claude-fable-5-1",
-   "source_model": "claude-fable-5-1_high",
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_high",
    "effort": "high",
    "benchmark": "CursorBench",
-   "value": 0.49200000000000005
+   "value": 0.637
   },
   {
-   "model": "claude-fable-5-1",
-   "source_model": "claude-fable-5-1_medium",
-   "effort": "medium",
+   "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_high",
+   "effort": "high",
    "benchmark": "CursorBench",
-   "value": 0.46799999999999997
+   "value": 0.615
   },
   {
-   "model": "claude-opus-5",
-   "source_model": "claude-opus-5_max",
-   "effort": "max",
-   "benchmark": "CursorBench",
-   "value": 0.466
-  },
-  {
-   "model": "claude-opus-5",
-   "source_model": "claude-opus-5_xhigh",
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_xhigh",
    "effort": "xhigh",
    "benchmark": "CursorBench",
-   "value": 0.461
+   "value": 0.614
   },
   {
-   "model": "claude-fable-5-1",
-   "source_model": "claude-fable-5-1_low",
-   "effort": "low",
-   "benchmark": "CursorBench",
-   "value": 0.451
-  },
-  {
-   "model": "claude-opus-5",
-   "source_model": "claude-opus-5_high",
-   "effort": "high",
-   "benchmark": "CursorBench",
-   "value": 0.44700000000000006
-  },
-  {
-   "model": "claude-opus-5",
-   "source_model": "claude-opus-5_medium",
-   "effort": "medium",
-   "benchmark": "CursorBench",
-   "value": 0.433
-  },
-  {
-   "model": "gpt-5-6-sol",
-   "source_model": "gpt-5.6-sol_max",
+   "model": "claude-fable-5-2",
+   "source_model": "claude-fable-5-2_max",
    "effort": "max",
    "benchmark": "CursorBench",
-   "value": 0.41700000000000004
+   "value": 0.613
   },
   {
-   "model": "claude-opus-5",
-   "source_model": "claude-opus-5_low",
-   "effort": "low",
+   "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_medium",
+   "effort": "medium",
    "benchmark": "CursorBench",
-   "value": 0.40700000000000003
+   "value": 0.604
   },
   {
-   "model": "gemini-3-8-flash",
-   "source_model": "gemini-3.8-flash_high",
-   "effort": "high",
-   "benchmark": "CursorBench",
-   "value": 0.396
-  },
-  {
-   "model": "gpt-5-6-sol",
-   "source_model": "gpt-5.6-sol_xhigh",
+   "model": "claude-fable-5-2",
+   "source_model": "claude-fable-5-2_xhigh",
    "effort": "xhigh",
    "benchmark": "CursorBench",
-   "value": 0.37700000000000006
-  },
-  {
-   "model": "gemini-3-8-flash",
-   "source_model": "gemini-3.8-flash_medium",
-   "effort": "medium",
-   "benchmark": "CursorBench",
-   "value": 0.373
-  },
-  {
-   "model": "gpt-5-6-luna",
-   "source_model": "gpt-5.6-luna_max",
-   "effort": "max",
-   "benchmark": "CursorBench",
-   "value": 0.359
-  },
-  {
-   "model": "gpt-5-6-sol",
-   "source_model": "gpt-5.6-sol_high",
-   "effort": "high",
-   "benchmark": "CursorBench",
-   "value": 0.35700000000000004
-  },
-  {
-   "model": "claude-sonnet-5",
-   "source_model": "claude-sonnet-5_max",
-   "effort": "max",
-   "benchmark": "CursorBench",
-   "value": 0.341
-  },
-  {
-   "model": "gpt-5-6-luna",
-   "source_model": "gpt-5.6-luna_xhigh",
-   "effort": "xhigh",
-   "benchmark": "CursorBench",
-   "value": 0.33
-  },
-  {
-   "model": "claude-sonnet-5",
-   "source_model": "claude-sonnet-5_xhigh",
-   "effort": "xhigh",
-   "benchmark": "CursorBench",
-   "value": 0.32
-  },
-  {
-   "model": "gpt-5-6-sol",
-   "source_model": "gpt-5.6-sol_medium",
-   "effort": "medium",
-   "benchmark": "CursorBench",
-   "value": 0.311
-  },
-  {
-   "model": "claude-sonnet-5",
-   "source_model": "claude-sonnet-5_high",
-   "effort": "high",
-   "benchmark": "CursorBench",
-   "value": 0.308
-  },
-  {
-   "model": "gpt-5-6-luna",
-   "source_model": "gpt-5.6-luna_high",
-   "effort": "high",
-   "benchmark": "CursorBench",
-   "value": 0.294
-  },
-  {
-   "model": "claude-sonnet-5",
-   "source_model": "claude-sonnet-5_medium",
-   "effort": "medium",
-   "benchmark": "CursorBench",
-   "value": 0.28
-  },
-  {
-   "model": "gpt-5-6-sol",
-   "source_model": "gpt-5.6-sol_low",
-   "effort": "low",
-   "benchmark": "CursorBench",
-   "value": 0.24600000000000002
-  },
-  {
-   "model": "claude-sonnet-5",
-   "source_model": "claude-sonnet-5_low",
-   "effort": "low",
-   "benchmark": "CursorBench",
-   "value": 0.24100000000000002
-  },
-  {
-   "model": "gpt-5-6-luna",
-   "source_model": "gpt-5.6-luna_medium",
-   "effort": "medium",
-   "benchmark": "CursorBench",
-   "value": 0.222
-  },
-  {
-   "model": "gpt-5-6-luna",
-   "source_model": "gpt-5.6-luna_low",
-   "effort": "low",
-   "benchmark": "CursorBench",
-   "value": 0.16
+   "value": 0.588
   },
   {
    "model": "claude-opus-5-5",
    "source_model": "claude-opus-5-5_max",
    "effort": "max",
    "benchmark": "CursorBench",
-   "value": 0.578
+   "value": 0.5810000000000001
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_medium",
+   "effort": "medium",
+   "benchmark": "CursorBench",
+   "value": 0.5770000000000001
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_high",
+   "effort": "high",
+   "benchmark": "CursorBench",
+   "value": 0.573
   },
   {
    "model": "claude-opus-5-5",
    "source_model": "claude-opus-5-5_xhigh",
    "effort": "xhigh",
    "benchmark": "CursorBench",
-   "value": 0.56
+   "value": 0.5670000000000001
   },
   {
-   "model": "claude-sonnet-5-5",
-   "source_model": "claude-sonnet-5-5_max",
-   "effort": "max",
-   "benchmark": "CursorBench",
-   "value": 0.555
-  },
-  {
-   "model": "claude-sonnet-5-5",
-   "source_model": "claude-sonnet-5-5_xhigh",
-   "effort": "xhigh",
-   "benchmark": "CursorBench",
-   "value": 0.531
-  },
-  {
-   "model": "claude-sonnet-5-5",
-   "source_model": "claude-sonnet-5-5_high",
+   "model": "claude-fable-5-2",
+   "source_model": "claude-fable-5-2_high",
    "effort": "high",
    "benchmark": "CursorBench",
-   "value": 0.478
+   "value": 0.5650000000000001
   },
   {
-   "model": "claude-sonnet-5-5",
-   "source_model": "claude-sonnet-5-5_medium",
-   "effort": "medium",
-   "benchmark": "CursorBench",
-   "value": 0.392
-  },
-  {
-   "model": "claude-sonnet-5-5",
-   "source_model": "claude-sonnet-5-5_low",
+   "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_low",
    "effort": "low",
    "benchmark": "CursorBench",
-   "value": 0.358
+   "value": 0.55
   },
   {
    "model": "claude-opus-5-5",
    "source_model": "claude-opus-5-5_high",
    "effort": "high",
    "benchmark": "CursorBench",
-   "value": 0.56
+   "value": 0.545
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "source_model": "claude-sonnet-5-5_max",
+   "effort": "max",
+   "benchmark": "CursorBench",
+   "value": 0.544
+  },
+  {
+   "model": "claude-fable-5-2",
+   "source_model": "claude-fable-5-2_medium",
+   "effort": "medium",
+   "benchmark": "CursorBench",
+   "value": 0.542
+  },
+  {
+   "model": "claude-fable-5-2",
+   "source_model": "claude-fable-5-2_low",
+   "effort": "low",
+   "benchmark": "CursorBench",
+   "value": 0.534
   },
   {
    "model": "claude-opus-5-5",
    "source_model": "claude-opus-5-5_medium",
    "effort": "medium",
    "benchmark": "CursorBench",
-   "value": 0.525
+   "value": 0.5
   },
   {
-   "model": "claude-opus-5-5",
-   "source_model": "claude-opus-5-5_low",
-   "effort": "low",
+   "model": "claude-sonnet-5-5",
+   "source_model": "claude-sonnet-5-5_xhigh",
+   "effort": "xhigh",
    "benchmark": "CursorBench",
-   "value": 0.43700000000000006
+   "value": 0.499
   },
   {
    "model": "claude-haiku-5-5",
@@ -7897,144 +8271,116 @@
    "value": 0.484
   },
   {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_medium",
+   "effort": "medium",
+   "benchmark": "CursorBench",
+   "value": 0.46399999999999997
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_low",
+   "effort": "low",
+   "benchmark": "CursorBench",
+   "value": 0.455
+  },
+  {
    "model": "claude-haiku-5-5",
    "source_model": "claude-haiku-5-5_xhigh",
    "effort": "xhigh",
    "benchmark": "CursorBench",
-   "value": 0.443
+   "value": 0.452
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "source_model": "claude-sonnet-5-5_high",
+   "effort": "high",
+   "benchmark": "CursorBench",
+   "value": 0.438
+  },
+  {
+   "model": "claude-opus-5-5",
+   "source_model": "claude-opus-5-5_low",
+   "effort": "low",
+   "benchmark": "CursorBench",
+   "value": 0.42700000000000005
+  },
+  {
+   "model": "gpt-5-6-sol",
+   "source_model": "gpt-5.6-sol_max",
+   "effort": "max",
+   "benchmark": "CursorBench",
+   "value": 0.409
   },
   {
    "model": "claude-haiku-5-5",
    "source_model": "claude-haiku-5-5_high",
    "effort": "high",
    "benchmark": "CursorBench",
-   "value": 0.423
+   "value": 0.375
+  },
+  {
+   "model": "gpt-5-6-sol",
+   "source_model": "gpt-5.6-sol_xhigh",
+   "effort": "xhigh",
+   "benchmark": "CursorBench",
+   "value": 0.374
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "source_model": "claude-sonnet-5-5_medium",
+   "effort": "medium",
+   "benchmark": "CursorBench",
+   "value": 0.34299999999999997
   },
   {
    "model": "claude-haiku-5-5",
    "source_model": "claude-haiku-5-5_medium",
    "effort": "medium",
    "benchmark": "CursorBench",
-   "value": 0.369
+   "value": 0.342
+  },
+  {
+   "model": "gpt-5-6-sol",
+   "source_model": "gpt-5.6-sol_high",
+   "effort": "high",
+   "benchmark": "CursorBench",
+   "value": 0.332
+  },
+  {
+   "model": "claude-sonnet-5-5",
+   "source_model": "claude-sonnet-5-5_low",
+   "effort": "low",
+   "benchmark": "CursorBench",
+   "value": 0.318
+  },
+  {
+   "model": "gpt-5-6-sol",
+   "source_model": "gpt-5.6-sol_medium",
+   "effort": "medium",
+   "benchmark": "CursorBench",
+   "value": 0.287
   },
   {
    "model": "claude-haiku-5-5",
    "source_model": "claude-haiku-5-5_low",
    "effort": "low",
    "benchmark": "CursorBench",
-   "value": 0.309
-  },
-  {
-   "model": "deepseek-v4-1-flash-1017",
-   "source_model": "deepseek-v4.1-flash-1017_max",
-   "effort": "max",
-   "benchmark": "CursorBench",
-   "value": 0.47700000000000004
-  },
-  {
-   "model": "deepseek-v4-1-flash-1017",
-   "source_model": "deepseek-v4.1-flash-1017_medium",
-   "effort": "medium",
-   "benchmark": "CursorBench",
-   "value": 0.46299999999999997
-  },
-  {
-   "model": "deepseek-v4-1-flash-1017",
-   "source_model": "deepseek-v4.1-flash-1017_high",
-   "effort": "high",
-   "benchmark": "CursorBench",
-   "value": 0.456
-  },
-  {
-   "model": "deepseek-v4-1-flash-1017",
-   "source_model": "deepseek-v4.1-flash-1017_low",
-   "effort": "low",
-   "benchmark": "CursorBench",
-   "value": 0.449
-  },
-  {
-   "model": "gemini-4-carbon",
-   "source_model": "gemini-4-carbon_high",
-   "effort": "high",
-   "benchmark": "CursorBench",
-   "value": 0.604
-  },
-  {
-   "model": "gemini-4-carbon",
-   "source_model": "gemini-4-carbon_medium",
-   "effort": "medium",
-   "benchmark": "CursorBench",
-   "value": 0.601
-  },
-  {
-   "model": "claude-fable-5-2",
-   "source_model": "claude-fable-5-2_max",
-   "effort": "max",
-   "benchmark": "CursorBench",
-   "value": 0.6
-  },
-  {
-   "model": "gemini-4-carbon",
-   "source_model": "gemini-4-carbon_low",
-   "effort": "low",
-   "benchmark": "CursorBench",
-   "value": 0.5860000000000001
-  },
-  {
-   "model": "claude-fable-5-2",
-   "source_model": "claude-fable-5-2_high",
-   "effort": "high",
-   "benchmark": "CursorBench",
-   "value": 0.569
-  },
-  {
-   "model": "claude-fable-5-2",
-   "source_model": "claude-fable-5-2_xhigh",
-   "effort": "xhigh",
-   "benchmark": "CursorBench",
-   "value": 0.563
-  },
-  {
-   "model": "claude-fable-5-2",
-   "source_model": "claude-fable-5-2_medium",
-   "effort": "medium",
-   "benchmark": "CursorBench",
-   "value": 0.5479999999999999
-  },
-  {
-   "model": "claude-fable-5-2",
-   "source_model": "claude-fable-5-2_low",
-   "effort": "low",
-   "benchmark": "CursorBench",
-   "value": 0.532
-  },
-  {
-   "model": "gemini-4-hydrogen",
-   "source_model": "gemini-4-hydrogen_xhigh",
-   "effort": "xhigh",
-   "benchmark": "CursorBench",
-   "value": 0.578
-  },
-  {
-   "model": "gemini-4-hydrogen",
-   "source_model": "gemini-4-hydrogen_high",
-   "effort": "high",
-   "benchmark": "CursorBench",
-   "value": 0.543
-  },
-  {
-   "model": "gemini-4-hydrogen",
-   "source_model": "gemini-4-hydrogen_medium",
-   "effort": "medium",
-   "benchmark": "CursorBench",
-   "value": 0.467
+   "value": 0.278
   },
   {
    "model": "gemini-4-hydrogen",
    "source_model": "gemini-4-hydrogen_low",
    "effort": "low",
    "benchmark": "CursorBench",
-   "value": 0.27899999999999997
+   "value": 0.239
+  },
+  {
+   "model": "gpt-5-6-sol",
+   "source_model": "gpt-5.6-sol_low",
+   "effort": "low",
+   "benchmark": "CursorBench",
+   "value": 0.23
   },
   {
    "model": "gemini-4-carbon",
@@ -8842,6 +9188,13 @@
    "effort": "unknown",
    "benchmark": "Remote Labor Index",
    "value": 0.20829999999999999
+  },
+  {
+   "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_unknown",
+   "effort": "unknown",
+   "benchmark": "Remote Labor Index",
+   "value": 0.2
   },
   {
    "model": "claude-fable-5-1",
@@ -10414,6 +10767,125 @@
    "value": 0.6962999999999999
   },
   {
+   "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_medium",
+   "effort": "medium",
+   "benchmark": "LMCA",
+   "value": 0.6567000000000001
+  },
+  {
+   "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_low",
+   "effort": "low",
+   "benchmark": "LMCA",
+   "value": 0.6542
+  },
+  {
+   "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_unknown",
+   "effort": "unknown",
+   "benchmark": "LMCA",
+   "value": 0.6479
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_high",
+   "effort": "high",
+   "benchmark": "LMCA",
+   "value": 0.6654000000000001
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "LMCA",
+   "value": 0.6646
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_medium",
+   "effort": "medium",
+   "benchmark": "LMCA",
+   "value": 0.655
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_low",
+   "effort": "low",
+   "benchmark": "LMCA",
+   "value": 0.6292
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_max",
+   "effort": "max",
+   "benchmark": "LMCA",
+   "value": 0.6209
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_xhigh",
+   "effort": "xhigh",
+   "benchmark": "LMCA",
+   "value": 0.6165
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_high",
+   "effort": "high",
+   "benchmark": "LMCA",
+   "value": 0.6154999999999999
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_high",
+   "effort": "high",
+   "benchmark": "LMCA",
+   "value": 0.5939
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_low",
+   "effort": "low",
+   "benchmark": "LMCA",
+   "value": 0.6017
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_xhigh",
+   "effort": "xhigh",
+   "benchmark": "LMCA",
+   "value": 0.5832
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_medium",
+   "effort": "medium",
+   "benchmark": "LMCA",
+   "value": 0.6027
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_medium",
+   "effort": "medium",
+   "benchmark": "LMCA",
+   "value": 0.5804
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "LMCA",
+   "value": 0.5704
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_low",
+   "effort": "low",
+   "benchmark": "LMCA",
+   "value": 0.5323
+  },
+  {
    "model": "claude-opus-5",
    "source_model": "claude-opus-5_max",
    "effort": "max",
@@ -10982,12 +11454,158 @@
   },
   {
    "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_medium",
+   "effort": "medium",
+   "benchmark": "DTBench",
+   "value": 0.9839
+  },
+  {
+   "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_low",
+   "effort": "low",
+   "benchmark": "DTBench",
+   "value": 0.976
+  },
+  {
+   "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_unknown",
+   "effort": "unknown",
+   "benchmark": "DTBench",
+   "value": 0.9812000000000001
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_high",
+   "effort": "high",
+   "benchmark": "DTBench",
+   "value": 0.9919
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "DTBench",
+   "value": 0.9919
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_medium",
+   "effort": "medium",
+   "benchmark": "DTBench",
+   "value": 0.9893000000000001
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_low",
+   "effort": "low",
+   "benchmark": "DTBench",
+   "value": 0.9867
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_max",
+   "effort": "max",
+   "benchmark": "DTBench",
+   "value": 0.9733
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_xhigh",
+   "effort": "xhigh",
+   "benchmark": "DTBench",
+   "value": 0.976
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_high",
+   "effort": "high",
+   "benchmark": "DTBench",
+   "value": 0.976
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_high",
+   "effort": "high",
+   "benchmark": "DTBench",
+   "value": 0.9920000000000001
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_low",
+   "effort": "low",
+   "benchmark": "DTBench",
+   "value": 0.968
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_xhigh",
+   "effort": "xhigh",
+   "benchmark": "DTBench",
+   "value": 0.9893000000000001
+  },
+  {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_medium",
+   "effort": "medium",
+   "benchmark": "DTBench",
+   "value": 0.9627
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_medium",
+   "effort": "medium",
+   "benchmark": "DTBench",
+   "value": 0.9867
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "DTBench",
+   "value": 0.9733
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_low",
+   "effort": "low",
+   "benchmark": "DTBench",
+   "value": 0.976
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "FrontierMath-Erdos",
+   "value": 0.07352941176470588,
+   "stderr": 0.03188665499421401,
+   "evaluated_on": "2026-11-20"
+  },
+  {
+   "model": "gemini-4-hydrogen",
+   "source_model": "gemini-4-hydrogen_xhigh",
+   "effort": "xhigh",
+   "benchmark": "FrontierMath-Erdos",
+   "value": 0.029411764705882353,
+   "stderr": 0.020641471370515793,
+   "evaluated_on": "2026-11-19"
+  },
+  {
+   "model": "gemini-4-carbon",
    "source_model": "gemini-4-carbon_high",
    "effort": "high",
    "benchmark": "FrontierMath-Erdos",
    "value": 0.0294,
    "stderr": 0.0206,
    "evaluated_on": "2026-11-07"
+  },
+  {
+   "model": "claude-fable-5-2",
+   "source_model": "claude-fable-5-2_max",
+   "effort": "max",
+   "benchmark": "FrontierMath-Erdos",
+   "value": 0.029411764705882353,
+   "stderr": 0.020641471370515793,
+   "evaluated_on": "2026-11-06"
   },
   {
    "model": "gpt-6-2-astra",
@@ -11105,6 +11723,24 @@
    "value": 0,
    "stderr": 0,
    "evaluated_on": "2026-08-28"
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "Furniture Assembly",
+   "value": 0.9083333333333333,
+   "stderr": 0.03661462665551036,
+   "evaluated_on": "2026-11-27"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "Furniture Assembly",
+   "value": 0.8916666666666667,
+   "stderr": 0.03958054554560084,
+   "evaluated_on": "2026-11-19"
   },
   {
    "model": "gemini-4-hydrogen",
@@ -11362,6 +11998,13 @@
    "effort": "max",
    "benchmark": "FrontierSWE",
    "value": 0.6550757455882352
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_unknown",
+   "effort": "unknown",
+   "benchmark": "FrontierSWE",
+   "value": 0.624277823529412
   },
   {
    "model": "claude-opus-5-5",
@@ -12354,6 +12997,20 @@
    "value": 0.5661605206073753
   },
   {
+   "model": "gpt-6-2-astra",
+   "source_model": "gpt-6.2-astra_unknown",
+   "effort": "unknown",
+   "benchmark": "Blueprint-Bench 2",
+   "value": 0.6138828633405639
+  },
+  {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_unknown",
+   "effort": "unknown",
+   "benchmark": "Blueprint-Bench 2",
+   "value": 0.5704989154013016
+  },
+  {
    "model": "claude-opus-4-6",
    "source_model": "claude-opus-4-6_high",
    "effort": "high",
@@ -12501,13 +13158,40 @@
    "value": 0.6528043343073593
   },
   {
+   "model": "gpt-6-2-sol",
+   "source_model": "gpt-6.2-sol_max",
+   "effort": "max",
+   "benchmark": "SpireClimb",
+   "value": 0.19833333333333333,
+   "stderr": 0.034660974637534946,
+   "evaluated_on": "2026-11-27"
+  },
+  {
+   "model": "gemini-4-neon",
+   "source_model": "gemini-4-neon_xhigh",
+   "effort": "xhigh",
+   "benchmark": "SpireClimb",
+   "value": 0.5116666666666667,
+   "stderr": 0.04361868239482527,
+   "evaluated_on": "2026-11-23"
+  },
+  {
    "model": "gemini-4-hydrogen",
    "source_model": "gemini-4-hydrogen_xhigh",
    "effort": "xhigh",
    "benchmark": "SpireClimb",
-   "value": 0.07666666666666667,
-   "stderr": 0.02349311607203183,
-   "evaluated_on": "2026-11-13"
+   "value": 0.135,
+   "stderr": 0.02995014180341877,
+   "evaluated_on": "2026-11-22"
+  },
+  {
+   "model": "gemini-4-carbon",
+   "source_model": "gemini-4-carbon_high",
+   "effort": "high",
+   "benchmark": "SpireClimb",
+   "value": 0.31166666666666665,
+   "stderr": 0.039810575426814904,
+   "evaluated_on": "2026-11-20"
   },
   {
    "model": "gpt-6-2-astra",
