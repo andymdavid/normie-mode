@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { parse as parseCsv } from 'csv-parse/sync';
 import { unzipSync, strFromU8 } from 'fflate';
 import { parquetReadObjects } from 'hyparquet';
+import { aliasMap, identityKey, publishSnapshots } from './import-guards';
 import { loadGraph } from '../src/lib/graph';
 import {
   DATA_DIR,
@@ -20,10 +21,8 @@ import {
 
 const CACHE = join(process.cwd(), '.cache');
 const OFFLINE = process.argv.includes('--offline');
-const TRACKED_ORGS = /anthropic|openai|google|deepseek|moonshot/i;
+const discovery: any = {checkedAt:new Date().toISOString(),sources:[],observations:[]};
 const EFFORTS = new Set(['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'unknown']);
-const now = new Date();
-const daysAgo = (n: number) => new Date(now.getTime() - n * 86_400_000).toISOString().slice(0, 10);
 
 const g = loadGraph();
 const models = [...g.models.values()];
@@ -35,7 +34,8 @@ const reverse = (pick: (m: (typeof models)[number]) => string[]) => {
 const epochIds = reverse((m) => m.source_ids.epoch);
 const epochIndexIds = reverse((m) => (m.source_ids.epoch_index ? [m.source_ids.epoch_index] : []));
 const modelsDevIds = reverse((m) => (m.source_ids.modelsdev ? [m.source_ids.modelsdev] : []));
-const arenaIds = reverse((m) => m.source_ids.lmarena);
+const arenaIds = aliasMap(models.flatMap((m) => m.source_ids.lmarena.map((alias): [string, string] => [alias, m.id])));
+const snapshots = new Map<string, unknown>();
 
 const report: string[] = [];
 
@@ -43,7 +43,7 @@ async function fetchCached(url: string, file: string): Promise<Buffer> {
   mkdirSync(CACHE, { recursive: true });
   const path = join(CACHE, file);
   if (OFFLINE && existsSync(path)) return readFileSync(path);
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(60_000) });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   const buf = Buffer.from(await res.arrayBuffer());
   writeFileSync(path, buf);
@@ -55,7 +55,7 @@ const retrievedAt = (file: string) => statSync(join(CACHE, file)).mtime.toISOStr
 
 function write(name: string, data: unknown) {
   mkdirSync(DATA_DIR, { recursive: true });
-  writeFileSync(join(DATA_DIR, `${name}.json`), `${JSON.stringify(data, null, 1)}\n`);
+  snapshots.set(name, data);
 }
 
 const num = (v: unknown) => (v === '' || v === undefined || v === null ? undefined : Number(v));
@@ -108,8 +108,7 @@ async function importEpoch() {
       const slug = EFFORTS.has(suffix) ? raw.slice(0, cut) : raw;
       const model = epochIds.get(slug);
       if (!model) {
-        const org = row.Organization ?? '';
-        if (TRACKED_ORGS.test(org) && (row['Release date'] ?? '') >= daysAgo(90)) unmapped.set(slug, row['Release date']);
+        unmapped.set(slug, row['Release date']);
         continue;
       }
       results.push({
@@ -129,7 +128,7 @@ async function importEpoch() {
   for (const row of csv('eci_scores.csv')) {
     const model = epochIndexIds.get(row.Model);
     if (model) index.push({ model, source_model: row.Model, eci: Number(row.eci), low: Number(row.eci_ci_low), high: Number(row.eci_ci_high) });
-    else if (TRACKED_ORGS.test(row.Organization ?? '') && (row.date ?? '') >= daysAgo(90)) unmapped.set(`index: ${row.Model}`, row.date);
+    else unmapped.set(`index: ${row.Model}`, row.date);
   }
 
   const snapshot: EpochSnapshot = {
@@ -148,7 +147,7 @@ async function importEpoch() {
   write('epoch', snapshot);
   report.push(`Epoch: ${results.length} results across ${benchmarks.length} benchmarks, ${index.length} index scores.`);
   if (skipped.length) report.push(`  Skipped (no score file in metadata): ${skipped.join(', ')}`);
-  for (const [slug, date] of unmapped) report.push(`  Unmapped recent model: ${slug} (${date})`);
+  for (const [slug, date] of unmapped) discovery.observations.push({id:`epoch/${slug}`,name:slug,releasedOn:date,source:'https://epoch.ai/benchmarks'});
 }
 
 async function importModelsDev() {
@@ -160,10 +159,6 @@ async function importModelsDev() {
       const key = `${provider}/${id}`;
       const model = modelsDevIds.get(key);
       if (!model) {
-        const textModel = (m.modalities?.output ?? []).includes('text') && !/image|tts|live|audio|embed/i.test(id);
-        if (/^(anthropic|openai|google|deepseek|moonshotai)$/.test(provider) && textModel && (m.release_date ?? '') >= daysAgo(45)) {
-          report.push(`  Unmapped recent models.dev model: ${key} (${m.release_date})`);
-        }
         continue;
       }
       seen.add(model);
@@ -182,6 +177,16 @@ async function importModelsDev() {
         open_weights: m.open_weights,
         knowledge: m.knowledge,
       });
+    }
+  }
+  // Preserve accepted historical specs when a mutable API alias moves to a dated successor.
+  const priorPath = join(DATA_DIR, 'modelsdev.json');
+  if (existsSync(priorPath)) {
+    const prior = JSON.parse(readFileSync(priorPath, 'utf8')) as ModelsDevSnapshot;
+    for (const entry of prior.models) {
+      const model = g.models.get(entry.model);
+      if (model?.lifecycle === 'superseded' && !out.some(row => row.model === entry.model))
+        out.push({ ...entry, archived_retrieved_at: entry.archived_retrieved_at ?? prior.meta.retrieved_at });
     }
   }
   const snapshot: ModelsDevSnapshot = {
@@ -210,10 +215,10 @@ async function importArena() {
   let asOf = '';
   for (const r of rows) {
     asOf = r.leaderboard_publish_date ?? asOf;
-    const model = arenaIds.get(r.model_name);
+    const model = arenaIds.get(identityKey(r.model_name));
     if (!model) {
-      if (r.category === 'overall' && TRACKED_ORGS.test(r.organization ?? '') && Number(r.rank) <= 60) {
-        report.push(`  Unmapped LMArena model: ${r.model_name} (rank ${r.rank})`);
+      if (r.category === 'overall' && Number(r.rank) <= 60) {
+        discovery.observations.push({id:`lmarena/${r.model_name}`,name:r.model_name,source:'https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset',organization:r.organization,rank:Number(r.rank)});
       }
       continue;
     }
@@ -248,9 +253,19 @@ async function importArena() {
 for (const [name, run] of [['Epoch', importEpoch], ['models.dev', importModelsDev], ['LMArena', importArena]] as const) {
   try {
     await run();
+    discovery.sources.push({source:name==='Epoch'?'epoch':name==='LMArena'?'lmarena':'modelsdev',checkedAt:retrievedAt(name==='Epoch'?'epoch.zip':name==='LMArena'?'lmarena-text.parquet':'modelsdev.json'),status:'ok'});
   } catch (e) {
+    discovery.sources.push({source:name==='Epoch'?'epoch':name==='LMArena'?'lmarena':'modelsdev',checkedAt:discovery.checkedAt,status:'error',error:(e as Error).message});
     report.push(`${name} FAILED: ${(e as Error).message}`);
     process.exitCode = 1;
   }
 }
+if (!process.exitCode) {
+  try { publishSnapshots(DATA_DIR, snapshots); }
+  catch (error) { report.push(`Batch rejected: ${(error as Error).message}`); process.exitCode = 1; }
+} else report.push('Batch rejected: no accepted snapshots changed.');
+const reportDirectory=process.env.NORMIE_REPORT_DIR??join(process.cwd(),'.maintenance');
+mkdirSync(reportDirectory,{recursive:true});
+writeFileSync(join(reportDirectory,'import-discoveries.json'),JSON.stringify(discovery,null,2)+'\n');
+report.push(`Unmapped source observations: ${discovery.observations.length}; saved to ${join(reportDirectory,'import-discoveries.json')}`);
 console.log(report.join('\n'));

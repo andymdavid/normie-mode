@@ -1,9 +1,12 @@
 id: google-gemini-4-argon
-title: "Gemini 4 Argon: our next era of frontier intelligence"
+title: "Google: Gemini 4 Argon public availability"
 publisher: Google
-url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
+url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/
 kind: provider-report
 evidence_class: provider-reported
-published_on: 2026-09-30
-retrieved_on: 2026-10-12
-notes: Google says Argon is limited to trusted testers and will roll out more broadly later; it is not yet a consumer-plan mapping.
+published_on: 2026-10-13
+retrieved_on: 2026-12-08
+notes: Google confirms public API availability on 13 October. The current
+  subscription page does not explicitly name Argon, so this release adds no
+  inferred consumer-plan mapping. Exact Epoch and LMArena configurations
+  are retained separately from provider launch claims.

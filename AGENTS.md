@@ -25,7 +25,7 @@ Also read, when relevant: `docs/evals/README.md` before designing, running or pu
 - Do not present a recommendation that cannot explain why it exists and what still needs checking.
 - Do not invent unresolved product decisions. Record them in the decision section of `docs/IMPLEMENTATION_PLAN.md` and continue only where the decision does not materially affect the work.
 - Prefer a complete, credible vertical slice over broad but shallow coverage.
-- Human editorial review remains required for publishing and recommendation changes until a later decision explicitly changes this.
+- D-045 delegates routine source-backed model/data releases and deterministic pick updates under the accepted methodology to Lara after independent review and live verification. Human editorial review remains required for new generated advice/reports and material methodology changes.
 
 ## Plan discipline
 
@@ -50,7 +50,7 @@ After meaningful work:
 - Preserve unrelated user changes.
 - Keep schema changes reversible while the product model is still being validated.
 - Treat evidence and recommendation history as append-oriented records; do not silently overwrite provenance.
-- Never publish generated editorial content or automatically change public recommendations without an accepted decision authorising it.
+- Follow D-045 for independently reviewed routine releases. Never publish generated editorial content, change methodology or approve paid runs without their separate human authorisation.
 
 ## Our own tests
 
