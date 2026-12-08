@@ -4,7 +4,13 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+### Research
+
+- Research material is stored locally under gitignored `.research/`; no public-site changes.
+
 ### Added
+
+- Branch-only discovery experiment: bounded source intake and agent work packets, versioned evidence and examples, use-case consolidation, draft/hold proposals, replay-safe persistence and a standalone private rows/grid review with collections, case detail and local saves.
 
 - A consolidated release of ten provider-verified model additions including Gemini 4 Argon, current accepted-source snapshots and explicit separation of routine release checks from human review of new editorial advice.
 

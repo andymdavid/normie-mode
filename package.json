@@ -22,7 +22,8 @@
     "maintenance": "tsx scripts/maintenance.ts",
     "impact": "tsx scripts/impact.ts",
     "verify": "npm run check && npm run build && npm test && npm run test:site && tsx scripts/seo-audit.ts",
-    "test:site": "vitest run scripts/indexability-review.test.ts"
+    "test:site": "vitest run scripts/indexability-review.test.ts",
+    "discovery": "tsx scripts/discovery/cli.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

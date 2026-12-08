@@ -1,0 +1,64 @@
+{
+  "id": "synthetic-demo",
+  "observedAt": "2026-12-08T11:00:00.000Z",
+  "sources": [
+    {
+      "id": "synthetic-source",
+      "url": "https://example.org/synthetic-account",
+      "title": "Synthetic fixture account",
+      "author": "Fixture author",
+      "publishedAt": null,
+      "retrievedAt": "2026-12-08T11:00:00.000Z",
+      "text": "This is fictional test data. A reminder draft needed correction.",
+      "transport": "http",
+      "origin": "synthetic-origin",
+      "kind": "first-person"
+    }
+  ],
+  "cases": [
+    {
+      "id": "synthetic-case",
+      "revision": 1,
+      "aiRole": "unclear",
+      "cost": null,
+      "setupMinutes": null,
+      "artifact": null,
+      "outcome": "mixed",
+      "effort": "chat",
+      "steps": [
+        "Inspect the synthetic draft."
+      ],
+      "limitations": [
+        "This example is entirely synthetic."
+      ],
+      "review": {
+        "assessor": "Fixture editor",
+        "assessedAt": "2026-12-08T11:00:00.000Z",
+        "sourceFit": "adequate",
+        "note": "Synthetic input for local verification only.",
+        "suggestedTreatment": "case"
+      },
+      "useCase": "synthetic-reminder",
+      "intent": "Prepare a reminder draft",
+      "audience": "small-business",
+      "title": "Synthetic demo: prepare a reminder",
+      "summary": "Fictional data for exercising the experiment; not a real AI result.",
+      "context": "A fictional recurring task.",
+      "mechanism": "A fictional tool prepares a draft.",
+      "result": "This synthetic source reports a correction was needed.",
+      "tools": [
+        "Synthetic tool"
+      ],
+      "requirements": [
+        "Fictional input"
+      ],
+      "evidence": [
+        {
+          "sourceId": "synthetic-source",
+          "anchor": "A reminder draft needed correction",
+          "supports": "A fictional mixed result."
+        }
+      ]
+    }
+  ]
+}

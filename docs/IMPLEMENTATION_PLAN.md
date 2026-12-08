@@ -788,3 +788,21 @@ The owner requested fixes to the daily check after identifying live-versus-draft
 Operator direction: “If these are just staying on branches and waiting for me to review them we'll never get these live” (Flight Deck message 66752d94-8a61-405b-9fb8-ef91c413aa2b). Lara owns the technical review, consolidation, merge, release and live verification of routine maintenance and source-backed model/data corrections. This includes deterministic score/pick changes under the existing accepted methodology after reviewing exact identities, provenance, coverage, access and the comparison with the deployed baseline. The operator need not inspect each code PR. Uncertain identities/access are withheld individually and reported with a specific unresolved decision.
 
 This supersedes D-017's owner checkpoint for those routine releases only. New generated editorial advice/reports, material scoring/methodology changes and paid evaluations retain their separate human gates. Never set Andy as a reviewer of work he has not reviewed, publish draft recommendation records, transfer scores to a successor, or infer a subscription mapping. Collection alone is not release approval: an agent must review the candidate and verify the live result. No managed Wingman host restart is authorised.
+
+### N-017 — Use-case discovery and editorial research
+
+- Status: `done` (reference research only; product design and implementation remain open).
+- Dependencies: D-022 for visual continuity; owner direction in Flight Deck messages 9ab88fa0-b5f9-476f-9187-410a45af1e60 and 8435befa-362c-465c-9cde-a43bb2de2127.
+- Acceptance: recover the original competitor list; examine all six competitors and five broader references; distinguish observations from proposals; identify consequences for content, navigation and automation; keep all work on a separate branch.
+- Verification: public source review and six desktop visual inspections; findings and access limitations recorded in local gitignored `.research/use-case-references-2026-12-08.md`. Documentation links and diff checked. No application changes or public publication.
+- Branch: `research/use-case-discovery-20261208`.
+
+### N-018 — Discovery-to-content branch experiment
+
+- Status: `done` (local experiment only; autonomous operation and site integration remain unapproved/unimplemented).
+- Dependencies: N-017; owner instruction b3039ac0-9eaa-4865-9926-f55661463ddc. Task `cebe8459-b1e3-4ffd-bda7-56422a58d2cf` in originating thread.
+- Acceptance: reproducible source intake and evidence contract; persistent source/example/use-case identity and history; repeated-run and adverse-case assessment; real everyday-life/small-business batch; private rows/grid, collections and detail preview; explicit editorial workload and limitations.
+- Constraints: `.research/` holds research, batches, receipts and generated previews; reusable code and synthetic fixtures tracked. No public-site integration, publication, paid calls or restart.
+- Validation: focused state/provenance/publication tests, existing validate/check/build and desktop/mobile preview checks.
+
+N-018 handoff (2026-12-08): implemented under `feature/discovery-experiment-20261208`; reusable CLI, evidence contracts, synthetic tests and private renderer are tracked. Inputs, captures, assessments and rendered outputs remain in ignored `.research/`. Existing content validation, Astro checks/build, full tests and scoped discovery TypeScript checks passed; desktop/mobile review passed. Semantic extraction and writing are agent-operated, not an unattended service. No live-site, public voting or deployment changes. See [experiment operations](discovery/README.md).

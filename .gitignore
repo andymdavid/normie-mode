@@ -9,3 +9,7 @@ evals/*/results/*-mock/
 # Unreviewed paid/mock results never enter the public result tree.
 evals/.quarantine/
 .maintenance/
+
+# Local research and investigation material.
+.research/
+docs/research/
