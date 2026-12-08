@@ -1,5 +1,7 @@
 # Discovery-to-content experiment (N-018)
 
+**Review status:** the owner rejected the initial visual prototype on 8 December 2026. Its rows/grid rendering is not an accepted design. Source/state processing and synthetic checks remain useful experimental work; visual quality and recipient-access acceptance remain open.
+
 Branch-only prototype. It does not import content into the public site, rank models, publish advice, install a schedule or invoke a paid model. Research, input batches, captured pages, generated drafts and assessments live under gitignored `.research/`. Existing comparison schemas and publication decisions remain unchanged.
 
 ## Run

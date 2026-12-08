@@ -799,10 +799,12 @@ This supersedes D-017's owner checkpoint for those routine releases only. New ge
 
 ### N-018 — Discovery-to-content branch experiment
 
-- Status: `done` (local experiment only; autonomous operation and site integration remain unapproved/unimplemented).
+- Status: `in_progress` (source/state experiment implemented; visual review and recipient access failed and are reopened).
 - Dependencies: N-017; owner instruction b3039ac0-9eaa-4865-9926-f55661463ddc. Task `cebe8459-b1e3-4ffd-bda7-56422a58d2cf` in originating thread.
 - Acceptance: reproducible source intake and evidence contract; persistent source/example/use-case identity and history; repeated-run and adverse-case assessment; real everyday-life/small-business batch; private rows/grid, collections and detail preview; explicit editorial workload and limitations.
 - Constraints: `.research/` holds research, batches, receipts and generated previews; reusable code and synthetic fixtures tracked. No public-site integration, publication, paid calls or restart.
 - Validation: focused state/provenance/publication tests, existing validate/check/build and desktop/mobile preview checks.
 
 N-018 handoff (2026-12-08): implemented under `feature/discovery-experiment-20261208`; reusable CLI, evidence contracts, synthetic tests and private renderer are tracked. Inputs, captures, assessments and rendered outputs remain in ignored `.research/`. Existing content validation, Astro checks/build, full tests and scoped discovery TypeScript checks passed; desktop/mobile review passed. Semantic extraction and writing are agent-operated, not an unattended service. No live-site, public voting or deployment changes. See [experiment operations](discovery/README.md).
+
+N-018 owner review (2026-12-08, message 68c38e4d-1e12-456f-9e3f-92adc0ff4396): both visual treatments rejected. The supplied references were not adequately reflected in the composition, hierarchy or interactions. Draft-release delivery still returns 404 to the recipient. Previous automated checks do not establish visual acceptance or recipient access. The existing renderer is a rejected experiment, not an accepted design. Rework and accessible review remain required before N-018 can close.
