@@ -6,6 +6,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ### Added
 
+- Daily discovery reports live and unpublished model coverage separately, watches additional model makers and preserves benchmark-source discoveries for review. Freshness and collection success are reported separately; repeat refreshes update one review per baseline.
+
 - Review-only maintenance V3 definitions using the catch-up model mappings, durable candidate snapshots and recommendation comparisons for no-push and reused-PR runs. Visitor feedback is deferred in favour of reliable model/data refresh.
 
 - A readable software-test audit and linked definition inventory, fewer duplicated/repeated cases, independent fixed-fixture evidence counts and separate no-build/site test commands; paid evaluations are on hold.

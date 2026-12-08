@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { loadGraph } from '../src/lib/graph';
 import { demandByIntent } from '../src/lib/demand';
+import { discover, liveModelIds, CATALOGUE_URL } from './model-discovery';
 const mode = process.argv[2] ?? 'daily';
 if (!['daily','weekly','monthly'].includes(mode)) throw new Error('Choose daily, weekly or monthly');
 const directory = resolve(process.env.NORMIE_REPORT_DIR ?? '.maintenance');
@@ -12,7 +13,7 @@ mkdirSync(directory, {recursive:true});
 const statePath = join(directory,'state.json');
 const state: any = existsSync(statePath) ? JSON.parse(readFileSync(statePath,'utf8')) : { candidates:{}, pageHashes:{} };
 state.candidates ??= {}; state.pageHashes ??= {};
-const report: any = { mode, checkedAt:new Date().toISOString(), health:[], findings:[], candidates:[], checks:[], publicationBlocked:true };
+const report: any = { mode, checkedAt:new Date().toISOString(), health:[], findings:[], candidates:[], checks:[], publicationBlocked:true, coverageComplete:false };
 const g = loadGraph();
 const age = (date:string) => Math.floor((Date.now()-Date.parse(date))/86400000);
 const hash = (value:any) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -32,34 +33,38 @@ try {
       report.health.push({path,ok:true});
     } catch(e) { report.health.push({path,ok:false,error:(e as Error).message}); }
   }
+  report.sourceFreshness=[];
   for(const name of ['epoch','modelsdev','lmarena']) {
     const d=JSON.parse(readFileSync(`data/${name}.json`,'utf8'));
+    report.sourceFreshness.push({source:name,retrievedAt:d.meta.retrieved_at,asOf:d.meta.as_of??null,fresh:age(d.meta.retrieved_at)<=7&&(!d.meta.as_of||age(d.meta.as_of)<=14)});
     if(age(d.meta.retrieved_at)>7) report.findings.push(`${name} accepted snapshot is ${age(d.meta.retrieved_at)} days old`);
     if(d.meta.as_of&&age(d.meta.as_of)>14) report.findings.push(`${name} underlying data is ${age(d.meta.as_of)} days old`);
   }
-  const catalogue:any=await (await get('https://models.dev/api.json')).json();
-  const acceptedDate=JSON.parse(readFileSync('data/epoch.json','utf8')).meta.retrieved_at.slice(0,10);
-  state.discoverySince ??= [acceptedDate,new Date(Date.now()-90*86400000).toISOString().slice(0,10)].sort()[0];
-  const baselineDate=state.discoverySince;
-  const mapped = new Set([...g.models.values()].map(m=>m.source_ids.modelsdev));
-  report.mappingDrift=[];
-  for(const [provider,p] of Object.entries<any>(catalogue)) {
-    if(!['anthropic','openai','google','deepseek','moonshotai'].includes(provider)) continue;
-    for(const [id,m] of Object.entries<any>(p.models??{})) {
-      const key=`${provider}/${id}`;
-      if(mapped.has(key)) {
-        const canonical=[...g.models.values()].find(model=>model.source_ids.modelsdev===key)!;
-        if(canonical.released_on && m.release_date && canonical.released_on!==m.release_date) report.mappingDrift.push({source:key,canonical:canonical.id,recordedRelease:canonical.released_on,sourceRelease:m.release_date,action:'Verify exact identity; do not transfer new evidence to the predecessor'});
-        continue;
-      }
-      if(!(m.modalities?.output??[]).includes('text')||/image|tts|live|audio|embed/i.test(id)) continue;
-      // Persist unresolved discoveries without a rolling-window expiry. No automatic canonical mapping.
-      if(!state.candidates[key] && (m.release_date??'')<baselineDate) continue;
-      const old=state.candidates[key];
-      state.candidates[key]={...old,id:key,name:m.name,releasedOn:m.release_date,firstSeen:old?.firstSeen??report.checkedAt,lastSeen:report.checkedAt,status:old?.status??'needs-provider-verification',source:'https://models.dev/api.json'};
-    }
-  }
-  for(const [key,c] of Object.entries<any>(state.candidates)) if(!mapped.has(key)&&c.status!=='dismissed') report.candidates.push(c);
+  report.evidenceFresh=report.sourceFreshness.every((s:any)=>s.fresh);
+  let live:Set<string>|null=null;
+  try { live=liveModelIds(await (await get('https://normiemode.com/models')).text()); }
+  catch(e) { report.findings.push(`Live catalogue unavailable: ${(e as Error).message}`); }
+  const catalogue:any=await (await get(CATALOGUE_URL)).json();
+  const extraPath=join(directory,'import-discoveries.json');
+  let extra:any[]=[];
+  if(existsSync(extraPath)) {
+    const imported=JSON.parse(readFileSync(extraPath,'utf8'));
+    report.discoverySources=imported.sources.filter((s:any)=>s.source!=='modelsdev');
+    if(age(imported.checkedAt)<=1) extra=imported.observations;
+    else report.findings.push('Epoch/LMArena discovery observations are stale; run import before daily maintenance');
+  } else report.findings.push('Epoch/LMArena discovery observations unavailable; run import before daily maintenance');
+  const discovery=discover(catalogue,[...g.models.values()],live,state.candidates,report.checkedAt,extra);
+  state.candidates=discovery.state;
+  const {state:discoveryState,...visible}=discovery;
+  Object.assign(report,visible);
+  report.discoverySources ??= [];
+  report.discoverySources.push({source:'modelsdev',url:CATALOGUE_URL,checkedAt:report.checkedAt,status:'ok'});
+  report.coverageComplete=live!==null && discovery.providerCoverage.every(p=>p.status==='observed') && ['epoch','lmarena'].every(source=>report.discoverySources.some((s:any)=>s.source===source&&s.status==='ok'&&age(s.checkedAt)<=1));
+  if(!report.coverageComplete) report.findings.push('Discovery coverage incomplete: inspect live catalogue, provider coverage and source receipts');
+  if(discovery.coverage.preparedUnpublished?.length) report.findings.push(`${discovery.coverage.preparedUnpublished.length} prepared models are not visible on the live site`);
+  if(discovery.reviewQueue.length) report.findings.push(`${discovery.reviewQueue.length} recent or undated source observations need review; ${discovery.coverage.historicalObservations} older observations retained separately (not distinct model counts)`);
+  if(discovery.coverage.overdueCandidates) report.findings.push(`${discovery.coverage.overdueCandidates} discovery candidates unresolved for more than seven days`);
+
  }
  for(const plan of g.plans.values()) if(age(plan.checked_on)>30) report.findings.push(`${plan.app} plans overdue: ${age(plan.checked_on)} days since verification`);
  if(mode==='weekly') {
@@ -89,7 +94,8 @@ try {
  }
  state[`${mode}LastSuccess`]=report.checkedAt;
 } catch(e) { report.error=(e as Error).message; process.exitCode=1; }
-const stable={...report,checkedAt:undefined,candidates:report.candidates.map((c:any)=>({...c,lastSeen:undefined}))};
+const semantic=(value:any):any=>Array.isArray(value)?value.map(semantic):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).filter(([key])=>!['checkedAt','lastSeen','daysUnresolved','retrievedAt'].includes(key)).map(([key,v])=>[key,semantic(v)])):value;
+const stable=semantic(report);
 report.changed=state[`${mode}ReportHash`]!==hash(stable); state[`${mode}ReportHash`]=hash(stable);
 const latest=join(directory,`${mode}-latest.json`);
 writeFileSync(latest,JSON.stringify(report,null,2)+'\n'); writeFileSync(statePath,JSON.stringify(state,null,2)+'\n');
