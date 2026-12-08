@@ -1,0 +1,16 @@
+id: gemini-4-argon
+family: gemini
+name: Gemini 4 Argon
+released_on: 2026-10-13
+lifecycle: current
+verification:
+  status: verified
+  sources:
+    - google-gemini-4-argon
+source_ids:
+  epoch:
+    - gemini-4-argon
+  epoch_index: Gemini 4 Argon
+  modelsdev: google/gemini-4-argon
+  lmarena:
+    - Gemini 4 Argon (High)

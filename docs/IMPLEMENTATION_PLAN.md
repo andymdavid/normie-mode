@@ -756,14 +756,14 @@ The slice is complete when:
 
 ## Maintenance programme — November 2026
 
-### D-040 — Scheduled maintenance cadence (accepted 2026-11-20)
+### D-043 — Scheduled maintenance cadence (accepted 2026-11-20)
 
 The product owner approved working through the evidence-maintenance investigation, with daily and post-release health checks instead of hourly alerts. Daily discovery/evidence refresh, weekly plans/quality/evaluation readiness and monthly demand review produce review candidates only. Existing human publication and paid-evaluation approval gates remain. New evaluation outputs are quarantined and require an explicit approved-run manifest before the public loader can include them. Historical D-031 approval is preserved for the September run.
 
 ### N-016 — Evidence maintenance and scheduled review loop
 
 - Status: `in_progress`
-- Dependencies: N-001, D-019, D-040; public merge/deploy remains separately reviewed.
+- Dependencies: N-001, D-019, D-043; routine release authority follows D-045.
 - Acceptance: exact-version/effort-safe identity matching; empty/reduced/partial imports preserve accepted snapshots; persistent discovery; before/after picks; paid runs require exact approval and cannot enter publication automatically; daily/weekly/monthly scheduler jobs with durable evidence and the originating Flight Deck task destination.
 - Verification: `npm ci`, `npm run verify`, all suite mock runs, live isolated import, registered pipeline execution and scheduler readback.
 - Source task: `dec13a3d-e573-431a-90c5-6f4a10cb147d`; originating Flight Deck thread `6ad00980-5d4c-4bf1-b47a-ef037dc06314`.
@@ -779,6 +779,12 @@ N-016 progress (2026-12-03): owner deferred visitor feedback and prioritised mod
 
 N-016 daily discovery (2026-12-08): V4 separates observed live IDs, prepared-unpublished canonical models and persistent unverified source observations. Sixteen first-party catalogue endpoints have explicit coverage receipts; Epoch/LMArena unmapped observations feed the durable queue across organisations. Recent/undated observations are prioritised while historical coverage remains inspectable. Source retrieval success and underlying freshness are separate. One review branch per cadence/baseline replaces per-digest PR creation, with normal pushes and baseline/path checks. See `docs/maintenance/daily-discovery-v4.md`. Runtime installation and natural scheduler validation are separate from implementation validation; publication remains gated.
 
-### D-041 — Broaden discovery without automatic admission (accepted 2026-12-08)
+### D-044 — Broaden discovery without automatic admission (accepted 2026-12-08)
 
 The owner requested fixes to the daily check after identifying live-versus-draft blind spots and omitted maker families. Discovery may observe the 16 first-party models.dev endpoints listed in `docs/maintenance/daily-discovery-v4.md`, inventory other catalogue providers for scope review, and retain unmapped Epoch/LMArena observations across organisations. This extends investigation coverage only: public catalogue admission and comparison scope still require exact identities, provider evidence and editorial review. It does not authorise publishing new models, transferring scores across versions or using excluded data sources. Recent and undated observations receive review priority; older observations remain retained. Daily review packages are durable by default without automatic PR creation.
+
+### D-045 — Agent owns routine verification and releases (2026-12-08)
+
+Operator direction: “If these are just staying on branches and waiting for me to review them we'll never get these live” (Flight Deck message 66752d94-8a61-405b-9fb8-ef91c413aa2b). Lara owns the technical review, consolidation, merge, release and live verification of routine maintenance and source-backed model/data corrections. This includes deterministic score/pick changes under the existing accepted methodology after reviewing exact identities, provenance, coverage, access and the comparison with the deployed baseline. The operator need not inspect each code PR. Uncertain identities/access are withheld individually and reported with a specific unresolved decision.
+
+This supersedes D-017's owner checkpoint for those routine releases only. New generated editorial advice/reports, material scoring/methodology changes and paid evaluations retain their separate human gates. Never set Andy as a reviewer of work he has not reviewed, publish draft recommendation records, transfer scores to a successor, or infer a subscription mapping. Collection alone is not release approval: an agent must review the candidate and verify the live result. No managed Wingman host restart is authorised.

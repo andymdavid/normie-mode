@@ -24,7 +24,7 @@ vi.mock('node:child_process',()=>({execFile:(cmd:string,args:string[],opts:any,c
  cb(error,{stdout,stderr:''});
 }}));
 // @ts-ignore JS pipeline functions are runtime-loaded modules.
-import maintenance from '../automation/maintenance.v4.mjs';
+import maintenance from '../automation/maintenance.v5.mjs';
 const dirs:string[]=[];
 const root=()=>{const p=mkdtempSync(join(tmpdir(),'normie-pipeline-test-'));dirs.push(p);return p;};
 afterEach(()=>{dirs.splice(0).forEach(p=>rmSync(p,{recursive:true,force:true}));harness.calls=[];harness.open=false;harness.failImport=false;});
@@ -52,6 +52,7 @@ it('retains a failed-source report and discovery without creating a review PR',a
 
 it('retains the candidate without creating or updating PRs by default',async()=>{
  const report=await maintenance({stateRoot:root()});
- expect(harness.calls.some(c=>c[0]==='gh'&&['create','edit'].includes(c[2]))).toBe(false);
+ expect(harness.calls.some(c=>c[0]==='gh')).toBe(false);
+ expect(report.sourceBranch).toBe('main');
  expect(JSON.parse(readFileSync(join(report.reportPath,'..','candidate','data','epoch.json'),'utf8'))).toEqual({value:2});
 });

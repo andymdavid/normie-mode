@@ -6,6 +6,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ### Added
 
+- A consolidated release of ten provider-verified model additions including Gemini 4 Argon, current accepted-source snapshots and explicit separation of routine release checks from human review of new editorial advice.
+
 - Daily discovery reports live and unpublished model coverage separately, watches additional model makers and preserves benchmark-source discoveries for review. Freshness and collection success are reported separately; repeat refreshes update one review per baseline.
 
 - Review-only maintenance V3 definitions using the catch-up model mappings, durable candidate snapshots and recommendation comparisons for no-push and reused-PR runs. Visitor feedback is deferred in favour of reliable model/data refresh.

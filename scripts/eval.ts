@@ -45,7 +45,6 @@ const DRY = flag('dry-run');
 const MOCK = flag('mock');
 const RUNS = Number(arg('runs') ?? 1);
 const BUDGET = Number(arg('budget') ?? 3);
-if (!Number.isInteger(RUNS) || RUNS < 1 || !Number.isFinite(BUDGET) || BUDGET <= 0) throw new Error('runs must be a positive integer and budget must be positive');
 if (!Number.isInteger(RUNS) || RUNS < 1 || !Number.isFinite(BUDGET) || BUDGET <= 0) throw new Error('runs must be a positive integer and budget must be positive and finite');
 const modelIds = (arg('models') ?? PILOT_MODELS.join(',')).split(',');
 const suite = SUITES[arg('suite') ?? spreadsheetQuestions.SUITE_ID];

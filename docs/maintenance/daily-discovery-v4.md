@@ -1,6 +1,6 @@
 # Daily discovery and review (N-016)
 
-V4 addresses the gap between a successful collection run and a current public catalogue. It collects before reporting and keeps publication under human review.
+V4 addresses the gap between a successful collection run and a current public catalogue. It collects before reporting and keeps collection separate from release verification. D-045 assigns routine verification and release to Lara; new editorial advice and methodology changes retain human review.
 
 The report distinguishes:
 

@@ -1,0 +1,56 @@
+{
+  "name": "normie-mode-monthly-maintenance",
+  "description": "Collect monthly evidence from main for independent agent review and routine release under D-045; no paid calls.",
+  "version": 5,
+  "input": {
+    "mode": "monthly",
+    "sourceBranch": "main",
+    "pushReviewBranch": false,
+    "stateRoot": "/workspace/lara/mycode/normie-maintenance-state"
+  },
+  "steps": [
+    {
+      "name": "collect-verify-and-prepare-review",
+      "description": "Collect fresh sources; report live, unpublished and unverified coverage; maintain one review per baseline.",
+      "type": "code",
+      "function": "normieMode.maintenanceV5",
+      "assign": "$.result",
+      "display": {
+        "in": [
+          {
+            "label": "Cadence",
+            "path": "$.mode",
+            "format": "text"
+          }
+        ],
+        "out": [
+          {
+            "label": "Completed",
+            "path": "$.completed"
+          },
+          {
+            "label": "Evidence freshness",
+            "path": "$.observation.evidenceFresh"
+          },
+          {
+            "label": "Review PR",
+            "path": "$.pullRequest",
+            "format": "text",
+            "empty": "No PR required"
+          },
+          {
+            "label": "Report",
+            "path": "$.reportPath",
+            "format": "text"
+          },
+          {
+            "label": "Changed evidence",
+            "path": "$.changedPaths",
+            "format": "list",
+            "empty": "No evidence changes"
+          }
+        ]
+      }
+    }
+  ]
+}

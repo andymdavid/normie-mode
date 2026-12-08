@@ -3,7 +3,7 @@ app: Gemini
 maker: Google
 url: https://gemini.google.com
 status: approved
-checked_on: 2026-11-20
+checked_on: 2026-12-08
 sources:
   - url: https://gemini.google/us/subscriptions/
     title: Google AI consumer subscriptions, US

@@ -4,7 +4,6 @@ publisher: OpenAI
 url: https://openai.com/index/introducing-gpt-6-2-astra-sol/
 kind: provider-report
 evidence_class: provider-reported
-retrieved_on: 2026-11-20
+retrieved_on: 2026-12-08
 notes: Provider verifies model identity and availability. Benchmark claims
-  remain provider-reported; consumer-plan mapping and publication require
-  review.
+  remain provider-reported; consumer-plan mapping is checked separately.
