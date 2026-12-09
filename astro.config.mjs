@@ -72,7 +72,7 @@ export default defineConfig({
       // Preview-only and non-page routes must never be advertised to search engines.
       filter: (page) => {
         const path = new URL(page).pathname;
-        return !['/demand', '/review'].includes(path) && !path.startsWith('/datasets/') && !isTemporarilyNoindexedRoute(path) && !isDraftComparisonRoute(path);
+        return !['/demand', '/review'].includes(path) && !path.startsWith('/datasets/') && !path.startsWith('/preview/') && !isTemporarilyNoindexedRoute(path) && !isDraftComparisonRoute(path);
       },
       serialize: (item) => {
         const lastmod = routeLastmod(new URL(item.url).pathname);

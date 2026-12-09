@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Added a branch-only discovery layout for editorial review; excluded from production builds.
+
 ### Research
 
 - Research material is stored locally under gitignored `.research/`; no public-site changes.

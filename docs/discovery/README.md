@@ -77,3 +77,9 @@ npm run build
 ```
 
 Before unattended operation: assess successive fresh discovery batches, broaden beyond template-heavy feeds, test agent extraction against contradictory/hostile sources, establish reviewer calibration and measured workload, support explicit correction/withdrawal decisions, and choose a durable managed runtime. The experiment demonstrates the contract/state/review loop, not production readiness.
+
+## Site layout preview
+
+The new Astro layout is available on this branch at `/preview/discover`. Run `npm ci` followed by `npm run dev`, then open the local address Astro prints with `/preview/discover` appended. Alternatively, `NORMIE_PREVIEW=1 npm run build` includes the route. An ordinary production build excludes it and the sitemap always omits it.
+
+If `.research/discovery/catalogue.json` exists, the page uses the local reviewed pilot data; otherwise it displays clearly labelled fictional fixtures. The feature illustration is a layout treatment rather than a screenshot of the original result. Source links appear in the detail panel when research data is present. Category filters, search, case details and browser-local saves are interactive; voting is disabled and no vote counts or community activity are invented. The page is an unapproved design proposal, not a public release.
