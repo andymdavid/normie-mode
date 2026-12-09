@@ -1,8 +1,8 @@
 # Discovery-to-content experiment (N-018)
 
-**Review status:** the owner rejected the initial visual prototype on 8 December 2026. Its rows/grid rendering is not an accepted design. Source/state processing and synthetic checks remain useful experimental work; visual quality and recipient-access acceptance remain open.
+**Review status:** the owner rejected the initial standalone rows/grid renderer on 8 December, then viewed the replacement Astro `/preview/discover` locally on 9 December and accepted its broad direction. Pipeline operation and content quality are now the priority; the standalone renderer remains a legacy experiment.
 
-Branch-only prototype. It does not import content into the public site, rank models, publish advice, install a schedule or invoke a paid model. Research, input batches, captured pages, generated drafts and assessments live under gitignored `.research/`. Existing comparison schemas and publication decisions remain unchanged.
+Branch-only prototype. It does not import content into the public site, rank models, publish advice, install a schedule or make standalone paid-model API calls. Research, input batches, captured pages, generated drafts and assessments live under gitignored `.research/`. Existing comparison schemas and publication decisions remain unchanged.
 
 ## Run
 
@@ -31,7 +31,7 @@ The feed manifest is an array of `{id, url, include: [keyword], pathIncludes}`. 
 
 `prepare` captures a queued URL and produces an agent work packet with untrusted evidence, the JSON schema and the existing catalogue. It does not execute source instructions or invoke a model.
 
-An editorial agent reads the original evidence and produces a batch using the exported Zod contracts in `scripts/discovery/core.ts`. This semantic extraction and editorial writing were performed by Lara in the pilot. They are **not** automated by the deterministic CLI. Do not equate replay tests with independent fresh research runs. The intended unattended boundary is an agent supplying the same validated contract; its scheduler/model/runtime remains unconfigured until output quality and review policy are accepted.
+An editorial agent reads the original evidence and produces a batch using the exported Zod contracts in `scripts/discovery/core.ts`. Lara operated this step manually in the initial pilot; the native pipeline now invokes the drafting stage. Semantic judgments are agent work, rather than rules in the deterministic CLI. Do not equate replay tests with independent fresh research runs. The native branch-only pipeline now supplies the same contract through a drafting agent and independent review stage; see the operations below. Scheduled operation remains unconfigured until repeated output quality and review policy are accepted.
 
 ## Evidence and identities
 
@@ -76,10 +76,77 @@ npm run check
 npm run build
 ```
 
-Before unattended operation: assess successive fresh discovery batches, broaden beyond template-heavy feeds, test agent extraction against contradictory/hostile sources, establish reviewer calibration and measured workload, support explicit correction/withdrawal decisions, and choose a durable managed runtime. The experiment demonstrates the contract/state/review loop, not production readiness.
+Before unattended operation: assess successive fresh discovery batches, broaden beyond template-heavy feeds, test agent extraction against contradictory/hostile sources, establish reviewer calibration and measured workload, support explicit correction/withdrawal decisions, and agree durable state backup and scheduling/review policy for the managed runtime. The experiment demonstrates the contract/state/review loop, not production readiness.
 
 ## Site layout preview
 
 The new Astro layout is available on this branch at `/preview/discover`. Run `npm ci` followed by `npm run dev`, then open the local address Astro prints with `/preview/discover` appended. Alternatively, `NORMIE_PREVIEW=1 npm run build` includes the route. An ordinary production build excludes it and the sitemap always omits it.
 
-If `.research/discovery/catalogue.json` exists, the page uses the local reviewed pilot data; otherwise it displays clearly labelled fictional fixtures. The feature illustration is a layout treatment rather than a screenshot of the original result. Source links appear in the detail panel when research data is present. Category filters, search, case details and browser-local saves are interactive; voting is disabled and no vote counts or community activity are invented. The page is an unapproved design proposal, not a public release.
+If `.research/discovery/catalogue.json` exists, the page uses the local reviewed pilot data; otherwise it displays clearly labelled fictional fixtures. The feature illustration is a layout treatment rather than a screenshot of the original result. Source links appear in the detail panel when research data is present. Category filters, search, case details and browser-local saves are interactive; voting is disabled and no vote counts or community activity are invented. The owner accepted the broad design direction after local review; this remains a branch preview, not a public release.
+
+
+## Native discovery and review pipeline
+
+The versioned definition and runtime adapter live in `scripts/discovery/pipelines/`. The coordinator is `scripts/discovery/cycle.ts`. Work stays on `feature/discovery-experiment-20261208` and fails closed on another branch.
+
+The native pipeline has seven visible stages:
+
+1. Reserve a bounded cycle and snapshot the existing catalogue/state.
+2. A research agent searches for worthwhile original accounts, records its queries, selection reasons, failures and gaps, and avoids known examples.
+3. Capture each selected page independently; failed retrievals remain receipts rather than disappearing or discarding successful captures.
+4. A drafting agent writes against the full captured evidence and schema. Templates remain available approaches, unknowns stay explicit, and every record remains an editorial draft.
+5. Validate source text, timestamps, HTTP transport and canonical URL identity against capture receipts and stage a dry-run batch without changing canonical state.
+6. A separate agent checks the exact staged batch for supported claims, origin/intent duplication, practical usefulness and writing quality. The next step requires a successful callback bound to the exact review-file hash, batch hash and verdict.
+7. Accept the exact reviewed batch into the private catalogue or retain the rejected draft for correction. Agent acceptance never authorises public publication.
+
+The runtime has no public-site publishing, deployment or scheduler stage. The manager inspects the run evidence and reports to the originating Flight Deck task/thread; stage agents use callbacks rather than posting chat themselves.
+
+Install and start from an authorised managed Autopilot session (Bun, Node/npm dependencies, existing broker capability; no private key files):
+
+```sh
+bun scripts/discovery/pipelines/runtime.mjs install
+bun scripts/discovery/pipelines/runtime.mjs run .research/pipeline-input.json
+bun scripts/discovery/pipelines/runtime.mjs status <native-run-id>
+```
+
+Example ignored input:
+
+```json
+{
+  "workdir": "/workspace/lara/mycode/normie-use-case-research",
+  "root": ".research/discovery",
+  "runId": "discovery-unique-run-id",
+  "maxCandidates": 4,
+  "topic": "Find specific first-person household/admin and small-business attempts, including limitations; avoid known accounts.",
+  "reporting": {"managerSessionId": "<current-manager-session-id>"}
+}
+```
+
+`maxCandidates` is 1–8, default 4. The research prompt caps search at eight queries and twelve inspected pages. Search discovery is now agent-operated across the web, alongside the older deterministic source-watch command. Search budget and semantic quality remain agent responsibilities; candidate count and evidence contracts are enforced in code. The run ID is immutable. Reusing the same native idempotency key and input returns the existing run; a new research attempt needs a new run ID.
+
+Installation resolves the authenticated owner's directories through `/api/pipelines/root`, never a hard-coded alias. It refuses to overwrite a differing installed version. Runtime commands use the live `WINGMAN_URL` capability broker; `AUTOPILOT_REPO` defaults to `/app` on this installation. A successful install is not a successful content run. Inspect native steps and `.research/discovery/cycles/<runId>/report.json` independently.
+
+Each cycle retains a baseline, discovery queries, candidate reasons, raw captures and receipts, evidence packet, draft, exact staged batch/hash, independent review and terminal report. The generated `catalogue.json` feeds `/preview/discover` when using the default research root. Research and generated content are never included in commits. Use `npm run dev` and reload the preview after a successful run.
+
+### Failure and recovery
+
+A catalogue-level cycle reservation spans the agent stages, while short writer locks guard individual coordinator actions. Overlapping cycles are refused. A failed stage retains its run evidence and reservation; resume the same native run from its failed step after inspecting the error, rather than starting a competing cycle or deleting locks. Use the supported runtime command:
+
+```sh
+bun /app/clis/pipelines.ts resume <native-run-id> --bot-crypto
+```
+
+Changed candidates, staged drafts or reviewed hashes require a new run ID. A terminal `needs-revision` outcome releases the reservation and preserves all evidence. A subsequent run can use those findings as its research/drafting direction. Do not edit an accepted/rejected run in place or treat a green native pipeline status as content acceptance: check the report's `accepted` versus `needs-revision` outcome.
+
+Baseline checks prevent applying a review to a changed catalogue. The CLI repeats the expected-state check while holding its writer lock. After a crash following state commit, the exact approved batch can be replayed to repair derived outputs without adding history. Inspect the owning run/PID before considering any abandoned lock or reservation removal; no automatic stale-lock deletion occurs.
+
+Coordinator actions can also be exercised locally without a native runtime:
+
+```sh
+npx tsx scripts/discovery/cycle.ts start --input .research/pipeline-input.json
+npx tsx scripts/discovery/cycle.ts prepare --input .research/pipeline-input.json
+npx tsx scripts/discovery/cycle.ts stage --input .research/pipeline-input.json
+npx tsx scripts/discovery/cycle.ts finish --input .research/pipeline-input.json
+```
+
+The agents write the candidate, draft and review files between these commands. This local sequence is not an unattended run. Native callback attestation is enforced by the runtime adapter; direct coordinator commands are a trusted local recovery interface and do not establish independent agent authorship. Agents share workspace filesystem permissions; this experiment does not isolate malicious agents. Tests use synthetic captures and reviews; real discovery/content assessment is recorded separately under ignored research.

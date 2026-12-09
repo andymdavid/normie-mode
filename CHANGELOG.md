@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Added a branch-only native discovery, evidence capture, editorial drafting and independent review pipeline with bounded cycles, preserved run evidence and draft-only catalogue incorporation.
+
 - Added a branch-only discovery layout for editorial review; excluded from production builds.
 
 ### Research

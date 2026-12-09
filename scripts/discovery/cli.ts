@@ -52,6 +52,8 @@ try {
   }else if(command==='run') {
     const statePath=join(root,'state.json');let state:State=emptyState();
     try{state=stateSchema.parse(await jsonFile(statePath));}catch(e){if((e as NodeJS.ErrnoException).code!=='ENOENT')throw e;}
+    const expectedStateHash=option('expected-state-hash','');
+    if(expectedStateHash && hash(state)!==expectedStateHash)throw Error('Catalogue baseline changed before commit; reassess the draft');
     const input=await jsonFile(option('batch'));const result=applyBatch(input,state);const asOf=option('as-of',new Date().toISOString());z.iso.datetime().parse(asOf);
     const items=catalogue(result.state,asOf);const groups=useCases(result.state,asOf);
     const run={batchId:input.id,asOf,counts:result.counts,replayed:result.replayed,stateHash:hash(result.state),
