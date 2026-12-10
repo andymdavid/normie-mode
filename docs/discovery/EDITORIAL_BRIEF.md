@@ -1,0 +1,32 @@
+# Agent discovery editorial brief (N-018)
+
+Owner direction: messages a5462001-f74e-46e9-bb85-fe30ddc1a75f and bb6a95ff-72b7-4950-8fdf-bebdc196c1a0, 10 December 2026. Alex Finn's Agent Use Cases is the primary editorial benchmark. This brief supersedes the earlier broad household/admin selection instructions for new runs. It is an experiment brief, not permission to publish.
+
+## What to find
+
+Find specific, compelling accounts of people putting agents to work that expand a reader's sense of what they could delegate and reveal enough of the approach to make it tangible. Search across jobs and communities; tool names are optional discovery terms, never eligibility requirements. Technical complexity, agent count, fame and claimed savings do not establish editorial quality.
+
+Use two separate judgments:
+
+1. Agent work: the original evidence describes a delegated job, actions involving tools/files/services, and work carried forward toward the goal. Capture the human role. A chatbot answer, static prompt collection, or AI-assisted software build alone does not establish a runtime agent workflow. A single supervised agent can qualify. Scheduled AI automation is not automatically agentic; identify the judgment/actions actually described.
+2. Editorial value: a worthwhile concrete responsibility, a distinctive approach, experience or visible output from trying it, and an idea the reader can adapt. Name the detail that earns inclusion. Generic task labels and plausible benefits are insufficient.
+
+[The owner-selected calibration reference](https://agentusecases.ai/use-case/run-an-11-agent-team-for-trading-prep) is an account of trading preparation using scoped responsibilities, persistent work environments, shared memory and a reviewer, with execution retained by the human. Borrow its specificity, not its agent count or domain. Research/verification standards remain intact even when the story is interesting.
+
+## Search and disposition
+
+Use original social posts/comments, practitioner blogs, demos and repositories. Competitor entries are discovery leads; count the original account once. Explore failures and follow-ups as well as successes. Do not select only sources that are easy for the HTTP collector. Record blocked originals for investigation and explain the retrieval limitation.
+
+Record queries, inspected originals, rejected/held leads, selection reasons and coverage gaps. Select fewer than the cap when necessary. Keep each candidate's source type, commercial interest, meaningful agent behavior, distinctive detail, reported experience and unknowns in its reason/notes. A tool announcement or template can be an implementation lead without becoming a claimed deployment. Do not upgrade a linked video/repository to inspected evidence until actually inspected.
+
+## Writing and review
+
+Write a short job-led title, what the person did, how it went and the practical catch. Retain the detail that makes the example useful. Attribute results; distinguish source instructions from editorial adaptation. Do not generate setup steps or a copyable prompt merely to fill a template. Unknowns can remain unknown. Evidence depth determines treatment. Do not split one thin source into many repetitive entries.
+
+Review both judgments above separately from provenance. Exact anchors establish traceability, not support for the interpretation. Block unsupported substantive claims, out-of-scope chatbot uses and generic filler. A failure can earn inclusion. A short self-reported account can earn inclusion without measured savings. Human editorial review is required before public publication.
+
+## Assess outcomes
+
+First calibrate a manually curated set against originals, including positive examples and boundary cases. Label it curated; it does not measure autonomous discovery yield. Keep it separate from the previous private catalogue, whose entries require reassessment.
+
+Then use a new isolated root for fresh pipeline runs. Record inspected leads, selected accounts, accepted drafts, holds/rejections, duplicate origins, evidence corrections, retrieval failures, human edits/interventions and measured elapsed review time. Do not invent rates or time savings. Judge relevance, interest, useful specificity and faithful presentation per item, with reasons rather than an arbitrary aggregate score. Compare successive fresh runs; replays only assess mechanics. Report remaining source/topic concentration. Do not set scheduling or publication thresholds before the owner has judged real outputs.

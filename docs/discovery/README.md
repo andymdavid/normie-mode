@@ -114,10 +114,10 @@ Example ignored input:
 ```json
 {
   "workdir": "/workspace/lara/mycode/normie-use-case-research",
-  "root": ".research/discovery",
+  "root": ".research/agent-discovery-v5",
   "runId": "discovery-unique-run-id",
   "maxCandidates": 4,
-  "topic": "Find specific first-person household/admin and small-business attempts, including limitations; avoid known accounts.",
+  "topic": "Find specific, compelling accounts of work delegated to agents; follow docs/discovery/EDITORIAL_BRIEF.md and avoid known accounts.",
   "reporting": {"managerSessionId": "<current-manager-session-id>"}
 }
 ```
@@ -150,3 +150,7 @@ npx tsx scripts/discovery/cycle.ts finish --input .research/pipeline-input.json
 ```
 
 The agents write the candidate, draft and review files between these commands. This local sequence is not an unattended run. Native callback attestation is enforced by the runtime adapter; direct coordinator commands are a trusted local recovery interface and do not establish independent agent authorship. Agents share workspace filesystem permissions; this experiment does not isolate malicious agents. Tests use synthetic captures and reviews; real discovery/content assessment is recorded separately under ignored research.
+
+## Agent-content calibration (10 December 2026)
+
+Use [the editorial brief](EDITORIAL_BRIEF.md) for all new runs. Definition v5 uses a separate `.research/agent-discovery-v5` root by default; keep that root in explicit run inputs too. Historical v4 runs and the old catalogue do not validate agent-content quality. V5 separates scope from editorial value and requires item-level findings. A manually curated calibration set is not a native-run yield measurement. Old definitions remain for provenance. No scheduling or public publication is enabled.
