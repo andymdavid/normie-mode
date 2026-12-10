@@ -7,10 +7,10 @@ const {buildAuthConfig,requestJsonWithAuth}=await import(join(process.env.AUTOPI
 const auth=buildAuthConfig(undefined,undefined,true);
 const request=(method,path,body)=>requestJsonWithAuth(auth,method,path,body);
 const [command,argument]=process.argv.slice(2);
-const spec=JSON.parse(await readFile(join(here,'normie-discovery-review.v5.json'),'utf8'));
+const spec=JSON.parse(await readFile(join(here,'normie-discovery-review.v6.json'),'utf8'));
 if(command==='install') {
   const root=await request('GET','/api/pipelines/root');
-  for(const [directory,file] of [[root.userDefinitions,'normie-discovery-review.v5.json'],[root.userFunctions,'normie-discovery.v3.mjs']]) {
+  for(const [directory,file] of [[root.userDefinitions,'normie-discovery-review.v6.json'],[root.userFunctions,'normie-discovery.v3.mjs']]) {
     await mkdir(directory,{recursive:true});const target=join(directory,file);const body=await readFile(join(here,file),'utf8');
     try {await writeFile(target,body,{flag:'wx'});}
     catch(e){if(e.code!=='EEXIST')throw e;if(await readFile(target,'utf8')!==body)throw Error(`Installed file differs: create a new version instead of overwriting ${target}`);}

@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Required a pinned Humanizer prose pass and before/after fidelity review in discovery writing definition v6, preserving consistent structure and source detail.
+
 - Tightened branch-only agent discovery and review around concrete delegated work, distinctive approaches and reported experience; added a separate v5 experiment root and an editorial calibration brief.
 
 - Added a branch-only native discovery, evidence capture, editorial drafting and independent review pipeline with bounded cycles, preserved run evidence and draft-only catalogue incorporation.

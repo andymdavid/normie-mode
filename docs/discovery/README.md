@@ -154,3 +154,5 @@ The agents write the candidate, draft and review files between these commands. T
 ## Agent-content calibration (10 December 2026)
 
 Use [the editorial brief](EDITORIAL_BRIEF.md) for all new runs. Definition v5 uses a separate `.research/agent-discovery-v5` root by default; keep that root in explicit run inputs too. Historical v4 runs and the old catalogue do not validate agent-content quality. V5 separates scope from editorial value and requires item-level findings. A manually curated calibration set is not a native-run yield measurement. Old definitions remain for provenance. No scheduling or public publication is enabled.
+
+Definition v6 adds mandatory Humanizer use within the writing stage and before/after fidelity review. The runtime adapter selects v6; v4/v5 remain historical definitions. Requires the installed pinned skill documented in EDITORIAL_BRIEF.md. This instruction update does not establish a successful live run.
