@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Discovery preview now displays source-backed workflow steps and context, with the corrected agent catalogue as its default research source.
+
 - Required a pinned Humanizer prose pass and before/after fidelity review in discovery writing definition v6, preserving consistent structure and source detail.
 
 - Tightened branch-only agent discovery and review around concrete delegated work, distinctive approaches and reported experience; added a separate v5 experiment root and an editorial calibration brief.
