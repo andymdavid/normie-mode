@@ -52,3 +52,9 @@ Owner feedback 3cf42ee3-4055-4070-8bee-fc4cca7e5ee0: the body format is broadly 
 Open with the person's practical problem and the specific work delegated. Replace “across several services” with the actual records or services involved. Keep migration history and debugging in the body unless they are the subject. Explain product names in context. Attribute reported results without repeating “reports” in every sentence. Never turn planned behaviour into a proven result to strengthen an opening.
 
 Line edit for rhetorical contrasts, generic lessons, redundant caveats and sentences that add no information. Preserve factual distinctions such as who approves changes and who sends messages. State each limitation where it helps the reader assess the account; do not repeat it across sections. Consistent sections and evidence-led depth remain unchanged. V8 applies these checks in planning, drafting and review; no word quota or required tool-name count.
+
+## Substantive editing (v9)
+
+Read [the writing contract](WRITING_CONTRACT.md). A separate editorial stage revises the complete draft before staging and independent review. Preserve incoming writing and both Humanizer records. Put each detail where it helps the reader and leave steps empty when the action sequence is already explained. This fixes the repeated schema-filling and vague-opening failures observed in the rejected v8 run; execution and reviewer acceptance still need evidence.
+
+V10 retains the substantive editor and adds causal ordering, useful explanations of technical terms and a prohibition on inferring human behaviour from absent agent actions. A controlled revision of the same two originals passed independent review and manager inspection after v9 was rejected. This is writing calibration, not evidence of fresh discovery yield or reliable unattended operation. Post-review revision remains supervisor-directed.

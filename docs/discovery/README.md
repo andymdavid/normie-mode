@@ -155,8 +155,16 @@ The agents write the candidate, draft and review files between these commands. T
 
 Use [the editorial brief](EDITORIAL_BRIEF.md) for all new runs. Definition v5 uses a separate `.research/agent-discovery-v5` root by default; keep that root in explicit run inputs too. Historical v4 runs and the old catalogue do not validate agent-content quality. V5 separates scope from editorial value and requires item-level findings. A manually curated calibration set is not a native-run yield measurement. Old definitions remain for provenance. No scheduling or public publication is enabled.
 
-Definition v6 adds mandatory Humanizer use within the writing stage and before/after fidelity review. The runtime adapter selects v6; v4/v5 remain historical definitions. Requires the installed pinned skill documented in EDITORIAL_BRIEF.md. This instruction update does not establish a successful live run.
+Definition v6 adds mandatory Humanizer use within the writing stage and before/after fidelity review. V6 and earlier remain historical definitions; the runtime adapter selects the current version documented below. Requires the installed pinned skill documented in EDITORIAL_BRIEF.md. This instruction update does not establish a successful live run.
 
 The Astro preview now defaults to `.research/agent-discovery-v6/catalogue.json`, keeping the old, unreassessed catalogue out of the default view. Select another ignored root with `NORMIE_DISCOVERY_ROOT=.research/NAME npm run dev`. The detail panel includes context and source-backed workflow steps. Fresh clones still show labelled fictional fixtures; research is not committed.
 
 Definition v7 adds a source-led story-planning agent before drafting and an explicit nontechnical comprehension check in review. It retains the v6 Humanizer and exact-batch review safeguards. Pilot results and author review are required before treating the approach as reliable.
+
+## Current writing process (v10)
+
+The runtime adapter selects v10, with default root `.research/agent-discovery-v9`. Source discovery and capture lead to story planning, drafting, a separate substantive editor, deterministic staging, independent review and draft-only incorporation. Read [the writing contract](WRITING_CONTRACT.md). Steps are optional and should be empty when they would duplicate the mechanism.
+
+The editor receives the completed writer callback. Before revising, it preserves `editor-input.json`, `writer-humanizer-before.json` and `writer-editorial-notes.json`; the final pre-Humanizer baseline and notes retain their standard filenames for review. The stage coordinator requires the editor callback, not the writer callback. Review compares the original writing, substantive edits, final Humanizer pass and captured evidence.
+
+A rejection still remains `needs-revision`; v10 does not add an automatic post-review loop. The editor is a required revision stage before independent review. Do not patch reviewed batches or equate runtime completion with acceptance. The preview retains its explicit root selection behaviour.

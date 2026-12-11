@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Added a substantive editorial stage before private discovery review, with preserved incoming drafts and a shared writing contract for concrete openings and removal of repetitive steps.
+
 - Refined private discovery title, introduction and review guidance around concrete jobs, named outputs and removal of repetitive caveats.
 
 - Added source-led story planning and a nontechnical comprehension review to the private discovery experiment.
