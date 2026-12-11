@@ -4,11 +4,11 @@ import { resolve } from 'node:path';
 import Base from '../../layouts/Base.astro';
 import { PREVIEW } from '../../lib/view';
 import type { Case } from '../../../scripts/discovery/core';
-import { designExamples } from '../../lib/discovery-preview-fixtures';
+import reviewSnapshot from '../../../data/discovery-review.json';
 
-// Draft data stays in the ignored research directory and cannot enter a production build.
+// Owner-authorised review snapshot is live and noindex; local research stays outside production.
 export function getStaticPaths() {
-  return (import.meta.env.DEV || process.env.NORMIE_PREVIEW === '1') ? [{ params: { slug: 'discover' } }] : [];
+  return [{ params: { slug: 'discover' } }];
 }
 type Entry = {
   id: string; title: string; summary: string; audience: string; tools: string[];
@@ -22,14 +22,14 @@ const selectedRoot = resolve(process.env.NORMIE_DISCOVERY_ROOT || '.research/dis
 if (!selectedRoot.startsWith(researchRoot + '/')) throw new Error('Discovery preview root must be beneath .research');
 const file = resolve(selectedRoot, 'catalogue.json');
 const usingResearch = PREVIEW && existsSync(file);
-const records: Entry[] = usingResearch ? JSON.parse(readFileSync(file, 'utf8')).items : designExamples;
+const records: Entry[] = usingResearch ? JSON.parse(readFileSync(file, 'utf8')).items : reviewSnapshot.items as Entry[];
 const cases = records.filter((c) => !['exclude', 'investigate'].includes(c.proposal.treatment));
 const featured = cases.find((c) => c.id === 'harvest') ?? cases[0];
 const ordered = [...cases].sort((a,b) => ['codes','reminders','quotes','personal','fridge','receipts','angie','sending'].indexOf(a.id) - ['codes','reminders','quotes','personal','fridge','receipts','angie','sending'].indexOf(b.id));
 ---
-<Base title="Discover AI uses · Design preview" noindex>
+<Base title="Discover AI uses · Review" description="Explore draft accounts of people putting AI agents to work, with original sources, practical details and starter prompts. An editorial review page." noindex>
   <div class="discovery" data-discovery>
-    <div class="preview-notice">DESIGN PREVIEW <span>·</span> {usingResearch ? "Source-reported draft examples." : "Fictional examples for layout review."} Interaction controls are illustrative.</div>
+    <div class="preview-notice">EDITORIAL REVIEW <span>·</span> Draft entries for testing. Reported outcomes have not been independently reproduced.</div>
     <div class="discovery-heading">
       <div><p class="kicker">THE NORMIE MODE DIRECTORY</p><h1>Good ideas for AI.<br/><span>From people using it.</span></h1><p class="intro">Real examples to explore, borrow and make your own.</p></div>
       <a class="compare-link" href="/">Find the best AI for your task <span>↗</span></a>
@@ -91,8 +91,8 @@ const ordered = [...cases].sort((a,b) => ['codes','reminders','quotes','personal
       g.prompts.forEach(p=>{box.append(text('h4',p.label));const prompt=text('pre',p.text);prompt.tabIndex=0;prompt.className='starter-prompt';const button=text('button','Copy prompt') as HTMLButtonElement;button.type='button';button.className='copy-prompt';button.setAttribute('aria-label',`Copy ${p.label} prompt`);const status=text('p','');status.className='copy-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');button.addEventListener('click',async()=>{try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(p.text);status.textContent='Copied.';}catch{prompt.focus();const selection=getSelection(),range=document.createRange();range.selectNodeContents(prompt);selection?.removeAllRanges();selection?.addRange(range);status.textContent='Copy unavailable. The prompt is selected; copy it using your browser or keyboard.';}});box.append(prompt,button,status);});
       box.append(text('h4','What to expect'),text('p',g.expectedOutput),text('h4','Your review'));const list=document.createElement('ul');g.reviewBefore.forEach(v=>list.append(text('li',v)));box.append(list);detail.append(box);
     }
-    function open(id:string){const c=records.find((r:{id:string})=>r.id===id);if(!c)return;previous=document.activeElement as HTMLElement;detail.replaceChildren();const label=text('p',c.sourceLabel.toUpperCase());label.className='kicker';detail.append(label);const h=text('h2',c.title);h.id='detail-title';detail.append(h);const sources=document.createElement('div');sources.className='source-attribution';sources.setAttribute('aria-label','Original sources');c.sources.forEach((s:{title:string;url:string;author:string;publishedAt:string|null})=>{const a=text('a',`${s.author} · ${new URL(s.url).hostname.replace(/^www\./,'')}${s.publishedAt?' · '+s.publishedAt:''} ↗`) as HTMLAnchorElement;a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.title=s.title;sources.append(a);});detail.append(sources,text('p',c.summary));const prose=(value:string)=>value.split(/\n\s*\n/).filter(Boolean).forEach(paragraph=>detail.append(text('p',paragraph)));if(c.context){detail.append(text('h3','The job'));prose(c.context);}detail.append(text('h3','The approach'));prose(c.mechanism);if(c.steps?.length){detail.append(text('h3','The workflow'));const ol=document.createElement('ol');c.steps.forEach((v:string)=>ol.append(text('li',v)));detail.append(ol);}detail.append(text('h3','What happened'));prose(c.result);for(const [heading,values] of [['What you need',c.requirements],['What to check',c.limitations]] as [string,string[]][]){detail.append(text('h3',heading));const ul=document.createElement('ul');values.forEach(v=>ul.append(text('li',v)));detail.append(ul);}if(c.tryYourself)appendGuidance(c.tryYourself);overlay.hidden=false;document.body.style.overflow='hidden';panel.focus();}
-    root.querySelectorAll<HTMLAnchorElement>('a[href^="#case-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open(a.getAttribute('href')!.slice(6));}));function close(){overlay.hidden=true;document.body.style.overflow='';previous?.focus();}root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});update();
+    function open(id:string){const c=records.find((r:{id:string})=>r.id===id);if(!c)return;previous=document.activeElement as HTMLElement;detail.replaceChildren();const label=text('p',c.sourceLabel.toUpperCase());label.className='kicker';detail.append(label);const h=text('h2',c.title);h.id='detail-title';detail.append(h);const sources=document.createElement('div');sources.className='source-attribution';sources.setAttribute('aria-label','Original sources');c.sources.forEach((s:{title:string;url:string;author:string;publishedAt:string|null})=>{const a=text('a',`${s.author} · ${new URL(s.url).hostname.replace(/^www\./,'')}${s.publishedAt?' · '+s.publishedAt:''} ↗`) as HTMLAnchorElement;a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';a.title=s.title;sources.append(a);});detail.append(sources,text('p',c.summary));const prose=(value:string)=>value.split(/\n\s*\n/).filter(Boolean).forEach(paragraph=>detail.append(text('p',paragraph)));if(c.context){detail.append(text('h3','The job'));prose(c.context);}detail.append(text('h3','The approach'));prose(c.mechanism);if(c.steps?.length){detail.append(text('h3','The workflow'));const ol=document.createElement('ol');c.steps.forEach((v:string)=>ol.append(text('li',v)));detail.append(ol);}detail.append(text('h3','What happened'));prose(c.result);for(const [heading,values] of [['What you need',c.requirements],['What to check',c.limitations]] as [string,string[]][]){detail.append(text('h3',heading));const ul=document.createElement('ul');values.forEach(v=>ul.append(text('li',v)));detail.append(ul);}if(c.tryYourself)appendGuidance(c.tryYourself);overlay.hidden=false;document.body.style.overflow='hidden';panel.scrollTop=0;panel.focus();}
+    root.querySelectorAll<HTMLAnchorElement>('a[href^="#case-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const hash=a.getAttribute('href')!;history.replaceState(null,'',hash);open(hash.slice(6));}));function close(){history.replaceState(null,'',location.pathname+location.search);overlay.hidden=true;document.body.style.overflow='';previous?.focus();}root.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});const fromHash=()=>{if(location.hash.startsWith('#case-'))open(location.hash.slice(6));};window.addEventListener('hashchange',fromHash);fromHash();update();
   }
 </script>
 <style>

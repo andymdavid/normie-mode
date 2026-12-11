@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Added an owner-authorised live, noindex discovery review page with a sanitized snapshot of reviewed draft entries and direct links to each case. Held entries and raw research stay private.
+
 - Added optional source-attributed “Try it yourself” guidance to private discovery: prerequisites, preparation, copyable prompts, expected outputs, review points and explicit testing status. Original author, site and known date appear near the opening; new captures retain discovery routes.
 
 - Private discovery source lists show each captured article once while retaining all supporting evidence anchors.

@@ -7,3 +7,5 @@ tmp
 evals
 .env*
 *.log
+
+.research

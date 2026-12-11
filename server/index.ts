@@ -104,6 +104,7 @@ async function staticResponse(request: Request) {
       const gzip = compressible(candidate) && acceptsGzip(request.headers.get('accept-encoding') ?? '');
       const headers = new Headers({ 'Cache-Control': cacheControl(candidate) });
       if (file.type) headers.set('Content-Type', file.type);
+      if(candidate.startsWith('preview/'))headers.set('X-Robots-Tag','noindex, follow');
       const compressed = gzip
         ? new Uint8Array(await new Response(file.stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer())
         : undefined;
@@ -139,7 +140,8 @@ export function canonicalRedirect(request: Request) {
   if (!isPublicHost) return;
 
   let pathname = url.pathname;
-  if (pathname === '/index.html') pathname = '/';
+  if (pathname === '/preview/discover/') pathname='/preview/discover';
+  else if (pathname === '/index.html') pathname = '/';
   else if (pathname.endsWith('/index.html')) pathname = pathname.slice(0, -'/index.html'.length) || '/';
   else if (pathname.endsWith('.html')) pathname = pathname.slice(0, -'.html'.length) || '/';
 

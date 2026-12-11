@@ -6,6 +6,7 @@ export const TEMPORARILY_NOINDEXED_MODEL_IDS = new Set<string>();
 
 export function isTemporarilyNoindexedRoute(pathname: string) {
   const path = pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  if(path.startsWith('/preview/'))return true;
   const model = path.match(/^\/models\/([^/]+)$/)?.[1];
   if (model) return TEMPORARILY_NOINDEXED_MODEL_IDS.has(model);
 

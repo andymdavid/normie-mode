@@ -1,0 +1,260 @@
+{
+  "asOf": "2026-12-11T12:13:02.447Z",
+  "status": "Drafts for live editorial review; not independently reproduced.",
+  "reviews": [
+    {
+      "batchHash": "a6e748334c51cf739822b5a7e7c41ec3341ce083571e949468fd3cec5e5be7a7",
+      "reviewHash": "bed8f91bcdef61c490aaf777f3bd56129d01454fbbc92018a9eeb5be779a3721"
+    },
+    {
+      "batchHash": "7757a536f78c69ad29e7eba0aa0c444c654e14643b7240483720fdfb211ba6a7",
+      "reviewHash": "6f92d12bb16a4517af99d0eca8910f45aa0e0beaa18da48f230b851aae29c234"
+    },
+    {
+      "batchHash": "28b7fcd44500ec7582cf95715fce1cff7027c9ef084cf58194a9f771470e8091",
+      "reviewHash": "011adaee4a1b28a181772fd900a9c35fa15eb15e49cfdc86a6609e523188cdec"
+    },
+    {
+      "batchHash": "e552497ad424faa6390b9011eff22972d8bc34517fabb10699fcfb1be1a0d213",
+      "reviewHash": "79af537210eed832c836d6e50d29b0cebabdf68d9f7fdf3218c03dd774e462cc"
+    },
+    {
+      "batchHash": "7bcd637c938bba8a7c1e785dfaf1bb1923fb0a82a1bbcd275d922ede9034c8ff",
+      "reviewHash": "6cb6cacc38566fa32f98e7cb692a5227eb86c4ba2b1365bbfc934da21d7a7325"
+    }
+  ],
+  "items": [
+    {
+      "id": "mira-investment-document-preparation",
+      "revision": 2,
+      "title": "Fill investment forms from an email for review and signature",
+      "summary": "Andrei Anisimov received investment forms by email and asked his custom assistant Mira to find the message and fill the attached PDFs with details about him and his family trust. He reviewed and signed the documents, then instructed Mira to send them.",
+      "audience": "everyday-life",
+      "tools": [
+        "Mira (custom assistant)",
+        "Telegram",
+        "Email",
+        "PDF documents"
+      ],
+      "context": "Anisimov had built Mira to help with household administration. He asked it through Telegram, a messaging app, to handle a package that would otherwise require finding several PDFs and repeatedly entering addresses and identification details.",
+      "steps": [],
+      "mechanism": "Mira found the email and inspected the attached PDFs. Software detected the fields, and the language model interpreted what each one needed. For a field asking for a tax ID or date of birth, the model could identify the type of information required and whether a suitable value was available. Anisimov says the model did not receive the sensitive value itself: other software resolved the actual value and inserted it locally outside the model. Mira presented the original PDFs in a signing-style interface with most fields filled. Anisimov reviewed them, answered new questions and signed. Mira used those answers to prefill additional forms, and after he explicitly told it to send, replied to the original email with the completed attachments. It proposed saving the new information for later, subject to his approval.",
+      "result": "Anisimov describes the completed package and says he now uses Mira for document work. In a 147-field subscription agreement, Mira attempted to use the wrong entity even though he had named his family trust as the investor. He redesigned the first pass to establish who is investing, who signs and in what role, the address and which sections should remain blank. It then processes fields in manageable groups with that same interpretation. He says code rules prevent automatic signatures, initials and inappropriate personal fields, and the failed document became a repeat test.",
+      "requirements": [
+        "A custom-built assistant with access to the relevant email, documents and private household information."
+      ],
+      "limitations": [
+        "The account is self-reported; its privacy design and subsequent error rate are not independently verified. Full operating cost, runtime model version and setup time are unknown."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "I Built an AI Assistant I Can No Longer Live Without",
+          "url": "https://www.linkedin.com/pulse/i-built-ai-assistant-can-longer-live-without-andrei-anisimov-7eqme",
+          "author": "Andrei Anisimov",
+          "kind": "first-person",
+          "publishedAt": "2026-07-22"
+        }
+      ]
+    },
+    {
+      "id": "jacobo-repair-shop-customer-requests",
+      "revision": 2,
+      "title": "Answer repair-shop customers and book appointments from live records",
+      "summary": "Santiago Fernández de Valderrama Aparicio built Jacobo for his phone repair shop to answer customers, book appointments, create orders and calculate discounts from shop records. It hands conversations to staff when it is uncertain or a customer asks for a person.",
+      "audience": "small-business",
+      "tools": [
+        "Jacobo (custom assistant)",
+        "Airtable",
+        "WhatsApp",
+        "Claude API",
+        "Slack",
+        "Phone and voice services"
+      ],
+      "context": "His shop received thousands of inquiries a month through WhatsApp, phone calls and walk-ins. Customers asked whether repairs were ready, whether a replacement screen was available and whether they could book a time, interrupting staff working on repairs. The shop already used Airtable, a service for connected business records, with 12 databases covering repairs, inventory and invoicing.",
+      "steps": [],
+      "mechanism": "Jacobo classified incoming voice and WhatsApp requests and sent each one to the agent responsible for that job. The booking agent checked available slots in Airtable, handled the booking and sent a WhatsApp confirmation. The discount agent looked up customer history, calculated applicable promotions and explained the discount. The order agent checked stock, created an order and sent an estimated arrival notification. Each agent queried current Airtable records directly. When confidence fell below a threshold or a customer asked for a person, Jacobo said it would connect them to the team and sent the conversation history to staff through Slack, a staff messaging service. Fernández says staff responded in under two minutes on average.",
+      "result": "After 12 months in production, Fernández reports that about 90% of customer interactions were handled without human intervention, staff spent 70% more time on repairs and customer satisfaction stayed flat. Earlier versions invented discounts or booked nonexistent slots. He says explicit tools for checking availability, booking or returning a failure reason, and calculating discounts replaced the earlier approach; he also noticed delay in voice conversations and would add monitoring earlier.",
+      "requirements": [
+        "Existing accessible shop records and a custom system connecting customer channels, the language model, booking and staff notifications."
+      ],
+      "limitations": [
+        "The outcomes are the owner’s account; the measurement methods, channel breakdown, error rate and full costs are not supplied. The source does not detail how repair-status requests were handled."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "How I Built an AI Agent That Handled 90% of Customer Requests Without Human Intervention",
+          "url": "https://dev.to/santifer/how-i-built-an-ai-agent-that-handled-90-of-customer-requests-without-human-intervention-4pci",
+          "author": "Santiago Fernández de Valderrama Aparicio",
+          "kind": "first-person",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "id": "octopi-inspect-touchscreen-mockups",
+      "revision": 1,
+      "title": "Inspect two touchscreen mockups for a hardware project",
+      "summary": "Technology consultant Octopi sent an agent called Charlie two touchscreen mockup images for a hardware project and asked it to inspect them. When its image-reading service hit a usage limit, Charlie tried other ways to examine the images but left the inspection unfinished.",
+      "audience": "small-business",
+      "tools": [
+        "Charlie",
+        "Raspberry Pi 5",
+        "OpenRouter",
+        "Python",
+        "Tesseract OCR"
+      ],
+      "context": "Octopi ran Charlie on a Raspberry Pi 5, a small computer, while developing Agentix, a proposed product for assigning work to agents. On 17 July the consultant sent Charlie the two images. The account does not say what particular feedback was requested.",
+      "steps": [],
+      "mechanism": "Octopi attributes the image-reading service’s 403 quota error to OpenRouter. Charlie used Python, a programming language, to examine pixels, print colour samples at coordinates and calculate colour distributions. It then tried to read text in the images and attempted to install the missing software, Tesseract. Octopi says the installation became stuck because it needed administrator access and a controlling terminal, a command interface able to handle the interactive request.",
+      "result": "Octopi says the work produced nothing usable. After eleven tool calls, the original task was nowhere near finished. Repeated requests to stop did not bring Charlie back, so the consultant reset the session. A later rule told Charlie to stop immediately when asked; Octopi says it helped but still did not work every time. The mockups and session logs were not independently inspected.",
+      "requirements": [
+        "The reported setup used a custom agent on a Raspberry Pi 5, software tools and an image-reading service."
+      ],
+      "limitations": [
+        "The exact model and task cost are unknown."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "I Tried to Build an AI Employee, It Fell Over",
+          "url": "https://hackernoon.com/i-tried-to-build-an-ai-employee-it-fell-over",
+          "author": "Octopi (@8pi-tech)",
+          "kind": "first-person",
+          "publishedAt": "2026-08-25"
+        }
+      ]
+    },
+    {
+      "id": "batchoo-mentoring-sessions",
+      "revision": 2,
+      "title": "Prepare mentoring sessions and update student notes in Notion",
+      "summary": "Trisha Batchoo mentors students on different learning paths and needs to prepare for each session and record what happened. Claude reads student notes and curriculum references to prepare a session plan. After the call, Batchoo supplies a transcript so Claude can write a new student note and draft answers to follow-up questions.",
+      "audience": "everyday-life",
+      "tools": [
+        "Claude Desktop",
+        "Notion",
+        "Faster-Whisper"
+      ],
+      "context": "Batchoo mentors a dozen or more students on different learning paths, each with one or two sessions a week. Before each call she reviewed the student’s project and earlier notes; afterwards she wrote notes, answered OpenClassrooms questions and updated the student’s Notion page.",
+      "steps": [],
+      "mechanism": "Batchoo connected Claude Desktop to her student pages in Notion, where she kept backgrounds, projects, goals and previous session notes. The connection lets Claude read and write those pages. Before a session, she names the student; Claude reads the record and checks a reference for the student’s learning path, then prepares an agenda, likely blockers and a target milestone. After the call, Batchoo supplies a transcript made from a local recording using a separate Faster-Whisper transcription process. Claude combines it with the student record, writes session notes as a new Notion sub-page and drafts answers to the three required OpenClassrooms questions.\n\nHer first notes summarized the conversation but missed its connection to project milestones. She downloaded project descriptions, deliverables and mentor guides, asked Claude to make a reference for each learning path, then asked it to check the references for gaps. It flagged a missing Option B guide; she found it and regenerated the reference. She checked each reference against the original materials herself.",
+      "result": "Batchoo reports that the post-session work takes about 60 seconds instead of 20–30 minutes. This is her account rather than an independently measured comparison. The source does not establish who submits the OpenClassrooms answers. A diagram shows notes drafted for review before an update, while the text also describes direct writing; the review process for each update is unclear.",
+      "requirements": [
+        "Access to student pages in Notion and a configured connection to Claude Desktop",
+        "Curriculum source documents and checked learning-path references",
+        "Local session recordings and a separate transcription process"
+      ],
+      "limitations": [
+        "The author does not describe recording consent or student-data handling.",
+        "Cost and total setup time are not stated."
+      ],
+      "tryYourself": {
+        "tool": "Claude Desktop connected to Notion through the configured Notion integration described by Batchoo.",
+        "prerequisites": [
+          "A synthetic student page in Notion and permission to connect it to Claude Desktop.",
+          "Checked learning-path reference files available in the Claude project; for follow-up, a synthetic session transcript."
+        ],
+        "setup": [
+          "Create a synthetic Notion page with a learning path, current project, goals and previous session notes. Configure the connection to give Claude Desktop access to that page. Batchoo describes the connection, but her account does not provide a complete configuration guide.",
+          "Prepare references from project descriptions, deliverables and mentor guides. Check each reference against the original materials and resolve missing information.",
+          "For follow-up, supply a synthetic transcript separately. A prompt does not create the connection or transcribe a recording."
+        ],
+        "resources": [
+          {
+            "label": "Batchoo’s account of the workflow and connection",
+            "url": "https://www.trishabatchoo.com/work/designing-an-agentic-workflow"
+          }
+        ],
+        "prompts": [
+          {
+            "label": "Before a session",
+            "text": "Using the connected Notion page for [SYNTHETIC STUDENT] and the checked reference for [LEARNING PATH], propose a session agenda, likely blockers and a target milestone. Ground each in the supplied records and flag missing information."
+          },
+          {
+            "label": "After a session",
+            "text": "Using the connected record for [SYNTHETIC STUDENT], the checked learning-path reference and [SYNTHETIC TRANSCRIPT], draft session notes and answers to these three post-session questions: [PASTE QUESTIONS]. Identify uncertainties and show me the drafts for review before any update. Do not submit answers."
+          }
+        ],
+        "expectedOutput": "Look for an agenda, likely blockers and a milestone grounded in the student record and checked reference, or draft notes and answers grounded in the transcript. These adapted requests have not been tested.",
+        "reviewBefore": [
+          "Before saving or sharing, check the student identity, curriculum, milestones and transcript against the supplied material, then inspect the proposed notes and answers.",
+          "Confirm access and permissions. Do not assume the tool can submit OpenClassrooms answers."
+        ],
+        "basis": "editorial-adaptation",
+        "sourceIds": [
+          "trisha-batchoo-mentoring"
+        ],
+        "verification": {
+          "status": "not-tested"
+        }
+      },
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "Designing an Agentic Workflow",
+          "url": "https://www.trishabatchoo.com/work/designing-an-agentic-workflow",
+          "author": "Trisha Batchoo",
+          "kind": "first-person",
+          "publishedAt": "2026-08"
+        }
+      ]
+    },
+    {
+      "id": "cealicu-munich-london-flight-test",
+      "revision": 2,
+      "title": "Ask an agent to book a flight from Munich to London",
+      "summary": "Vlad Cealicu asked an agent to book a flight for one adult from Munich to London. It found flight options, but never reached a page for passenger details.",
+      "audience": "everyday-life",
+      "tools": [
+        "Google Flights",
+        "Chromium",
+        "Kiwi.com"
+      ],
+      "context": "On 16 October 2026, Cealicu tested the request for travel on 25 October. He wanted to see how far an agent could get with the booking.",
+      "steps": [],
+      "mechanism": "The agent ran on a cloud server and used a browser without a visible window, reading pages as it went. Google Flights returned 15 results for Heathrow, 14 of them flights, and listed sellers for a British Airways flight. Following the British Airways link led to a high-demand page. Other sites blocked progress: Lufthansa returned a bot check and easyJet denied access. A second run intended to wait on British Airways and try two other sellers was stopped by the agent’s own safety check before those actions ran.\n\nCealicu also called a connection that lets agents search Kiwi.com. It returned 15 itineraries across London airports, each with a link to fare selection. He describes passenger details and payment as the person’s next steps; the account does not show those steps being completed.",
+      "result": "Cealicu reports finding flights in about ten seconds, but says none of the seven tested flight websites reached passenger entry. Nothing was booked and no passenger or card details were entered. The Kiwi search included all London airports, so its prices are not directly comparable with the Heathrow search.",
+      "requirements": [
+        "A cloud server and browser configured for the agent in this test",
+        "A separate connection to Kiwi.com for the additional search"
+      ],
+      "limitations": [
+        "The browser identified itself and did not solve human-verification checks; a home connection could behave differently.",
+        "The author operates an agent-tool directory and is developing related services.",
+        "The exact model, prompt and run cost are not specified."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "Personal agents sell errands they can't run, and I think they know it",
+          "url": "https://www.anchorterminal.com/blog/personal-agents-sell-errands-they-cant-run",
+          "author": "Vlad Cealicu",
+          "kind": "first-person",
+          "publishedAt": "2026-10-16"
+        }
+      ]
+    }
+  ]
+}
