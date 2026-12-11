@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Refined private discovery title, introduction and review guidance around concrete jobs, named outputs and removal of repetitive caveats.
+
 - Added source-led story planning and a nontechnical comprehension review to the private discovery experiment.
 
 - Discovery preview now displays source-backed workflow steps and context, with the corrected agent catalogue as its default research source.
