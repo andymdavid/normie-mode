@@ -95,7 +95,6 @@ export function proposal(entry:Entry,state:State,asOf:string) {
   if(sources.some(s=>hash(state.sources[s.id]!.at(-1))!==entry.sourceVersions[s.id])) {treatment='investigate';reasons.push('Source changed since this assessment');}
   if(sources.some(s=>Date.parse(asOf)-Date.parse(s.retrievedAt)>30*86400000)){treatment='investigate';reasons.push('Evidence retrieval is over 30 days old; recheck before release');}
   if(c.outcome==='not-run'&&treatment==='case'){treatment='discovery';reasons.push('Available approach; no attempt recorded');}
-  if(treatment==='case'&&(!c.steps.length||!c.limitations.length)){treatment='discovery';reasons.push('Needs practical steps and limitations for a full case');}
   if(c.review.suggestedTreatment==='exclude'){treatment='exclude';reasons.push('Explicit editorial exclusion retained');}
   reasons.push('Editorial draft: human publication review required');
   if(c.cost===null)reasons.push('Cost unknown');if(c.setupMinutes===null)reasons.push('Setup time unknown');

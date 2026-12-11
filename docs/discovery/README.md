@@ -157,7 +157,7 @@ Use [the editorial brief](EDITORIAL_BRIEF.md) for all new runs. Definition v5 us
 
 Definition v6 adds mandatory Humanizer use within the writing stage and before/after fidelity review. V6 and earlier remain historical definitions; the runtime adapter selects the current version documented below. Requires the installed pinned skill documented in EDITORIAL_BRIEF.md. This instruction update does not establish a successful live run.
 
-The Astro preview now defaults to `.research/agent-discovery-v6/catalogue.json`, keeping the old, unreassessed catalogue out of the default view. Select another ignored root with `NORMIE_DISCOVERY_ROOT=.research/NAME npm run dev`. The detail panel includes context and source-backed workflow steps. Fresh clones still show labelled fictional fixtures; research is not committed.
+The Astro preview defaults to `.research/discovery-review/catalogue.json`, a review copy assembled only from exact independently accepted batches. Historical run catalogues remain separate. Select another ignored root with `NORMIE_DISCOVERY_ROOT=.research/NAME npm run dev`. The detail panel includes context and source-backed workflow steps. Fresh clones still show labelled fictional fixtures; research is not committed.
 
 Definition v7 adds a source-led story-planning agent before drafting and an explicit nontechnical comprehension check in review. It retains the v6 Humanizer and exact-batch review safeguards. Pilot results and author review are required before treating the approach as reliable.
 
@@ -168,3 +168,13 @@ The runtime adapter selects v10, with default root `.research/agent-discovery-v9
 The editor receives the completed writer callback. Before revising, it preserves `editor-input.json`, `writer-humanizer-before.json` and `writer-editorial-notes.json`; the final pre-Humanizer baseline and notes retain their standard filenames for review. The stage coordinator requires the editor callback, not the writer callback. Review compares the original writing, substantive edits, final Humanizer pass and captured evidence.
 
 A rejection still remains `needs-revision`; v10 does not add an automatic post-review loop. The editor is a required revision stage before independent review. Do not patch reviewed batches or equate runtime completion with acceptance. The preview retains its explicit root selection behaviour.
+
+## Fresh-source review packages
+
+Give each concurrent discovery run its own fixed known-source exclusion file and reference that exact path in the run input. Never append newly found URLs to a list another active reviewer still uses. Keep source-discovery counts separate from repeat-source revisions and orchestration recovery.
+
+Assemble the private `discovery-review` catalogue from accepted batch files without rewriting their prose. Keep links to each independent review and hash in a local manifest. `NORMIE_DISCOVERY_ROOT` can select an isolated run instead. The Astro detail view preserves paragraph breaks in context, mechanism and results. A private self-contained HTML copy and desktop/mobile screenshots can be uploaded to the originating Flight Deck channel; production builds still exclude the preview route.
+
+When recovering a failed stage, inspect the exact guard failure. If an unstaged draft has only a catalogue revision error, preserve its original file, correct revision metadata against the canonical baseline and record the correction in editorial notes before resuming the failed stage. Never change reviewed or staged content in place, and never count rejected writing attempts as accepted catalogue revisions. Prose edits still require normal writing/editor/review processing.
+
+The private treatment proposal no longer downgrades a reviewed case merely because optional steps or caveats are empty. Evidence conflicts, stale or changed captures, templates and explicit exclusions retain their guards. Independent acceptance does not override an investigation disposition: such drafts remain outside the browsing set and should be reported separately.

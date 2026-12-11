@@ -23,3 +23,5 @@ The writer produces a source-led account. A separate editor revises the complete
 A planned action remains planned. A reported success remains attributed. A demonstration does not become a live deployment. Avoid repeating a full inventory of unmeasured outcomes merely to show caution. Preserve substantive facts, source identities and evidence; edit prose rather than mechanically replacing phrases.
 
 Keep causal order while cutting repetition: introduce the setup and what it can access before backlog rules, exceptions and debugging. Explain CSV as a simple table file and prefer “add rows” to “append” for this audience. Do not infer human behaviour from the absence of an agent action: a reminder-only routine does not prove that the owner personally pays every bill. Retain uncertainty instead of inventing a boundary.
+
+Metadata follows the canonical baseline catalogue, not previous rejected drafts. A case absent from that baseline starts at revision 1 even if several writing attempts exist; only an already incorporated case needs a higher catalogue revision. Keep writing-attempt history in run files rather than inflating the catalogue revision.

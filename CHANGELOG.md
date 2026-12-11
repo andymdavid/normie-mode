@@ -4,6 +4,10 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Private discovery treatment respects editorial review without requiring a redundant steps list or padded caveats; source-conflict holds remain enforced.
+
+- Discovery preview preserves article paragraphs and defaults to the private review catalogue assembled from accepted batches.
+
 - Added a substantive editorial stage before private discovery review, with preserved incoming drafts and a shared writing contract for concrete openings and removal of repetitive steps.
 
 - Refined private discovery title, introduction and review guidance around concrete jobs, named outputs and removal of repetitive caveats.
