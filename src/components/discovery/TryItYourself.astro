@@ -1,0 +1,40 @@
+---
+import type {Case} from '../../../scripts/discovery/core';
+interface Props { guidance:NonNullable<Case['tryYourself']> }
+const {guidance:g}=Astro.props;
+---
+<section class="try-yourself" aria-labelledby="try-title">
+  <header>
+    <h2 id="try-title">Try it yourself</h2>
+    <p class="tool">With {g.tool}</p>
+    <p class="provenance">{g.basis==='editorial-adaptation'?'Adapted by Normie Mode':'Instructions from the original source'}</p>
+    {g.verification.status==='not-tested'?<p class="verification">Not tested by us.</p>:<div class="verification"><p>Tested {g.verification.testedAt} · {g.verification.environment}</p><p>{g.verification.result}</p><a href={g.verification.evidenceUrl} target="_blank" rel="noopener noreferrer">See the test record ↗</a></div>}
+  </header>
+  <section><h3>Before you start</h3><ul>{g.prerequisites.map(v=><li>{v}</li>)}</ul></section>
+  <section><h3>Set it up</h3><ol>{g.setup.map(v=><li>{v}</li>)}</ol>
+    {g.resources.length>0&&<ul class="resources">{g.resources.map(r=><li><a href={r.url} target="_blank" rel="noopener noreferrer">{r.label} ↗</a></li>)}</ul>}
+  </section>
+  {g.prompts.map((p,i)=><section class="prompt-block" data-prompt-block>
+    <h3>{p.label}</h3>
+    <pre id={`prompt-${i}`} class="starter-prompt" tabindex="0">{p.text}</pre>
+    <div class="copy-controls"><button type="button" class="copy-prompt" data-copy-prompt aria-label={`Copy ${p.label} prompt`} aria-controls={`prompt-${i}`}>Copy prompt</button><span class="copy-status" role="status" aria-live="polite"></span></div>
+  </section>)}
+  <section><h3>What to expect</h3><p>{g.expectedOutput}</p></section>
+  <section><h3>Your review</h3><ul>{g.reviewBefore.map(v=><li>{v}</li>)}</ul></section>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-prompt-block]').forEach(block=>{
+    const prompt=block.querySelector<HTMLPreElement>('pre')!,button=block.querySelector<HTMLButtonElement>('[data-copy-prompt]')!,status=block.querySelector<HTMLElement>('[role=status]')!;
+    button.addEventListener('click',async()=>{try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(prompt.textContent||'');status.textContent='Copied.';}catch{prompt.focus();const selection=getSelection(),range=document.createRange();range.selectNodeContents(prompt);selection?.removeAllRanges();selection?.addRange(range);status.textContent='Copy unavailable. The prompt is selected; copy it using your browser or keyboard.';}});
+  });
+</script>
+<style>
+  .try-yourself{margin-top:48px;padding:32px;background:#f3f0e9;border:1px solid #d6d1c7;border-radius:8px;color:#292724}
+  h2{font-size:27px;line-height:1.2;margin:0 0 16px}h3{font-size:18px;line-height:1.35;margin:0 0 12px}
+  p,li{font-size:16px;line-height:1.7}p{margin:0}.tool{margin-bottom:20px}.provenance{font-size:14px;font-weight:600}.verification{font-size:14px;margin-top:6px;color:#625b50}
+  section{margin-top:30px}ul,ol{margin:0;padding-left:22px}li+li{margin-top:10px}.resources{list-style:none;padding:0;margin-top:18px}a{overflow-wrap:anywhere}
+  .starter-prompt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.75 var(--mono);background:#fff;padding:20px;border:1px solid #d6d1c7}
+  .copy-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:12px}.copy-prompt{padding:10px 15px;font:inherit;font-size:14px;background:#fff;border:1px solid #aaa;border-radius:4px;cursor:pointer}.copy-status{font-size:13px;line-height:1.5}
+  button:focus-visible,pre:focus-visible,a:focus-visible{outline:2px solid #7251a7;outline-offset:3px}
+  @media(max-width:600px){.try-yourself{padding:22px 18px;margin-top:36px}.starter-prompt{font-size:13px;padding:15px}h2{font-size:25px}}
+</style>

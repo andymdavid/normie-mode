@@ -122,7 +122,8 @@ describe('static response metadata', () => {
 });
 
 describe('live editorial review indexing boundary',()=>{
- it.each(['/preview/discover','/preview/discover.html'])('sends noindex for GET and HEAD of %s',async(path)=>{vi.stubGlobal('Bun',{file:()=>staticFile('<h1>Review</h1>','text/html')});for(const method of ['GET','HEAD']){const r=await handleRequest(new Request('http://localhost'+path,{method}));expect(r.status).toBe(200);expect(r.headers.get('x-robots-tag')).toBe('noindex, follow');}});
+ it('canonicalizes a detail page trailing slash',()=>{expect(canonicalRedirect(new Request('https://normiemode.com/preview/discover/example-case/'))?.headers.get('location')).toBe('https://normiemode.com/preview/discover/example-case');});
+ it.each(['/preview/discover','/preview/discover.html','/preview/discover/example-case','/preview/discover/example-case.html'])('sends noindex for GET and HEAD of %s',async(path)=>{vi.stubGlobal('Bun',{file:()=>staticFile('<h1>Review</h1>','text/html')});for(const method of ['GET','HEAD']){const r=await handleRequest(new Request('http://localhost'+path,{method}));expect(r.status).toBe(200);expect(r.headers.get('x-robots-tag')).toBe('noindex, follow');}});
  it('keeps ordinary public pages indexable',async()=>{vi.stubGlobal('Bun',{file:()=>staticFile('<h1>Public</h1>','text/html')});expect((await handleRequest(new Request('https://normiemode.com/'))).headers.get('x-robots-tag')).toBeNull();});
 });
 

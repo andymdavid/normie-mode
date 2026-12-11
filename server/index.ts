@@ -140,7 +140,7 @@ export function canonicalRedirect(request: Request) {
   if (!isPublicHost) return;
 
   let pathname = url.pathname;
-  if (pathname === '/preview/discover/') pathname='/preview/discover';
+  if (pathname.startsWith('/preview/')&&pathname.endsWith('/')) pathname=pathname.slice(0,-1);
   else if (pathname === '/index.html') pathname = '/';
   else if (pathname.endsWith('/index.html')) pathname = pathname.slice(0, -'/index.html'.length) || '/';
   else if (pathname.endsWith('.html')) pathname = pathname.slice(0, -'.html'.length) || '/';
