@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { z } from 'zod';
-import { applyBatch, emptyState, batchSchema, hash, canonicalUrl, catalogue, type State } from './core';
+import { applyBatch, emptyState, batchSchema, discoverySchema, hash, canonicalUrl, catalogue, type State } from './core';
 import { capture, jsonFile } from './io';
 
 const exec = promisify(execFile);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const inputSchema = z.object({root:z.string().default('.research/discovery'),runId:slug,maxCandidates:z.number().int().min(1).max(8).default(4),topic:z.string().default('Specific original accounts of work delegated to agents; follow docs/discovery/EDITORIAL_BRIEF.md')}).strict();
-const candidatesSchema = z.object({candidates:z.array(z.object({url:z.url().refine(u=>['http:','https:'].includes(new URL(u).protocol)),title:z.string().min(1),reason:z.string().min(1)}).strict()).max(32),searches:z.array(z.string()),notes:z.array(z.string())}).strict();
+const candidatesSchema = z.object({candidates:z.array(z.object({url:z.url().refine(u=>['http:','https:'].includes(new URL(u).protocol)),title:z.string().min(1),reason:z.string().min(1),discovery:discoverySchema.optional()}).strict()).max(32),searches:z.array(z.string()),notes:z.array(z.string())}).strict();
 const reviewSchema = z.object({batchHash:z.string(),verdict:z.enum(['accept','revise']),summary:z.string().min(1),findings:z.array(z.object({caseId:z.string(),severity:z.enum(['blocking','note']),reason:z.string().min(1)}).strict())}).strict();
 export type CycleInput = z.input<typeof inputSchema>;
 type Action = 'start'|'prepare'|'stage'|'finish';
@@ -125,6 +125,8 @@ export async function runCycle(action:Action, rawInput:CycleInput, deps:CycleDep
         const prior=baseline.sources[source.id]?.at(-1);
         if(captured) {
           if(source.transport!=='http'||source.text!==captured.text||source.retrievedAt!==captured.retrievedAt||canonicalUrl(source.url)!==canonicalUrl(captured.url))throw Error(`Source differs from captured evidence: ${source.id}`);
+          const candidate=packet.receipts.find((r:{capture?:Capture})=>r.capture&&canonicalUrl(r.capture.url)===canonicalUrl(source.url))?.candidate;
+          if(hash(source.discovery??null)!==hash(candidate?.discovery??null))throw Error(`Source discovery differs from candidate receipt: ${source.id}`);
         }else if(!prior||hash(prior)!==hash(source))throw Error(`Source has no matching capture or baseline: ${source.id}`);
       }
       const current=await stateAt(root);if(hash(current)!==manifest.baselineHash)throw Error('Catalogue changed since cycle start');

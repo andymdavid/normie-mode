@@ -62,3 +62,6 @@ V10 retains the substantive editor and adds causal ordering, useful explanations
 ## Clarity and Humanizer roles (v11)
 
 Owner suggestion 3399afce-4870-42fb-981d-52d28242d116 adds a pinned [Clarity rewrite in the writer](CLARITY_WRITING.md). It focuses on the reader's needed context, source-specific substance and explained actions before surface polish. Humanizer remains required but runs once, in the substantive editor, rather than both writer and editor. The independent reviewer uses Clarity review guidance alongside the original source checks. This supersedes the older duplicate writer/editor Humanizer instruction for v11 and later. Preserve consistent format, source detail, actor/permission boundaries and neutral attribution. The repeat-source pilot must be assessed from actual before/after prose, not skill completion.
+
+
+Practical guidance: follow [Try it yourself](TRY_IT_YOURSELF.md). Apply the same clarity, source fidelity and single Humanizer editing discipline to optional guidance, preserving tool prerequisites, placeholders, links, source/adapted status and truthful testing status. A useful omission is preferable to unsupported setup instructions.

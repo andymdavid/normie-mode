@@ -5,11 +5,27 @@ const text = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const date = z.iso.datetime();
 const url = z.url().refine(v => ['https:', 'http:'].includes(new URL(v).protocol), 'HTTP(S) URL required');
+export const discoverySchema = z.object({
+  route: z.enum(['web-search','directory','community','submission','followed-link','revisit']),
+  query: text.nullable(), referrer: url.nullable(),
+}).strict();
+export const tryYourselfSchema = z.object({
+  tool: text, prerequisites: z.array(text).min(1), setup: z.array(text).min(1),
+  resources: z.array(z.object({label:text,url}).strict()),
+  prompts: z.array(z.object({label:text,text}).strict()).min(1),
+  expectedOutput: text, reviewBefore: z.array(text).min(1),
+  basis: z.enum(['source-instructions','editorial-adaptation']), sourceIds: z.array(slug).min(1),
+  verification: z.discriminatedUnion('status',[
+    z.object({status:z.literal('not-tested')}).strict(),
+    z.object({status:z.literal('tested'),testedAt:date,environment:text,evidenceUrl:url,result:text}).strict(),
+  ]),
+}).strict();
 export const sourceSchema = z.object({
   id: slug, url, title: text, author: text, publishedAt: z.string().nullable(),
   retrievedAt: date, text: text, transport: z.enum(['http', 'browser', 'web-reader']),
   origin: text, // One original account can be repeated at several URLs.
   kind: z.enum(['first-person', 'template', 'report', 'discussion']),
+  discovery: discoverySchema.optional(),
 }).strict();
 export const caseSchema = z.object({
   id: slug, revision: z.number().int().positive(), useCase: slug, intent: text,
@@ -23,6 +39,7 @@ export const caseSchema = z.object({
   effort: z.enum(['chat', 'connected-app', 'technical-setup', 'unknown']),
   cost: text.nullable(), setupMinutes: z.number().positive().nullable(),
   artifact: z.object({ url, label: text, permission: z.enum(['link-only', 'reuse-cleared']) }).strict().nullable(),
+  tryYourself: tryYourselfSchema.optional(),
   review: z.object({ assessor: text, assessedAt: date, sourceFit: z.enum(['adequate', 'weak', 'conflicting']),
     note: text, suggestedTreatment: z.enum(['discovery', 'case', 'investigate', 'exclude']) }).strict(),
 }).strict();
@@ -71,6 +88,10 @@ export function applyBatch(input: unknown, original: State) {
       sourceVersions[s.id]=hash(s);
     }
     const versions=state.cases[c.id]??=[];const prior=versions.at(-1);
+    if(c.tryYourself) {
+      for(const id of c.tryYourself.sourceIds) if(!sourceVersions[id])throw Error(`Try it yourself source is not cited by case: ${id}`);
+      if(c.tryYourself.verification.status==='tested'&&Date.parse(c.tryYourself.verification.testedAt)>Date.parse(batch.observedAt))throw Error('Guidance test is after batch observation');
+    }
     if(prior&&(prior.record.useCase!==c.useCase||prior.record.intent!==c.intent))throw Error(`Intent identity changed: ${c.id}; split explicitly`);
     // Pin the entire evidence version: a changed source requires reassessment.
     const recordDigest=hash({record:c,sourceVersions});

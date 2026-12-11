@@ -23,3 +23,6 @@ A pilot compares the resulting articles with the accepted V10 pair from the same
 Renaming “knowledge base” to “private information store” does not by itself explain anything. When the source supplies an example of a field and the information it needs, use it to explain the action. Replace unfamiliar role labels with the person and action they denote when that keeps the meaning. Do not add a glossary for everyday words or add examples merely to satisfy a quota. Material comprehension problems require revision even when every statement is source-supported; optional taste changes can remain notes.
 
 Keep relationships between incidents as carefully as individual facts. Two separately described passages do not prove that they concern different transactions. Where the source does not establish that relationship, retain the uncertainty rather than calling them separate cases or merging them into one event.
+
+
+Practical guidance: follow [Try it yourself](TRY_IT_YOURSELF.md). Apply the same clarity, source fidelity and single Humanizer editing discipline to optional guidance, preserving tool prerequisites, placeholders, links, source/adapted status and truthful testing status. A useful omission is preferable to unsupported setup instructions.

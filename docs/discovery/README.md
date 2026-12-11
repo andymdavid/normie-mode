@@ -161,9 +161,9 @@ The Astro preview defaults to `.research/discovery-review/catalogue.json`, a rev
 
 Definition v7 adds a source-led story-planning agent before drafting and an explicit nontechnical comprehension check in review. It retains the v6 Humanizer and exact-batch review safeguards. Pilot results and author review are required before treating the approach as reliable.
 
-## Current writing process (v12)
+## Current writing process (v13)
 
-The runtime adapter selects v12, with default root `.research/agent-discovery-clarity-v11`. Source discovery and capture lead to story planning, drafting, a separate substantive editor, deterministic staging, independent review and draft-only incorporation. Read [the writing contract](WRITING_CONTRACT.md). Steps are optional and should be empty when they would duplicate the mechanism.
+The runtime adapter selects v13, with default root `.research/agent-discovery-clarity-v11`. Source discovery and capture lead to story planning, drafting, a separate substantive editor, deterministic staging, independent review and draft-only incorporation. Read [the writing contract](WRITING_CONTRACT.md). Steps are optional and should be empty when they would duplicate the mechanism.
 
 The writer preserves `clarity-before.json`, `clarity-after.json`, the prose input/output files and `clarity-notes.json`. The editor receives the completed writer callback and preserves `editor-input.json` and `writer-editorial-notes.json`; its pre-Humanizer baseline and final notes retain their standard filenames for review. There is no writer Humanizer pass in v11 or later. The stage coordinator requires the editor callback, not the writer callback. Review compares the original writing, substantive edits, final Humanizer pass and captured evidence.
 
@@ -180,3 +180,10 @@ When recovering a failed stage, inspect the exact guard failure. If an unstaged 
 The private treatment proposal no longer downgrades a reviewed case merely because optional steps or caveats are empty. Evidence conflicts, stale or changed captures, templates and explicit exclusions retain their guards. Independent acceptance does not override an investigation disposition: such drafts remain outside the browsing set and should be reported separately.
 
 V11 applies Clarity rewrite after evidence-led composition and Humanizer only once in the editor. See [the Clarity writing contract](CLARITY_WRITING.md) and `writing-skills.lock.json` for the upstream commits, local paths and supporting-reference hashes. Verify with `node scripts/discovery/verify-writing-skills.mjs`. The independent reviewer receives Clarity before/after notes and both editorial/Humanizer baselines. Missing or changed required skill files block use. Historical v10 records retain their original two-pass Humanizer history.
+
+
+## Practical guidance and source visibility (v13)
+
+Runtime now selects v13. [Try it yourself](TRY_IT_YOURSELF.md) defines optional prerequisites, setup/reference links, prompts, expected output, human review points, adaptation provenance and testing records. It is processed by Clarity, the editor/Humanizer and independent review as part of the complete entry. No section is required for sources that cannot support useful guidance; omissions are explained in editorial notes. This extension does not execute prompts or authorise public publication.
+
+New candidates record their actual discovery route/query/referrer. Staging binds source.discovery to that receipt. Legacy sources/cases without the optional fields retain their original representation and hashes. The preview displays original author/site/known date/link near the opening and offers clipboard success feedback plus manual selection fallback. Existing accepted content is enriched through a new reviewed revision, never an in-place prose patch. The v13 mentoring/flight pilot is a repeat-source guidance test, not a fresh discovery batch or a reproduction of either workflow.

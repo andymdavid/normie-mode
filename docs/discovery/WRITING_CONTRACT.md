@@ -27,3 +27,6 @@ Keep causal order while cutting repetition: introduce the setup and what it can 
 Metadata follows the canonical baseline catalogue, not previous rejected drafts. A case absent from that baseline starts at revision 1 even if several writing attempts exist; only an already incorporated case needs a higher catalogue revision. Keep writing-attempt history in run files rather than inflating the catalogue revision.
 
 For the V11 writing path, read [Clarity writing and Humanizer editing](CLARITY_WRITING.md). Clarity belongs to the source-led writing stage; Humanizer belongs only to the editor. Preserve the individual passes and compare them against the evidence. Neither skill may turn a missing source fact into a vivid invention, force a personal thesis onto a reference entry or remove useful structure merely for variation.
+
+
+Practical guidance: follow [Try it yourself](TRY_IT_YOURSELF.md). Apply the same clarity, source fidelity and single Humanizer editing discipline to optional guidance, preserving tool prerequisites, placeholders, links, source/adapted status and truthful testing status. A useful omission is preferable to unsupported setup instructions.

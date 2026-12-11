@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Added optional source-attributed “Try it yourself” guidance to private discovery: prerequisites, preparation, copyable prompts, expected outputs, review points and explicit testing status. Original author, site and known date appear near the opening; new captures retain discovery routes.
+
 - Private discovery source lists show each captured article once while retaining all supporting evidence anchors.
 
 - Added a pinned Clarity rewrite to private discovery writing and reserved Humanizer for one editor pass, with per-pass baselines and source-fidelity review.
