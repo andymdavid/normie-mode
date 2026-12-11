@@ -21,7 +21,7 @@ Record queries, inspected originals, rejected/held leads, selection reasons and 
 
 ## Writing and review
 
-Write a short job-led title, what the person did, how it went and the practical catch. Retain the detail that makes the example useful. Attribute results; distinguish source instructions from editorial adaptation. Do not generate setup steps or a copyable prompt merely to fill a template. Unknowns can remain unknown. Evidence depth determines treatment. Do not split one thin source into many repetitive entries.
+Write a clear job-led title and explain the situation, what the person did, how it went and the practical catch. Retain the detail that makes the example useful. Attribute results; distinguish source instructions from editorial adaptation. Do not generate setup steps or a copyable prompt merely to fill a template. Unknowns can remain unknown. Evidence depth determines treatment. Do not split one thin source into many repetitive entries.
 
 Review both judgments above separately from provenance. Exact anchors establish traceability, not support for the interpretation. Block unsupported substantive claims, out-of-scope chatbot uses and generic filler. A failure can earn inclusion. A short self-reported account can earn inclusion without measured savings. Human editorial review is required before public publication.
 
@@ -38,3 +38,9 @@ Owner instruction 7e8ef4e7-698a-4d14-bfd3-5131e1fc05ca requires the Humanizer sk
 ## Detail and format calibration
 
 Owner feedback 1ef588c6-6987-49c7-a962-740426b2b627: consistent format benefits readers. Lack of substantive detail is the main defect. Keep a stable reading structure while preserving what makes each workflow intelligible: inputs/context, prerequisites/access, actual action sequence and choices, memory/state, human checkpoints, concrete outputs, reported experience and limitations. Do not copy Alex Finn's section labels by default or flatten a detailed source into generic summaries. Include source-supported file names, integrations, examples and output excerpts where they explain the workflow. State what is unknown without replacing detail with boilerplate disclaimers. Sources vary in depth; do not invent missing instructions or force all entries to the same length. A reader should be able to explain how this particular workflow operates after reading it.
+
+## Writing for the reader (11 December 2026)
+
+The reader is curious about useful agent work and may have never configured one. Explain who had the problem, why it mattered, what they delegated, how the work proceeded, what the person retained and what happened. Use connected, concrete prose. Explain terms and product names where their meaning matters; avoid unexplained acronyms and a stack of services. An ordered list is useful when it clarifies a process, but must not merely repeat the surrounding prose. Consistent entry structure does not mean equal length: the account's complexity and available evidence determine the space it deserves. No fixed word limits. A rich case should not be compressed into a spec sheet, and thin evidence must not be padded.
+
+V7 separates an evidence-led story plan from drafting and asks the independent reviewer to block prose that a nontechnical reader cannot follow, even when the factual anchors pass. It preserves the pre-Humanizer draft and compares factual detail after the pass. Lessons from OS and Off Piste: plan from evidence, assess specificity, distinguish writing review from fact checks, and compare the complete Humanizer output against its baseline. Their blog-specific length rules and automatic publishing are not imported. The pilot must be judged by reading the actual outputs against originals; stage completion is not proof of quality.

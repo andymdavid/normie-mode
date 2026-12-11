@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Added source-led story planning and a nontechnical comprehension review to the private discovery experiment.
+
 - Discovery preview now displays source-backed workflow steps and context, with the corrected agent catalogue as its default research source.
 
 - Required a pinned Humanizer prose pass and before/after fidelity review in discovery writing definition v6, preserving consistent structure and source detail.

@@ -158,3 +158,5 @@ Use [the editorial brief](EDITORIAL_BRIEF.md) for all new runs. Definition v5 us
 Definition v6 adds mandatory Humanizer use within the writing stage and before/after fidelity review. The runtime adapter selects v6; v4/v5 remain historical definitions. Requires the installed pinned skill documented in EDITORIAL_BRIEF.md. This instruction update does not establish a successful live run.
 
 The Astro preview now defaults to `.research/agent-discovery-v6/catalogue.json`, keeping the old, unreassessed catalogue out of the default view. Select another ignored root with `NORMIE_DISCOVERY_ROOT=.research/NAME npm run dev`. The detail panel includes context and source-backed workflow steps. Fresh clones still show labelled fictional fixtures; research is not committed.
+
+Definition v7 adds a source-led story-planning agent before drafting and an explicit nontechnical comprehension check in review. It retains the v6 Humanizer and exact-batch review safeguards. Pilot results and author review are required before treating the approach as reliable.
