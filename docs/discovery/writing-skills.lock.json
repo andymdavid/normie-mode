@@ -1,0 +1,40 @@
+{
+  "skills": {
+    "clarity": {
+      "repository": "https://github.com/addyosmani/clarity",
+      "commit": "e27ceeff60368cf6966b4ea00a5b9b36418ee9a0",
+      "files": [
+        {
+          "path": "/home/wingman/.codex/skills/clarity/SKILL.md",
+          "sha256": "6ddb091c98595a7a718842b6877cfa94384df6a72feea50441322070827e684c"
+        },
+        {
+          "path": "/home/wingman/.codex/skills/clarity/references/edit.md",
+          "sha256": "37ee13563118eb7ff2af3394befbdb8321e8e104962df3de3e15511df4ed17e3"
+        },
+        {
+          "path": "/home/wingman/.codex/skills/clarity/references/medium.md",
+          "sha256": "1b571440c59cc367246cd26fbc3e1e25a51ef8f58854b947071a865a7e6294cf"
+        },
+        {
+          "path": "/home/wingman/.codex/skills/clarity/references/longform.md",
+          "sha256": "957abe3b9a9953acd7b835baa6a4dec10f46df4c5d58100183ccac020308bb43"
+        },
+        {
+          "path": "/home/wingman/.codex/skills/clarity/references/review.md",
+          "sha256": "61c75ed39c69c1ad9a39c41a243979bacd27d45494a4d6d7c0a75963dbe3e3a0"
+        }
+      ]
+    },
+    "humanizer": {
+      "repository": "https://github.com/Aboudjem/humanizer-skill",
+      "commit": "a58df065367550b6ce40ff3f648335018d8e0589",
+      "files": [
+        {
+          "path": "/home/wingman/.wingmen/pipelines/users/swift-zinnia-forge/functions/lib/humanizer-a58df065/SKILL.md",
+          "sha256": "71f0825d5ccc3b466d78b1656c71b35332931dc653271e1ab6b04f787299d9c6"
+        }
+      ]
+    }
+  }
+}

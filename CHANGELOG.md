@@ -4,6 +4,10 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Private discovery source lists show each captured article once while retaining all supporting evidence anchors.
+
+- Added a pinned Clarity rewrite to private discovery writing and reserved Humanizer for one editor pass, with per-pass baselines and source-fidelity review.
+
 - Private discovery treatment respects editorial review without requiring a redundant steps list or padded caveats; source-conflict holds remain enforced.
 
 - Discovery preview preserves article paragraphs and defaults to the private review catalogue assembled from accepted batches.

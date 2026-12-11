@@ -18,10 +18,12 @@ Replace abstract phrases with facts already in the capture: what does “coordin
 
 ## Draft, edit, verify
 
-The writer produces a source-led account. A separate editor revises the complete article for comprehension, specificity and repetition, preserves its incoming batch, then applies the pinned Humanizer pass. The independent reviewer compares the complete final article, editorial changes and Humanizer versions against the captures. Acceptance still permits private draft incorporation only.
+The writer produces a source-led account, then applies the pinned Clarity skill in rewrite mode to improve substance, reader context and concrete explanation. A separate editor revises remaining comprehension problems, preserves the incoming batch, then applies one pinned Humanizer pass. The independent reviewer compares the complete final article, editorial changes and Humanizer versions against the captures. Acceptance still permits private draft incorporation only.
 
 A planned action remains planned. A reported success remains attributed. A demonstration does not become a live deployment. Avoid repeating a full inventory of unmeasured outcomes merely to show caution. Preserve substantive facts, source identities and evidence; edit prose rather than mechanically replacing phrases.
 
 Keep causal order while cutting repetition: introduce the setup and what it can access before backlog rules, exceptions and debugging. Explain CSV as a simple table file and prefer “add rows” to “append” for this audience. Do not infer human behaviour from the absence of an agent action: a reminder-only routine does not prove that the owner personally pays every bill. Retain uncertainty instead of inventing a boundary.
 
 Metadata follows the canonical baseline catalogue, not previous rejected drafts. A case absent from that baseline starts at revision 1 even if several writing attempts exist; only an already incorporated case needs a higher catalogue revision. Keep writing-attempt history in run files rather than inflating the catalogue revision.
+
+For the V11 writing path, read [Clarity writing and Humanizer editing](CLARITY_WRITING.md). Clarity belongs to the source-led writing stage; Humanizer belongs only to the editor. Preserve the individual passes and compare them against the evidence. Neither skill may turn a missing source fact into a vivid invention, force a personal thesis onto a reference entry or remove useful structure merely for variation.

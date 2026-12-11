@@ -161,13 +161,13 @@ The Astro preview defaults to `.research/discovery-review/catalogue.json`, a rev
 
 Definition v7 adds a source-led story-planning agent before drafting and an explicit nontechnical comprehension check in review. It retains the v6 Humanizer and exact-batch review safeguards. Pilot results and author review are required before treating the approach as reliable.
 
-## Current writing process (v10)
+## Current writing process (v12)
 
-The runtime adapter selects v10, with default root `.research/agent-discovery-v9`. Source discovery and capture lead to story planning, drafting, a separate substantive editor, deterministic staging, independent review and draft-only incorporation. Read [the writing contract](WRITING_CONTRACT.md). Steps are optional and should be empty when they would duplicate the mechanism.
+The runtime adapter selects v12, with default root `.research/agent-discovery-clarity-v11`. Source discovery and capture lead to story planning, drafting, a separate substantive editor, deterministic staging, independent review and draft-only incorporation. Read [the writing contract](WRITING_CONTRACT.md). Steps are optional and should be empty when they would duplicate the mechanism.
 
-The editor receives the completed writer callback. Before revising, it preserves `editor-input.json`, `writer-humanizer-before.json` and `writer-editorial-notes.json`; the final pre-Humanizer baseline and notes retain their standard filenames for review. The stage coordinator requires the editor callback, not the writer callback. Review compares the original writing, substantive edits, final Humanizer pass and captured evidence.
+The writer preserves `clarity-before.json`, `clarity-after.json`, the prose input/output files and `clarity-notes.json`. The editor receives the completed writer callback and preserves `editor-input.json` and `writer-editorial-notes.json`; its pre-Humanizer baseline and final notes retain their standard filenames for review. There is no writer Humanizer pass in v11 or later. The stage coordinator requires the editor callback, not the writer callback. Review compares the original writing, substantive edits, final Humanizer pass and captured evidence.
 
-A rejection still remains `needs-revision`; v10 does not add an automatic post-review loop. The editor is a required revision stage before independent review. Do not patch reviewed batches or equate runtime completion with acceptance. The preview retains its explicit root selection behaviour.
+A rejection still remains `needs-revision`; v12 does not add an automatic post-review loop. The editor is a required revision stage before independent review. Do not patch reviewed batches or equate runtime completion with acceptance. The preview retains its explicit root selection behaviour.
 
 ## Fresh-source review packages
 
@@ -178,3 +178,5 @@ Assemble the private `discovery-review` catalogue from accepted batch files with
 When recovering a failed stage, inspect the exact guard failure. If an unstaged draft has only a catalogue revision error, preserve its original file, correct revision metadata against the canonical baseline and record the correction in editorial notes before resuming the failed stage. Never change reviewed or staged content in place, and never count rejected writing attempts as accepted catalogue revisions. Prose edits still require normal writing/editor/review processing.
 
 The private treatment proposal no longer downgrades a reviewed case merely because optional steps or caveats are empty. Evidence conflicts, stale or changed captures, templates and explicit exclusions retain their guards. Independent acceptance does not override an investigation disposition: such drafts remain outside the browsing set and should be reported separately.
+
+V11 applies Clarity rewrite after evidence-led composition and Humanizer only once in the editor. See [the Clarity writing contract](CLARITY_WRITING.md) and `writing-skills.lock.json` for the upstream commits, local paths and supporting-reference hashes. Verify with `node scripts/discovery/verify-writing-skills.mjs`. The independent reviewer receives Clarity before/after notes and both editorial/Humanizer baselines. Missing or changed required skill files block use. Historical v10 records retain their original two-pass Humanizer history.

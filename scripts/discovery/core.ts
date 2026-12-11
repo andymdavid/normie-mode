@@ -102,7 +102,7 @@ export function proposal(entry:Entry,state:State,asOf:string) {
   return {treatment,reasons,sourceLabel:sources.every(s=>s.kind==='template')?'Published template':c.outcome==='not-run'?'Approach described':'Source-reported attempt',publication:'draft' as const};
 }
 export function catalogue(state:State,asOf:string) {
-  return latest(state).map(e=>({...e.record,proposal:proposal(e,state,asOf),sourceRecords:e.record.evidence.map(ev=>state.sources[ev.sourceId]!.find(s=>hash(s)===e.sourceVersions[ev.sourceId])!),historyCount:state.cases[e.record.id]!.length}));
+  return latest(state).map(e=>({...e.record,proposal:proposal(e,state,asOf),sourceRecords:[...new Map(e.record.evidence.map(ev=>{const source=state.sources[ev.sourceId]!.find(s=>hash(s)===e.sourceVersions[ev.sourceId])!;return [source.id,source] as const;})).values()],historyCount:state.cases[e.record.id]!.length}));
 }
 export function useCases(state:State,asOf:string) {
   const groups=new Map<string,ReturnType<typeof catalogue>>();
