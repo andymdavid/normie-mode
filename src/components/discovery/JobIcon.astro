@@ -1,0 +1,12 @@
+---
+interface Props { kind: string }
+const {kind}=Astro.props;
+const paths: Record<string,string> = {
+ documents:'M7 3h7l4 4v14H7z M14 3v5h5 M10 12h5 M10 16h5',
+ messages:'M3 4h18v12H9l-6 5z M7 8h10 M7 12h6',
+ screen:'M3 4h18v13H3z M8 21h8 M12 17v4 M7 8l3 3-3 3 M13 14h4',
+ learning:'M2 8l10-5 10 5-10 5z M6 10v7c4 3 8 3 12 0v-7 M22 8v9',
+ travel:'M3 12l18-8-7 18-3-8z M11 14l10-10',
+};
+---
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[kind]??paths.documents}/></svg>

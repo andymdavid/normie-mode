@@ -23,7 +23,8 @@
     "impact": "tsx scripts/impact.ts",
     "verify": "npm run check && npm run build && npm test && npm run test:site && tsx scripts/seo-audit.ts",
     "test:site": "vitest run scripts/indexability-review.test.ts",
-    "discovery": "tsx scripts/discovery/cli.ts"
+    "discovery": "tsx scripts/discovery/cli.ts",
+    "test:votes": "bun scripts/discovery/verify-votes.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

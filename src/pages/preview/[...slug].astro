@@ -1,4 +1,8 @@
 ---
+import JobIcon from '../../components/discovery/JobIcon.astro';
+import BrowseLabels from '../../components/discovery/BrowseLabels.astro';
+import VoteButton from '../../components/discovery/VoteButton.astro';
+import {browseMeta,searchText,AGENTS} from '../../lib/discovery-browse';
 import SearchField from '../../components/SearchField.astro';
 import Base from '../../layouts/Base.astro';
 import Article from '../../components/discovery/Article.astro';
@@ -13,6 +17,8 @@ const {entry}=Astro.props;
 const cases=reviewEntries();
 const featured=cases[0];
 const ordered=cases;
+const agents=[...new Set(cases.flatMap(c=>browseMeta(c.id).agents))];
+const searchItems=cases.map(c=>({id:c.id,audience:c.audience,...browseMeta(c.id),text:searchText(c)}));
 const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.status==='reviewed');
 ---
 <Base title={entry?entry.title:'AI agent use cases'} description={entry?entry.summary.slice(0,157):'Explore real AI agent use cases: what people asked agents to do, how they did it and what happened, with links to the original accounts.'} schemaType={entry?'Article':'WebPage'} noindex>
@@ -27,25 +33,31 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
     </div>
       <div class="case-category">
         <label class="eyebrow" for="case-category">Category</label>
-        <select id="case-category" data-filter><option value="all">All categories</option><option value="everyday-life">Everyday life</option><option value="small-business">Small business</option></select>
+        <select id="case-category" data-filter><option value="">All categories</option><option value="everyday-life">Everyday life</option><option value="small-business">Small business</option></select>
       </div>
     </div>
+    <div class="browse-controls">
+      <div><label class="eyebrow" for="case-agent">Agent</label><select id="case-agent" data-agent><option value="">All agents</option>{agents.map(id=><option value={id}>{AGENTS[id]}</option>)}</select></div>
+      <div><label class="eyebrow" for="case-view">View</label><select id="case-view" data-view><option value="all">All examples</option><option value="new">New</option><option value="top" hidden disabled>Top rated</option></select></div>
+      <button class="clear-filters" data-clear hidden>Clear filters</button>
+    </div>
+    <p class="small muted" role="status" data-vote-status></p>
     <div class="with-toc page-sections">
       <nav class="toc" aria-label="On this page"><ol><li><a href="#featured">Featured example</a></li><li><a href="#more-examples">More examples</a></li></ol></nav>
       <div>
     <div class="columns">
       <section class="feed" aria-labelledby="feed-title">
         <div class="section-head" id="featured" style="margin-top: 0"><h2 id="feed-title">Featured example</h2></div>
-        {featured && <a class:list={['feature',{'feature-with-art':!!artwork}]} href={reviewPath(featured.id)} data-feature data-audience={featured.audience} data-terms={`${featured.title} ${featured.summary} ${featured.tools.join(' ')} ${featured.sourceRecords.map(s=>s.author).join(' ')}`.toLowerCase()}>
-          <div class="feature-copy"><p class="feature-category">{featured.audience === 'everyday-life' ? 'EVERYDAY LIFE' : 'SMALL BUSINESS'} <span>↗</span></p><h3>{featured.title}</h3><p>{featured.summary}</p><div class="feature-meta"><span>Read the story</span><span aria-hidden="true">↗</span></div></div>
-          {artwork&&<div class="feature-art"><img src={artwork.src} srcset={`${artwork.smallSrc} 640w, ${artwork.src} 1280w`} sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1024px) 45vw, 40vw" width={artwork.width} height={artwork.height} alt={artwork.alt} loading="eager" fetchpriority="high" decoding="async" /></div>}
-        </a>}
+        {featured && <article class:list={['feature',{'feature-with-art':!!artwork}]} data-feature>
+          <div class="feature-copy"><BrowseLabels id={featured.id} audience={featured.audience}/><h3><a href={reviewPath(featured.id)}>{featured.title}</a></h3><p>{featured.summary}</p><div class="feature-meta"><a href={reviewPath(featured.id)}>Read the story ↗</a><VoteButton id={featured.id} title={featured.title}/></div></div>
+          {artwork&&<a class="feature-art" href={reviewPath(featured.id)}><img src={artwork.src} srcset={`${artwork.smallSrc} 640w, ${artwork.src} 1280w`} sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1024px) 45vw, 40vw" width={artwork.width} height={artwork.height} alt={artwork.alt} loading="eager" fetchpriority="high" decoding="async" /></a>}
+        </article>}
         <div class="section-head" id="more-examples" data-list-head><h2>More examples</h2></div>
         <div class="entries" data-list>
-          {ordered.filter(c=>c.id!==featured?.id).map((c, i) => <article class="entry" data-entry data-audience={c.audience} data-terms={`${c.title} ${c.summary} ${c.tools.join(' ')} ${c.sourceRecords.map(s=>s.author).join(' ')}`.toLowerCase()}>
-            <div class:list={['entry-icon', `tone-${i % 5}`]} aria-hidden="true">{['✳','↗','▦','✺','⌁'][i%5]}</div>
-            <a class="entry-copy" href={reviewPath(c.id)}><h3>{c.title}</h3><p>{c.summary}</p><div class="entry-meta"><span>{c.audience === 'everyday-life' ? 'EVERYDAY LIFE' : 'SMALL BUSINESS'}</span><b>·</b><span>{c.tools.slice(0,2).join(' + ')}</span></div></a>
-            <div class="entry-actions"><button class="save" data-save={c.id} aria-label={`Save ${c.title}`} aria-pressed="false">♡</button></div>
+          {ordered.map(c => <article class="entry" data-entry={c.id} hidden={c.id===featured?.id}>
+            <div class:list={['entry-icon',`icon-${browseMeta(c.id).icon}`]}><JobIcon kind={browseMeta(c.id).icon}/></div>
+            <div class="entry-copy"><h3><a href={reviewPath(c.id)}>{c.title}</a></h3><p>{c.summary}</p><div class="entry-meta"><BrowseLabels id={c.id} audience={c.audience}/></div></div>
+            <div class="entry-actions"><VoteButton id={c.id} title={c.title}/></div>
           </article>)}
         </div><p class="empty" data-empty hidden>No examples match. Try another search.</p>
       </section>
@@ -53,54 +65,90 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
     </div>
       </div>
     </div>
-    <template data-case-ids>{JSON.stringify(cases.map(c=>c.id))}</template>
+    <script type="application/json" data-browse-items set:html={JSON.stringify(searchItems).replace(/</g,'\\u003c')} />
   </div>
   </>}
 </Base>
 <script>
-  import { tokens } from '../../lib/search';
-  const root=document.querySelector<HTMLElement>('[data-discovery]');
-  if(root){
-    const field=root.querySelector<HTMLInputElement>('#case-search')!;
-    const filter=root.querySelector<HTMLSelectElement>('[data-filter]')!;
-    const entries=[...root.querySelectorAll<HTMLElement>('[data-entry], [data-feature]')];
-    const featuredHead=root.querySelector<HTMLElement>('#featured')!;
-    const listHead=root.querySelector<HTMLElement>('[data-list-head]')!;
-    const update=()=>{
-      const query=tokens(field.value); let count=0; let featureVisible=false; let listVisible=false;
-      for(const entry of entries){
-        const terms=tokens(entry.dataset.terms||'');
-        const matches=query.every(word=>terms.some(term=>term===word||(word.length>=3&&term.startsWith(word))));
-        const show=(filter.value==='all'||entry.dataset.audience===filter.value)&&matches;
-        entry.hidden=!show;
-        if(show){count++;if(entry.hasAttribute('data-feature'))featureVisible=true;else listVisible=true;}
-      }
-      featuredHead.hidden=!featureVisible;listHead.hidden=!listVisible;
-      root.querySelector<HTMLElement>('[data-empty]')!.hidden=count!==0;
-    };
-    field.addEventListener('input',update);filter.addEventListener('change',update);
-    field.addEventListener('keydown',e=>{if(e.key==='Escape'){field.value='';update();}});
-    let saved:string[]=[];try{saved=JSON.parse(localStorage.getItem('normie-preview-saved')||'[]');if(!Array.isArray(saved))saved=[];}catch{}const paint=()=>root.querySelectorAll<HTMLButtonElement>('[data-save]').forEach(b=>{const on=saved.includes(b.dataset.save!);b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',String(on));});paint();root.querySelectorAll<HTMLButtonElement>('[data-save]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.save!;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];try{localStorage.setItem('normie-preview-saved',JSON.stringify(saved));}catch{}paint();}));
-    const ids:string[]=JSON.parse(root.querySelector<HTMLTemplateElement>('[data-case-ids]')!.content.textContent||'[]');
-    const oldCaseLink=()=>{const id=location.hash.startsWith('#case-')?location.hash.slice(6):'';if(ids.includes(id))location.replace(`/preview/discover/${id}`);};
-    window.addEventListener('hashchange',oldCaseLink);oldCaseLink();update();
-  }
+ import {selectItems,isNew,type BrowseState,type BrowseItem} from '../../lib/discovery-browse';
+ const root=document.querySelector<HTMLElement>('[data-discovery]');
+ if(root){
+  const field=root.querySelector<HTMLInputElement>('#case-search')!;
+  const category=root.querySelector<HTMLSelectElement>('[data-filter]')!;
+  const agent=root.querySelector<HTMLSelectElement>('[data-agent]')!;
+  const view=root.querySelector<HTMLSelectElement>('[data-view]')!;
+  const clear=root.querySelector<HTMLButtonElement>('[data-clear]')!;
+  const items:BrowseItem[]=JSON.parse(root.querySelector('[data-browse-items]')!.textContent!);
+  const entries=[...root.querySelectorAll<HTMLElement>('[data-entry]')];
+  const featured=root.querySelector<HTMLElement>('[data-feature]');
+  const featuredHead=root.querySelector<HTMLElement>('#featured')!;
+  const listHead=root.querySelector<HTMLElement>('[data-list-head]')!;
+  let counts:Record<string,number>={},votesAvailable=false;
+  const state=():BrowseState=>({q:field.value,category:category.value,agent:agent.value,view:view.value});
+  const restore=()=>{
+   const p=new URLSearchParams(location.search);
+   field.value=p.get('q')||'';
+   category.value=p.get('category')||'';if(!category.value)category.value='';
+   agent.value=p.get('agent')||'';if(!agent.value)agent.value='';
+   view.value=p.get('view')||'all';if(!view.value)view.value='all';
+  };
+  const update=()=>{
+   const s=state(),filtered=!!(s.q.trim()||s.category||s.agent||s.view!=='all');
+   const selected=selectItems(items,s,counts);
+   for(const entry of entries)entry.hidden=!selected.some(c=>c.id===entry.dataset.entry)||(!filtered&&entry.dataset.entry===items[0]?.id);
+   for(const c of selected)root.querySelector('[data-list]')!.append(root.querySelector(`[data-entry="${c.id}"]`)!);
+   if(featured)featured.hidden=filtered;featuredHead.hidden=filtered;
+   root.querySelector<HTMLElement>('.toc a[href="#featured"]')!.hidden=filtered;
+   listHead.querySelector('h2')!.textContent=filtered?(s.view==='new'?'New examples':s.view==='top'?'Top rated':'Examples'):'More examples';
+   root.querySelector<HTMLElement>('.toc a[href="#more-examples"]')!.textContent=listHead.querySelector('h2')!.textContent;
+   listHead.hidden=!entries.some(e=>!e.hidden);
+   root.querySelector<HTMLElement>('[data-empty]')!.hidden=selected.length>0;
+   clear.hidden=!filtered;
+   if(s.view==='top'&&!votesAvailable)root.querySelector<HTMLElement>('[data-vote-status]')!.textContent='Voting is currently unavailable.';
+  };
+  const sync=(push=false)=>{
+   const s=state(),params=new URLSearchParams();
+   for(const [k,v]of Object.entries(s))if(v&&(k!=='view'||v!=='all'))params.set(k,v);
+   const url=location.pathname+(params.size?'?'+params:'');
+   history[push?'pushState':'replaceState']({},'',url);update();
+  };
+  field.addEventListener('input',()=>sync());
+  field.addEventListener('keydown',e=>{if(e.key==='Escape'){field.value='';sync();}});
+  for(const control of [category,agent,view])control.addEventListener('change',()=>sync(true));
+  clear.addEventListener('click',()=>{field.value='';category.value='';agent.value='';view.value='all';sync(true);});
+  root.addEventListener('click',event=>{
+   const e=event as MouseEvent;
+   const link=(e.target as Element).closest<HTMLAnchorElement>('[data-browse-link]');
+   if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+   e.preventDefault();history.pushState({},'',link.href);restore();update();root.querySelector('.page-sections')!.scrollIntoView({block:'start'});
+  });
+  window.addEventListener('popstate',()=>{restore();update();});
+  window.addEventListener('discovery:votes',event=>{counts=(event as CustomEvent).detail;votesAvailable=true;const status=root.querySelector<HTMLElement>('[data-vote-status]')!;if(status.textContent==='Voting is currently unavailable.')status.textContent='';update();});
+  window.addEventListener('discovery:votes-unavailable',()=>{votesAvailable=false;update();});
+  const oldCaseLink=()=>{const id=location.hash.startsWith('#case-')?location.hash.slice(6):'';if(items.some(c=>c.id===id))location.replace(`/preview/discover/${id}`);};
+  window.addEventListener('hashchange',oldCaseLink);oldCaseLink();restore();update();
+ }
+ for(const label of document.querySelectorAll<HTMLElement>('[data-new]'))label.hidden=!isNew(label.dataset.new!);
 </script>
 <style>
   .discovery [hidden] { display: none !important; }
   .discovery-controls { display: grid; grid-template-columns: minmax(0, 36rem) minmax(10rem, 14rem); gap: 2rem; align-items: end; max-width: none; }
   @media (max-width: 64rem) { .discovery-controls { grid-template-columns: minmax(0, 36rem); gap: 1.5rem; } .case-category { max-width: 14rem; } }
-  .case-category select { display: block; width: 100%; font: inherit; padding: 0.8rem 0; border: 0; border-bottom: 2px solid var(--rule); border-radius: 0; background: var(--page); color: var(--ink); cursor: pointer; }
-  .case-category select:focus { outline: none; border-color: var(--orange); }
+  .case-category select, .browse-controls select { display: block; width: 100%; font: inherit; padding: 0.8rem 0; border: 0; border-bottom: 2px solid var(--rule); border-radius: 0; background: var(--page); color: var(--ink); cursor: pointer; }
+  .case-category select:focus, .browse-controls select:focus { outline: none; border-color: var(--orange); }
+  .browse-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1.5rem 2rem; margin-top: 1.5rem; }
+  .browse-controls > div { width: 14rem; max-width: 100%; }
+  .clear-filters { border: 0; border-bottom: 1px solid var(--ink); background: transparent; padding: 0.8rem 0; font: inherit; cursor: pointer; }
+  .feature h3 a,.feature-meta > a,.entry h3 a {color:inherit;text-decoration:none;}
+  .feature h3 a:hover,.entry h3 a:hover {text-decoration:underline;}
+  .feature-copy :global(.browse-labels) {margin-bottom:1.5rem;}
   .section-head { scroll-margin-top: 5rem; }
   .section-head + .feature { margin-top: 1.5rem; }
   .feature { display: grid; background: var(--band); color: var(--ink); text-decoration: none; overflow: hidden; }
   .feature-with-art { grid-template-columns: 1.15fr 1fr; }
   .feature-copy { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 3vw, 3rem); min-width: 0; }
-  .feature-category { font: 500 0.75rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: 0.02em; margin: 0 0 1.5rem; }
-  .feature-category span { padding-left: 0.5rem; }
   .feature h3 { font-size: var(--type-subheading); line-height: 1.2; margin: 0; max-width: 30ch; }
-  .feature-copy > p:not(.feature-category) { font-size: var(--type-body); line-height: 1.6; color: var(--ink-2); margin: 1.5rem 0 2rem; max-width: 48ch; }
+  .feature-copy > p { font-size: var(--type-body); line-height: 1.6; color: var(--ink-2); margin: 1.5rem 0 2rem; max-width: 48ch; }
   .feature-meta { display: flex; align-items: center; justify-content: space-between; align-self: stretch; gap: 1.5rem; margin-top: auto; border-top: 1px solid var(--rule); padding-top: 1.2rem; font: 500 0.75rem/1.5 var(--mono); text-transform: uppercase; }
   .feature-art { display: flex; align-items: center; justify-content: center; min-width: 0; background: var(--lavender); overflow: hidden; }
   .feature-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; aspect-ratio: 3/2; }
@@ -108,15 +156,13 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
   .feature:has(.feature-art) .feature-copy { min-height: 27.5rem; }
   .entry { display: flex; align-items: start; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--hair); }
   .entry-icon { flex: 0 0 3rem; height: 3rem; display: grid; place-items: center; font-size: 1.5rem; background: var(--band); }
-  .tone-1 { background: var(--lavender); } .tone-2 { background: var(--orange); } .tone-3 { background: var(--sage); } .tone-4 { background: var(--aside); }
+  .icon-documents,.icon-messages {background:var(--lavender);} .icon-learning {background:var(--sage);} .icon-travel {background:var(--orange);} .icon-screen {background:var(--band);}
   .entry-copy { color: inherit; text-decoration: none; min-width: 0; flex: 1; }
   .entry-copy:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
   .entry h3 { margin-bottom: 0.6rem; }
   .entry p { font-size: var(--type-small); line-height: 1.5; color: var(--muted); margin: 0; max-width: 48rem; }
   .entry-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; font: 400 var(--type-label)/1.5 var(--mono); color: var(--muted); }
   .entry-meta b { font-weight: 400; }
-  .save { border: 0; background: none; color: var(--muted); font: 400 1.35rem/1.5 var(--sans); padding: 0.5rem; cursor: pointer; }
-  .save[aria-pressed=true] { color: var(--ink); background: var(--lavender); }
   .empty { padding: 1.5rem 0; color: var(--muted); }
   @media (max-width: 56.25rem) {
     .feature-with-art { grid-template-columns: 1fr; }
@@ -128,6 +174,5 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
     .feature-copy { padding: 1.5rem; }
     .entry { gap: 0.75rem; }
     .entry-icon { flex-basis: 2.5rem; height: 2.5rem; font-size: 1.35rem; }
-    .save { padding: 0.25rem; }
   }
 </style>

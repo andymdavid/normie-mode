@@ -4,6 +4,9 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Discovery searches the full account and job synonyms, with typo tolerance, linked category/agent views, shareable filters and a rolling 14-day New view. Stable SVG job icons replace arbitrary repeated symbols.
+- Added durable anonymous upvotes and Top rated sorting, with duplicate prevention and rate limits. Voting remains unavailable until live persistent storage is configured; browser-only hearts no longer imply shared ratings.
+
 - Discovery reuses the homepage search field, intro width, section spacing and numbered heading rules. Removed bespoke focus outlines so search and menu selections follow the existing site behavior.
 
 - Clarified the discovery page as AI agent use cases, added catalogue-specific search in the homepage style, simplified category selection and aligned the feature title with the card-heading scale.

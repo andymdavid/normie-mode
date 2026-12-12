@@ -1,0 +1,10 @@
+{
+  "newForDays": 14,
+  "items": {
+    "mira-investment-document-preparation": {"addedAt":"2026-12-11T12:18:15Z","agents":["custom"],"agentName":"Mira","icon":"documents","terms":["paperwork","fill out forms","documents","household administration","family admin","finance","investment","email attachments","PDF"]},
+    "jacobo-repair-shop-customer-requests": {"addedAt":"2026-12-11T12:18:15Z","agents":["custom"],"agentName":"Jacobo","icon":"messages","terms":["customer service","customer support","answer questions","appointments","schedule bookings","repair shop","stock inventory orders","WhatsApp","small business"]},
+    "octopi-inspect-touchscreen-mockups": {"addedAt":"2026-12-11T12:18:15Z","agents":["unspecified"],"agentName":"Charlie (platform unspecified)","icon":"screen","terms":["design review","screenshots","images","mockups","screen interface","hardware","Raspberry Pi","visual feedback","failed attempt"]},
+    "batchoo-mentoring-sessions": {"addedAt":"2026-12-11T12:18:15Z","agents":["claude-desktop"],"agentName":"Claude Desktop","icon":"learning","terms":["teaching","tutor tutoring","lesson preparation","education","student notes","mentorship mentoring","meeting agenda","session planning","follow up","Notion"]},
+    "cealicu-munich-london-flight-test": {"addedAt":"2026-12-11T12:18:15Z","agents":["unspecified"],"agentName":"Platform unspecified","icon":"travel","terms":["travel","holiday holidays","vacation","trip","book booking flights","airfare","tickets","airline","London Munich","failed attempt"]}
+  }
+}

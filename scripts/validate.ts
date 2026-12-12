@@ -1,10 +1,14 @@
 // Build gate: fails on integrity/provenance/confidence errors; prints warnings and review flags.
+import snapshot from '../data/discovery-review.json';
+import {validateBrowse} from '../src/lib/discovery-browse';
+import type {ReviewEntry} from '../src/lib/discovery-review';
 import { ContentError, loadGraph } from '../src/lib/graph';
 import { validate } from '../src/lib/rules';
 
 try {
   const g = loadGraph();
   const { errors, warnings, flags } = validate(g);
+  errors.push(...validateBrowse(snapshot.items as ReviewEntry[]));
   const counts = [...Object.entries({ tasks: g.tasks, models: g.models, benchmarks: g.benchmarks, results: g.results, sources: g.sources, recommendations: g.recommendations })]
     .map(([k, v]) => `${v.size} ${k}`)
     .join(', ');

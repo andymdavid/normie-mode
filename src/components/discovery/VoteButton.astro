@@ -1,0 +1,35 @@
+---
+interface Props {id:string;title:string}
+const {id,title}=Astro.props;
+---
+<button class="vote-button" data-vote={id} aria-label={`Upvote ${title}`} aria-pressed="false" hidden><span aria-hidden="true">↑</span> <span data-vote-count>0</span></button>
+<style>
+.vote-button {display:flex;align-items:center;gap:0.4rem;white-space:nowrap;min-height:2.75rem;border:1px solid var(--hair);background:var(--page);color:var(--ink);font:500 var(--type-label) var(--mono);padding:0.5rem 0.75rem;cursor:pointer;}
+.vote-button:hover,.vote-button[aria-pressed=true] {background:var(--lavender);border-color:var(--ink);}
+.vote-button:disabled {cursor:wait;opacity:0.6;}
+.vote-button[hidden] {display:none!important;}
+</style>
+<script>
+ const buttons=[...document.querySelectorAll<HTMLButtonElement>('[data-vote]')];
+ const status=document.querySelector<HTMLElement>('[data-vote-status]');
+ const top=document.querySelector<HTMLOptionElement>('option[value="top"]');
+ let voted:string[]=[];
+ const paint=(data:{counts:Record<string,number>;voted:string[]})=>{
+  voted=data.voted;
+  for(const button of buttons){button.hidden=false;button.setAttribute('aria-pressed',String(voted.includes(button.dataset.vote!)));button.querySelector('[data-vote-count]')!.textContent=String(data.counts[button.dataset.vote!]||0);}
+  if(top){top.hidden=false;top.disabled=false;}
+  window.dispatchEvent(new CustomEvent('discovery:votes',{detail:data.counts}));
+ };
+ const load=async()=>{try{const response=await fetch('/api/discovery/votes',{cache:'no-store'});if(!response.ok)throw Error();paint(await response.json());}catch{window.dispatchEvent(new CustomEvent('discovery:votes-unavailable'));}};
+ for(const button of buttons)button.addEventListener('click',async()=>{
+  const id=button.dataset.vote!;
+  buttons.filter(b=>b.dataset.vote===id).forEach(b=>b.disabled=true);
+  try{
+   const response=await fetch('/api/discovery/votes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,voted:!voted.includes(id)})});
+   const data=await response.json();if(!response.ok)throw Error(data.error||'Your vote could not be saved. Try again.');
+   paint(data);if(status)status.textContent='Vote saved.';
+  }catch(error){if(status)status.textContent=error instanceof Error?error.message:'Your vote could not be saved. Try again.';}
+  finally{buttons.filter(b=>b.dataset.vote===id).forEach(b=>b.disabled=false);}
+ });
+ if(buttons.length)void load();
+</script>

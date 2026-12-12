@@ -10,5 +10,6 @@ WORKDIR /app
 ENV NODE_ENV=production PORT=3000
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/server ./server
+COPY --from=build /app/data/discovery-browse.json ./data/discovery-browse.json
 EXPOSE 3000
 CMD ["bun", "server/index.ts"]
