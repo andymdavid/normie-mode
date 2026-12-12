@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Folded New into the discovery Categories menu and removed the separate View selector. New badges and existing New-view links still open the filtered list.
+
 - Discovery puts search and filters on one desktop row; New badges open the New view. Feature text sits nearer its bottom rule with a smaller, consistent gap to the following section.
 - Restored private bookmark saves and a saved-list email card, with reload persistence, copyable links and clear availability states. Public rating uses upvotes only. Email delivery requires configured credentials, sender and durable storage; no newsletter enrolment is bundled with saving.
 

@@ -18,6 +18,8 @@ const {id,title}=Astro.props;
   voted=data.voted;
   for(const button of buttons){button.hidden=false;button.setAttribute('aria-pressed',String(voted.includes(button.dataset.vote!)));button.querySelector('[data-vote-count]')!.textContent=String(data.counts[button.dataset.vote!]||0);}
   if(top){top.hidden=false;top.disabled=false;}
+  const catalogue=document.querySelector<HTMLElement>('[data-discovery]');
+  if(catalogue)catalogue.dataset.voteCounts=JSON.stringify(data.counts);
   window.dispatchEvent(new CustomEvent('discovery:votes',{detail:data.counts}));
  };
  const load=async()=>{try{const response=await fetch('/api/discovery/votes',{cache:'no-store'});if(!response.ok)throw Error();paint(await response.json());}catch{window.dispatchEvent(new CustomEvent('discovery:votes-unavailable'));}};

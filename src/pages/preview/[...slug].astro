@@ -34,12 +34,11 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
       <span id="search-help" class="visually-hidden">Filters the examples on this page.</span>
     </div>
       <div class="case-category">
-        <label class="eyebrow" for="case-category">Category</label>
-        <select id="case-category" data-filter><option value="">All categories</option><option value="everyday-life">Everyday life</option><option value="small-business">Small business</option></select>
+        <label class="eyebrow" for="case-category">Categories</label>
+        <select id="case-category" data-filter><option value="">All categories</option><option value="new">New</option><option value="top" hidden disabled>Top rated</option><option value="everyday-life">Everyday life</option><option value="small-business">Small business</option></select>
       </div>
 
       <div><label class="eyebrow" for="case-agent">Agent</label><select id="case-agent" data-agent><option value="">All agents</option>{agents.map(id=><option value={id}>{AGENTS[id]}</option>)}</select></div>
-      <div><label class="eyebrow" for="case-view">View</label><select id="case-view" data-view><option value="all">All examples</option><option value="new">New</option><option value="top" hidden disabled>Top rated</option></select></div>
     </div>
     <div class="filter-reset"><button class="clear-filters" data-clear hidden>Clear filters</button></div>
     <p class="small muted" role="status" data-vote-status></p>
@@ -78,21 +77,19 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
   const field=root.querySelector<HTMLInputElement>('#case-search')!;
   const category=root.querySelector<HTMLSelectElement>('[data-filter]')!;
   const agent=root.querySelector<HTMLSelectElement>('[data-agent]')!;
-  const view=root.querySelector<HTMLSelectElement>('[data-view]')!;
   const clear=root.querySelector<HTMLButtonElement>('[data-clear]')!;
   const items:BrowseItem[]=JSON.parse(root.querySelector('[data-browse-items]')!.textContent!);
   const entries=[...root.querySelectorAll<HTMLElement>('[data-entry]')];
   const featured=root.querySelector<HTMLElement>('[data-feature]');
   const featuredHead=root.querySelector<HTMLElement>('#featured')!;
   const listHead=root.querySelector<HTMLElement>('[data-list-head]')!;
-  let counts:Record<string,number>={},votesAvailable=false;
-  const state=():BrowseState=>({q:field.value,category:category.value,agent:agent.value,view:view.value});
+  let counts:Record<string,number>=JSON.parse(root.dataset.voteCounts||'{}'),votesAvailable=!!root.dataset.voteCounts;
+  const state=():BrowseState=>({q:field.value,category:['new','top'].includes(category.value)?'':category.value,agent:agent.value,view:['new','top'].includes(category.value)?category.value:'all'});
   const restore=()=>{
    const p=new URLSearchParams(location.search);
    field.value=p.get('q')||'';
-   category.value=p.get('category')||'';if(!category.value)category.value='';
+   category.value=['new','top'].includes(p.get('view')||'')?p.get('view')!:(p.get('category')||'');if(!category.value)category.value='';
    agent.value=p.get('agent')||'';if(!agent.value)agent.value='';
-   view.value=p.get('view')||'all';if(!view.value)view.value='all';
   };
   const update=()=>{
    const s=state(),filtered=!!(s.q.trim()||s.category||s.agent||s.view!=='all');
@@ -116,8 +113,8 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
   };
   field.addEventListener('input',()=>sync());
   field.addEventListener('keydown',e=>{if(e.key==='Escape'){field.value='';sync();}});
-  for(const control of [category,agent,view])control.addEventListener('change',()=>sync(true));
-  clear.addEventListener('click',()=>{field.value='';category.value='';agent.value='';view.value='all';sync(true);});
+  for(const control of [category,agent])control.addEventListener('change',()=>sync(true));
+  clear.addEventListener('click',()=>{field.value='';category.value='';agent.value='';sync(true);});
   root.addEventListener('click',event=>{
    const e=event as MouseEvent;
    const link=(e.target as Element).closest<HTMLAnchorElement>('[data-browse-link]');
@@ -134,13 +131,13 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
 </script>
 <style>
   .discovery [hidden] { display: none !important; }
-  .discovery-controls { display: grid; grid-template-columns: minmax(0, 2.4fr) repeat(3, minmax(0, 1fr)); gap: 2rem; align-items: end; max-width: none; }
+  .discovery-controls { display: grid; grid-template-columns: minmax(0, 36rem) repeat(2, minmax(0, 14rem)); gap: 2rem; align-items: end; max-width: none; }
   .discovery-controls select { display: block; width: 100%; font: inherit; padding: 0.8rem 0; border: 0; border-bottom: 2px solid var(--rule); border-radius: 0; background: var(--page); color: var(--ink); cursor: pointer; }
   .discovery-controls select:focus { outline: none; border-color: var(--orange); }
   .filter-reset:has([hidden]) {display:none;}
   .filter-reset {margin-top:1rem;}
   .case-actions,.entry-actions {display:flex;align-items:center;gap:0.75rem;}
-  @media (max-width: 64rem) { .discovery-controls {grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;} .discovery-controls .search {grid-column:1/-1;} }
+  @media (max-width: 64rem) { .discovery-controls {grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;} .discovery-controls .search {grid-column:1/-1;} }
   @media (max-width: 40rem) { .discovery-controls {grid-template-columns:repeat(2,minmax(0,1fr));} .entry-actions {flex-direction:column;align-items:stretch;gap:0.5rem;} }
   .clear-filters { border: 0; border-bottom: 1px solid var(--ink); background: transparent; padding: 0.8rem 0; font: inherit; cursor: pointer; }
   .feature h3 a,.feature-meta > a,.entry h3 a {color:inherit;text-decoration:none;}
