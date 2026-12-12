@@ -1,4 +1,5 @@
 ---
+import SearchField from '../../components/SearchField.astro';
 import Base from '../../layouts/Base.astro';
 import Article from '../../components/discovery/Article.astro';
 import featureArtwork from '../../../data/discovery-artwork.json';
@@ -17,31 +18,29 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
 <Base title={entry?entry.title:'AI agent use cases'} description={entry?entry.summary.slice(0,157):'Explore real AI agent use cases: what people asked agents to do, how they did it and what happened, with links to the original accounts.'} schemaType={entry?'Article':'WebPage'} noindex>
   {entry?<Article entry={entry}/>:<>
   <div class="discovery" data-discovery>
-    <div class="discovery-heading">
-      <div><h1>AI agent use cases</h1><p class="lede intro">Real examples of people putting AI agents to work. See what they asked them to do, how it went and where to read the original account.</p></div>
+    <h1>AI agent use cases</h1>
+    <p class="lede home-lede">Real examples of people putting AI agents to work. See what they asked them to do, how it went and where to read the original account.</p>
+    <div class="page-search discovery-controls">
+    <div class="search" data-case-search>
+      <SearchField id="case-search" label="Search AI agent use cases" placeholder='Try "customer bookings" or "mentoring"' describedBy="search-help" />
+      <span id="search-help" class="visually-hidden">Filters the examples on this page.</span>
     </div>
-    <div class="with-toc discovery-layout">
-      <nav class="toc" aria-label="On this page"><ol><li><a href="#browse">Search and categories</a></li><li><a href="#featured">Featured example</a></li><li><a href="#more-examples">More examples</a></li></ol></nav>
-      <div>
-    <div class="explore-bar" id="browse">
-      <div class="search use-case-search">
-        <label class="eyebrow" for="case-search">Search AI agent use cases</label>
-        <input id="case-search" type="search" autocomplete="off" placeholder='Try "customer bookings" or "mentoring"' data-search aria-describedby="search-help" />
-        <span id="search-help" class="visually-hidden">Filters the examples on this page.</span>
-      </div>
       <div class="case-category">
         <label class="eyebrow" for="case-category">Category</label>
         <select id="case-category" data-filter><option value="all">All categories</option><option value="everyday-life">Everyday life</option><option value="small-business">Small business</option></select>
       </div>
     </div>
+    <div class="with-toc page-sections">
+      <nav class="toc" aria-label="On this page"><ol><li><a href="#featured">Featured example</a></li><li><a href="#more-examples">More examples</a></li></ol></nav>
+      <div>
     <div class="columns">
       <section class="feed" aria-labelledby="feed-title">
-        <div class="discover-section-head" id="featured"><h2 id="feed-title">Featured example</h2></div>
+        <div class="section-head" id="featured" style="margin-top: 0"><h2 id="feed-title">Featured example</h2></div>
         {featured && <a class:list={['feature',{'feature-with-art':!!artwork}]} href={reviewPath(featured.id)} data-feature data-audience={featured.audience} data-terms={`${featured.title} ${featured.summary} ${featured.tools.join(' ')} ${featured.sourceRecords.map(s=>s.author).join(' ')}`.toLowerCase()}>
           <div class="feature-copy"><p class="feature-category">{featured.audience === 'everyday-life' ? 'EVERYDAY LIFE' : 'SMALL BUSINESS'} <span>↗</span></p><h3>{featured.title}</h3><p>{featured.summary}</p><div class="feature-meta"><span>Read the story</span><span aria-hidden="true">↗</span></div></div>
           {artwork&&<div class="feature-art"><img src={artwork.src} srcset={`${artwork.smallSrc} 640w, ${artwork.src} 1280w`} sizes="(max-width: 900px) calc(100vw - 40px), (max-width: 1024px) 45vw, 40vw" width={artwork.width} height={artwork.height} alt={artwork.alt} loading="eager" fetchpriority="high" decoding="async" /></div>}
         </a>}
-        <div class="list-head" id="more-examples" data-list-head><h2>More examples</h2></div>
+        <div class="section-head" id="more-examples" data-list-head><h2>More examples</h2></div>
         <div class="entries" data-list>
           {ordered.filter(c=>c.id!==featured?.id).map((c, i) => <article class="entry" data-entry data-audience={c.audience} data-terms={`${c.title} ${c.summary} ${c.tools.join(' ')} ${c.sourceRecords.map(s=>s.author).join(' ')}`.toLowerCase()}>
             <div class:list={['entry-icon', `tone-${i % 5}`]} aria-hidden="true">{['✳','↗','▦','✺','⌁'][i%5]}</div>
@@ -62,7 +61,7 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
   import { tokens } from '../../lib/search';
   const root=document.querySelector<HTMLElement>('[data-discovery]');
   if(root){
-    const field=root.querySelector<HTMLInputElement>('[data-search]')!;
+    const field=root.querySelector<HTMLInputElement>('#case-search')!;
     const filter=root.querySelector<HTMLSelectElement>('[data-filter]')!;
     const entries=[...root.querySelectorAll<HTMLElement>('[data-entry], [data-feature]')];
     const featuredHead=root.querySelector<HTMLElement>('#featured')!;
@@ -89,15 +88,12 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
 </script>
 <style>
   .discovery [hidden] { display: none !important; }
-  .discovery-heading { padding-bottom: 2rem; }
-  .intro { max-width: 48rem; }
-  .explore-bar { display: grid; grid-template-columns: minmax(0, 36rem) minmax(10rem, 14rem); gap: 2rem; align-items: end; scroll-margin-top: 5rem; }
-  .use-case-search { max-width: none; }
+  .discovery-controls { display: grid; grid-template-columns: minmax(0, 36rem) minmax(10rem, 14rem); gap: 2rem; align-items: end; max-width: none; }
+  @media (max-width: 64rem) { .discovery-controls { grid-template-columns: minmax(0, 36rem); gap: 1.5rem; } .case-category { max-width: 14rem; } }
   .case-category select { display: block; width: 100%; font: inherit; padding: 0.8rem 0; border: 0; border-bottom: 2px solid var(--rule); border-radius: 0; background: var(--page); color: var(--ink); cursor: pointer; }
   .case-category select:focus { outline: none; border-color: var(--orange); }
-  .columns { margin-top: 2.5rem; }
-  .discover-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; scroll-margin-top: 5rem; }
-  .discover-section-head h2, .list-head h2 { font-size: var(--type-section); }
+  .section-head { scroll-margin-top: 5rem; }
+  .section-head + .feature { margin-top: 1.5rem; }
   .feature { display: grid; background: var(--band); color: var(--ink); text-decoration: none; overflow: hidden; }
   .feature-with-art { grid-template-columns: 1.15fr 1fr; }
   .feature-copy { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 3vw, 3rem); min-width: 0; }
@@ -110,7 +106,6 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
   .feature-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; aspect-ratio: 3/2; }
   .feature:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
   .feature:has(.feature-art) .feature-copy { min-height: 27.5rem; }
-  .list-head { border-bottom: 1px solid var(--rule); padding: 2.5rem 0 1.1rem; scroll-margin-top: 5rem; }
   .entry { display: flex; align-items: start; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--hair); }
   .entry-icon { flex: 0 0 3rem; height: 3rem; display: grid; place-items: center; font-size: 1.5rem; background: var(--band); }
   .tone-1 { background: var(--lavender); } .tone-2 { background: var(--orange); } .tone-3 { background: var(--sage); } .tone-4 { background: var(--aside); }
@@ -123,7 +118,6 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
   .save { border: 0; background: none; color: var(--muted); font: 400 1.35rem/1.5 var(--sans); padding: 0.5rem; cursor: pointer; }
   .save[aria-pressed=true] { color: var(--ink); background: var(--lavender); }
   .empty { padding: 1.5rem 0; color: var(--muted); }
-  .discovery button:focus-visible, .discovery a:focus-visible, .discovery input:focus-visible, .discovery select:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
   @media (max-width: 56.25rem) {
     .feature-with-art { grid-template-columns: 1fr; }
     .feature-art { order: -1; }
@@ -131,7 +125,6 @@ const artwork=featureArtwork.items.find(item=>item.caseId===featured?.id&&item.s
     .feature:has(.feature-art) .feature-copy { min-height: 0; }
   }
   @media (max-width: 40rem) {
-    .explore-bar { grid-template-columns: 1fr; gap: 1.5rem; }
     .feature-copy { padding: 1.5rem; }
     .entry { gap: 0.75rem; }
     .entry-icon { flex-basis: 2.5rem; height: 2.5rem; font-size: 1.35rem; }

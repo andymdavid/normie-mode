@@ -1,12 +1,12 @@
 ---
+import SearchField from './SearchField.astro';
 import { searchEntries } from '../lib/search-index';
 interface Props { placeholder?: string }
 const { placeholder = 'Try "Excel", "write my CV" or "vibe coding"' } = Astro.props;
 const entries = searchEntries();
 ---
 <div class="search" data-search>
-  <label class="eyebrow" for="q">What do you want AI to do?</label>
-  <input id="q" type="search" autocomplete="off" placeholder={placeholder} aria-controls="search-results" />
+  <SearchField id="q" label="What do you want AI to do?" placeholder={placeholder} controls="search-results" />
   <ul id="search-results" hidden></ul>
   <script type="application/json" data-entries set:html={JSON.stringify(entries)} />
 </div>

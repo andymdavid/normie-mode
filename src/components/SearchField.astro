@@ -1,0 +1,6 @@
+---
+interface Props { id: string; label: string; placeholder: string; controls?: string; describedBy?: string }
+const { id, label, placeholder, controls, describedBy } = Astro.props;
+---
+<label class="eyebrow" for={id}>{label}</label>
+<input id={id} type="search" autocomplete="off" placeholder={placeholder} aria-controls={controls} aria-describedby={describedBy} />

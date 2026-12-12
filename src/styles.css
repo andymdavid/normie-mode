@@ -344,3 +344,7 @@ article h2 { margin-top: 2.5rem; }
 .page-h2 + .section-sub { margin-top: 0; }
 .plain-list { margin: 0 0 0.5rem; padding-left: 1.1rem; }
 .plain-list li { margin: 0.15rem 0; }
+
+/* Shared landing-page rhythm, used by comparison and discovery. */
+.page-search { margin-top: 2rem; max-width: 36rem; }
+.page-sections { margin-top: 3.5rem; }
