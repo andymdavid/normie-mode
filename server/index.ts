@@ -1,3 +1,4 @@
+import {discoveryEmail} from './discovery-email';
 import {discoveryVotes} from './discovery-votes';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -166,6 +167,7 @@ async function routeRequest(request: Request) {
   const redirect = canonicalRedirect(request);
   if (redirect) return redirect;
 
+  if (pathname === '/api/discovery/email-list') return discoveryEmail(request);
   if (pathname === '/api/discovery/votes') return discoveryVotes(request);
 
   if (pathname === '/api/subscribe') {

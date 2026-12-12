@@ -4,6 +4,9 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Discovery puts search and filters on one desktop row; New badges open the New view. Feature text sits nearer its bottom rule with a smaller, consistent gap to the following section.
+- Restored private bookmark saves and a saved-list email card, with reload persistence, copyable links and clear availability states. Public rating uses upvotes only. Email delivery requires configured credentials, sender and durable storage; no newsletter enrolment is bundled with saving.
+
 - Discovery searches the full account and job synonyms, with typo tolerance, linked category/agent views, shareable filters and a rolling 14-day New view. Stable SVG job icons replace arbitrary repeated symbols.
 - Added durable anonymous upvotes and Top rated sorting, with duplicate prevention and rate limits. Voting remains unavailable until live persistent storage is configured; browser-only hearts no longer imply shared ratings.
 

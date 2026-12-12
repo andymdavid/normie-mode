@@ -1,0 +1,12 @@
+---
+interface Props {id:string;title:string}
+const {id,title}=Astro.props;
+---
+<button class="save-button" type="button" data-save={id} aria-label={`Save ${title}`} aria-pressed="false" aria-controls="saved-list-card"><svg width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2h10v14l-5-3-5 3z"/></svg><span data-save-label>Save</span></button>
+<style>
+.save-button {display:flex;align-items:center;justify-content:center;gap:0.4rem;min-height:2.75rem;border:1px solid var(--hair);background:var(--page);color:var(--ink);font:500 var(--type-label) var(--mono);padding:0.5rem 0.75rem;cursor:pointer;white-space:nowrap;}
+.save-button[aria-pressed=true] {background:var(--lavender);border-color:var(--ink);}
+.save-button[aria-pressed=true] svg {fill:currentColor;}
+.save-button:hover {border-color:var(--ink);}
+@media (max-width:40rem) {.save-button {padding:0.5rem;min-width:2.75rem;} .save-button [data-save-label] {display:none;}}
+</style>

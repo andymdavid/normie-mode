@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {openVoteStore} from '../../server/discovery-votes';
+import {savedListEmailHandler,discoveryEmail} from '../../server/discovery-email';
+const dir=mkdtempSync(join(tmpdir(),'normie-email-'));
+try{
+ const db=await openVoteStore(join(dir,'store.sqlite'));const calls:{url:string;options:RequestInit}[]=[];
+ const transport=async(url:RequestInfo|URL,options?:RequestInit)=>{calls.push({url:String(url),options:options!});return Response.json({id:'stub-message'});};
+ const handler=savedListEmailHandler(db,[{id:'one',title:'A trusted example'}],{apiKey:'test-only-not-real',from:'Normie <test@example.test>'},transport as typeof fetch);
+ const key=randomUUID();const send=(patch:Record<string,unknown>={},origin='https://normiemode.com')=>handler(new Request('https://normiemode.com/api/discovery/email-list',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({email:'reader@example.test',ids:['one'],requestId:key,...patch})}));
+ assert.equal((await send()).status,200);assert.equal(calls.length,1);
+ assert.equal((await send()).status,200);assert.equal(calls.length,1,'accepted retry must not call provider');
+ const body=JSON.parse(calls[0].options.body as string);assert.equal(body.to[0],'reader@example.test');assert(body.text.includes('https://normiemode.com/preview/discover/one'));assert(body.text.includes('A trusted example'));assert(!JSON.stringify(body).includes('newsletter'));
+ assert.equal((await send({email:'other@example.test'})).status,409);
+ assert.equal((await send({ids:['unknown'],requestId:randomUUID()})).status,400);
+ assert.equal((await send({},'https://evil.example')).status,403);
+ for(let i=0;i<2;i++)assert.equal((await send({requestId:randomUUID()})).status,200);
+ assert.equal((await send({requestId:randomUUID()})).status,429);
+ const rows=db.query('SELECT * FROM list_email_requests').all();assert(!JSON.stringify(rows).includes('reader@example.test'),'recipient stored only as salted hash');
+ let attempts=0;const fail=savedListEmailHandler(db,[{id:'one',title:'A trusted example'}],{apiKey:'test-only-not-real',from:'test@example.test'},(async()=>{attempts++;throw Error('stub network failure');}) as typeof fetch);
+ const requestId=randomUUID();const retry=()=>fail(new Request('https://normiemode.com/api/discovery/email-list',{method:'POST',headers:{origin:'https://normiemode.com','content-type':'application/json'},body:JSON.stringify({email:'failure@example.test',ids:['one'],requestId})}));
+ assert.equal((await retry()).status,502);assert.equal((await retry()).status,429);assert.equal(attempts,1);
+ const original=process.env.RESEND_API_KEY;delete process.env.RESEND_API_KEY;
+ assert.deepEqual(await(await discoveryEmail(new Request('https://normiemode.com/api/discovery/email-list'))).json(),{available:false});
+ if(original)process.env.RESEND_API_KEY=original;
+ db.close();const reopened=await openVoteStore(join(dir,'store.sqlite'));const replay=savedListEmailHandler(reopened,[{id:'one',title:'A trusted example'}],{apiKey:'test-only-not-real',from:'test@example.test'},(async()=>{throw Error('replay must not send');}) as typeof fetch);assert.equal((await replay(new Request('https://normiemode.com/api/discovery/email-list',{method:'POST',headers:{origin:'https://normiemode.com','content-type':'application/json'},body:JSON.stringify({email:'reader@example.test',ids:['one'],requestId:key})}))).status,200);reopened.close();console.log('Email request validation, trusted links, recipient hashing, idempotency, rate limits and provider-error states passed. Transport was stubbed; no mail sent.');
+}finally{rmSync(dir,{recursive:true,force:true});}

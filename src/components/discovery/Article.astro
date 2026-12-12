@@ -1,6 +1,7 @@
 ---
 import type {ReviewEntry} from '../../lib/discovery-review';
 import BrowseLabels from './BrowseLabels.astro';
+import SaveButton from './SaveButton.astro';
 import VoteButton from './VoteButton.astro';
 import TryItYourself from './TryItYourself.astro';
 interface Props { entry:ReviewEntry }
@@ -15,7 +16,7 @@ const paragraphs=(value:string)=>value.split(/\n\s*\n/).filter(Boolean);
       {c.sourceRecords.map(s=><a href={s.url} target="_blank" rel="noopener noreferrer" title={s.title}>{s.author}<span> · {new URL(s.url).hostname.replace(/^www\./,'')}{s.publishedAt&&` · ${s.publishedAt}`} ↗</span></a>)}
     </div>
     <BrowseLabels id={c.id} audience={c.audience}/>
-    <div class="article-vote"><VoteButton id={c.id} title={c.title}/><span role="status" data-vote-status></span></div>
+    <div class="article-vote"><VoteButton id={c.id} title={c.title}/><SaveButton id={c.id} title={c.title}/><span role="status" data-vote-status></span></div>
     <p class="lede article-summary">{c.summary}</p>
   </header>
   <div class="article-body">

@@ -1,0 +1,86 @@
+---
+import type {ReviewEntry} from '../../lib/discovery-review';
+interface Props {cases:ReviewEntry[]}
+const {cases}=Astro.props;
+const items=cases.map(c=>({id:c.id,title:c.title,url:`https://normiemode.com/preview/discover/${c.id}`}));
+---
+<button class="saved-list-launcher" data-open-saved type="button" aria-controls="saved-list-card" hidden>Saved list</button>
+<section class="saved-list-card" id="saved-list-card" data-save-card aria-labelledby="saved-list-title" hidden>
+ <button class="save-close" type="button" data-save-close aria-label="Close saved list">×</button>
+ <h2 id="saved-list-title">Saved. Email your list?</h2>
+ <p class="save-count" data-save-count aria-live="polite"></p>
+ <form data-save-form>
+  <div class="footer-field">
+   <label class="visually-hidden" for="saved-list-email">Your email address</label>
+   <input id="saved-list-email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required maxlength="254" />
+   <button type="submit" data-save-send disabled>Send my list</button>
+  </div>
+  <p class="save-status" data-save-status role="status">Checking email availability…</p>
+ </form>
+ <button class="copy-saved" type="button" data-copy-saved>Copy saved links</button>
+ <textarea class="copy-fallback" data-copy-fallback readonly aria-label="Saved links to copy" hidden></textarea>
+ <script type="application/json" data-save-items set:html={JSON.stringify(items).replace(/</g,'\u003c')}/>
+</section>
+<style>
+.saved-list-card[hidden],.saved-list-launcher[hidden],.copy-fallback[hidden] {display:none!important;}
+.saved-list-launcher {position:fixed;right:max(1.25rem,env(safe-area-inset-right));bottom:max(1.25rem,env(safe-area-inset-bottom));z-index:19;padding:0.75rem 1rem;font:500 var(--type-small) var(--sans);border:1px solid var(--ink);background:var(--page);color:var(--ink);cursor:pointer;}
+.saved-list-card {--footer-ink:var(--ink);--footer-muted:var(--muted);position:fixed;right:max(1.25rem,env(safe-area-inset-right));bottom:max(1.25rem,env(safe-area-inset-bottom));z-index:20;width:34rem;max-width:calc(100vw - 2.5rem);max-height:calc(100dvh - 2.5rem);overflow:auto;background:var(--page);color:var(--ink);border:1px solid var(--rule);padding:1.5rem;box-shadow:0 0.5rem 2rem #0002;}
+.saved-list-card h2 {font-size:var(--type-subheading);margin:0 2rem 0.75rem 0;}
+.save-close {position:absolute;right:0.75rem;top:0.5rem;border:0;background:transparent;font:400 1.5rem var(--sans);cursor:pointer;padding:0.25rem 0.5rem;color:var(--ink);}
+.save-count,.save-status {font-size:var(--type-small);color:var(--muted);margin:0.75rem 0;}
+.copy-saved {border:0;border-bottom:1px solid var(--ink);padding:0;background:transparent;font:inherit;color:var(--ink);cursor:pointer;font-size:var(--type-small);}
+.copy-fallback {display:block;width:100%;margin-top:1rem;min-height:7rem;font:var(--type-small)/1.5 var(--mono);}
+.saved-list-card .footer-field button:disabled {opacity:0.5;cursor:default;}
+@media (max-width:40rem) {.saved-list-card .footer-field {display:grid;grid-template-columns:1fr;} .saved-list-card .footer-field input {min-height:3rem;} .saved-list-card .footer-field button {min-height:2.75rem;margin:0.35rem;} }
+</style>
+<script>
+ const card=document.querySelector<HTMLElement>('[data-save-card]');
+ if(card){
+  const items:{id:string;title:string;url:string}[]=JSON.parse(card.querySelector('[data-save-items]')!.textContent!);
+  const known=new Set(items.map(item=>item.id));
+  const launcher=document.querySelector<HTMLButtonElement>('[data-open-saved]')!;
+  const buttons=[...document.querySelectorAll<HTMLButtonElement>('[data-save]')];
+  const form=card.querySelector<HTMLFormElement>('[data-save-form]')!;
+  const email=card.querySelector<HTMLInputElement>('input[type="email"]')!;
+  const send=card.querySelector<HTMLButtonElement>('[data-save-send]')!;
+  const status=card.querySelector<HTMLElement>('[data-save-status]')!;
+  let saved:string[]=[],available=false,persistent=true,sending=false,requestId=crypto.randomUUID(),lastTrigger:HTMLButtonElement|undefined;
+  const read=()=>{try{const value=JSON.parse(localStorage.getItem('normie-preview-saved')||'[]');saved=Array.isArray(value)?[...new Set(value.filter((id:unknown):id is string=>typeof id==='string'&&known.has(id)))]:[];}catch{persistent=false;}};
+  const paint=()=>{
+   for(const button of buttons){const on=saved.includes(button.dataset.save!);button.setAttribute('aria-pressed',String(on));button.querySelector('[data-save-label]')!.textContent=on?'Saved':'Save';}
+   card.querySelector('[data-save-count]')!.textContent=`${saved.length} ${saved.length===1?'example':'examples'} saved${persistent?' on this browser.':' for this visit. Browser storage is unavailable.'}`;
+   send.disabled=sending||!available||!saved.length;
+   if(!saved.length)card.hidden=true;
+   launcher.hidden=!saved.length||!card.hidden;launcher.textContent=`Saved list (${saved.length})`;
+  };
+  const close=()=>{card.hidden=true;paint();lastTrigger?.focus();};
+  launcher.addEventListener('click',()=>{lastTrigger=launcher;card.hidden=false;paint();email.focus();});
+  for(const button of buttons)button.addEventListener('click',()=>{
+   const id=button.dataset.save!,on=saved.includes(id);saved=on?saved.filter(value=>value!==id):[...saved,id];
+   try{localStorage.setItem('normie-preview-saved',JSON.stringify(saved));persistent=true;}catch{persistent=false;}
+   requestId=crypto.randomUUID();paint();
+   if(!on){lastTrigger=button;card.hidden=false;paint();}
+  });
+  card.querySelector('[data-save-close]')!.addEventListener('click',close);
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!card.hidden){event.preventDefault();close();}});
+  window.addEventListener('storage',event=>{if(event.key==='normie-preview-saved'){read();paint();}});
+  email.addEventListener('input',()=>{requestId=crypto.randomUUID();send.disabled=sending||!available||!saved.length;});
+  const text=()=>items.filter(item=>saved.includes(item.id)).map(item=>`${item.title}\n${item.url}`).join('\n\n');
+  card.querySelector('[data-copy-saved]')!.addEventListener('click',async()=>{
+   try{await navigator.clipboard.writeText(text());status.textContent='Saved links copied.';}
+   catch{const fallback=card.querySelector<HTMLTextAreaElement>('[data-copy-fallback]')!;fallback.value=text();fallback.hidden=false;fallback.focus();fallback.select();status.textContent='Select and copy your saved links below.';}
+  });
+  form.addEventListener('submit',async event=>{
+   event.preventDefault();if(!available||!saved.length||!form.reportValidity())return;
+   sending=true;send.disabled=true;const submittedKey=requestId;status.textContent='Sending your list…';
+   try{
+    const response=await fetch('/api/discovery/email-list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value.trim(),ids:saved,requestId})});
+    const result=await response.json();if(!response.ok)throw Error(result.error||'Your list could not be emailed. Please try again.');
+    status.textContent=submittedKey===requestId?'Email queued. Check your inbox for your saved list.':'Your earlier list is queued. Send again to include your changes.';
+   }catch(error){status.textContent=error instanceof Error?error.message:'Your list could not be emailed. Please try again.';}
+   finally{sending=false;send.disabled=!available||!saved.length;}
+  });
+  read();paint();
+  void fetch('/api/discovery/email-list',{cache:'no-store'}).then(response=>response.ok?response.json():{available:false}).then(result=>{available=result.available===true;status.textContent=available?'We’ll email these links to you.':'Email delivery is not available yet. You can copy your saved links.';paint();}).catch(()=>{status.textContent='Email delivery is not available yet. You can copy your saved links.';paint();});
+ }
+</script>

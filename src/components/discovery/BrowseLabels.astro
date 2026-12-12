@@ -7,7 +7,7 @@ const {id,audience}=Astro.props,meta=browseMeta(id);
   <a href={browseHref({category:audience})} data-browse-link>{CATEGORIES[audience]??audience}</a>
   <span aria-hidden="true">·</span>
   {meta.agents.map(agent=><a href={browseHref({agent})} data-browse-link title={meta.agentName}>{AGENTS[agent]??agent}</a>)}
-  <span class="badge plain" data-new={meta.addedAt} hidden={!isNew(meta.addedAt)} title={`Added to Normie Mode ${meta.addedAt.slice(0,10)}`}>New</span>
+  <a href={browseHref({view:'new'})} data-browse-link class="badge plain" data-new={meta.addedAt} hidden={!isNew(meta.addedAt)} title={`Added to Normie Mode ${meta.addedAt.slice(0,10)}`}>New</a>
 </div>
 <style>
 .browse-labels {display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;font:400 var(--type-label)/1.5 var(--mono);color:var(--muted);}
