@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Featured discovery cards have roomier typography and a generated Norm scene in place of the paper placeholder. Added responsive artwork, retained prompt/provenance and repeatable illustration guidance for future features.
+
 - Discovery uses the homepage’s left section menu, concrete page copy and a single content column. Removed the editorial strip, directory slogan, redundant right sidebar and inactive voting controls.
 
 - Discovery entries now open as rendered article pages with their own URLs, titles and canonicals. Removed the internal source-status label and replaced modal typography with explicit article spacing; old case hash links forward to the new pages.

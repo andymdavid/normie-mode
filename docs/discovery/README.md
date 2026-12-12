@@ -197,3 +197,6 @@ To prepare a deliberate new snapshot, first assemble an ignored review manifest 
 
 
 The directory no longer embeds complete articles in a modal or a JSON template. Article and guidance components render semantic HTML with explicit title/source/summary/section spacing. Only search, local saves, hash-link compatibility and prompt copying need JavaScript. Noindex remains active throughout editorial testing; standalone pages prepare the appropriate structure for later indexing without claiming search benefits during noindex review.
+
+
+Featured-card art direction, production recipe and the current supervised generation boundary are in [Featured illustrations](FEATURE_ARTWORK.md). Reviewed assets are separate from accepted article text and joined by case ID.

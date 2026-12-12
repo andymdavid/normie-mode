@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "caseId": "mira-investment-document-preparation",
+      "status": "reviewed",
+      "src": "/discovery/norm-investment-forms-v1-1280.webp",
+      "smallSrc": "/discovery/norm-investment-forms-v1-640.webp",
+      "width": 1280,
+      "height": 853,
+      "alt": "Norm reviewing paperwork beside a laptop with an envelope symbol.",
+      "kind": "AI-generated editorial illustration",
+      "reference": "/norm-default.jpg",
+      "referenceSha256": "8c711e80b616d670587b57a1f4514cff42e6daba3d07226e26dcca057922205b",
+      "promptFile": "docs/discovery/artwork/investment-forms-v1.txt",
+      "sha256": "2ce58b6f8a77299fd9d32e376aaf1aa9095436d1a46389d3f600231d075346cd",
+      "smallSha256": "e061a4778d329bb17b2a90a81299d950f7e6577c9665bd1ab29c5d398d03f7cf",
+      "generatedAt": "2026-12-12",
+      "review": "Mascot identity and task relevance inspected. Illustrative scene; not a depiction of the original author or evidence of the workflow."
+    }
+  ]
+}
