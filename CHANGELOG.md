@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Saved list now opens a modal with direct article links, individual removal and copy-links. Saving no longer interrupts browsing. Removed unavailable email controls from this flow.
+
 - Folded New into the discovery Categories menu and removed the separate View selector. New badges and existing New-view links still open the filtered list.
 
 - Discovery puts search and filters on one desktop row; New badges open the New view. Feature text sits nearer its bottom rule with a smaller, consistent gap to the following section.

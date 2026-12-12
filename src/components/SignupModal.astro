@@ -25,7 +25,7 @@
     const shownKey = 'normie-mode-exit-signup-shown';
     const subscribedKey = 'intelligence-snacks-subscribed';
     const openModal = () => {
-      if (document.querySelector('[data-save-card]:not([hidden])')) return;
+      if (document.querySelector('[data-save-card][open]')) return;
       if (!modal.open) modal.showModal();
       requestAnimationFrame(() => modal.querySelector<HTMLInputElement>('input[type="email"]')?.focus());
     };

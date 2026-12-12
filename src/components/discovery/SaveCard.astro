@@ -4,83 +4,81 @@ interface Props {cases:ReviewEntry[]}
 const {cases}=Astro.props;
 const items=cases.map(c=>({id:c.id,title:c.title,url:`https://normiemode.com/preview/discover/${c.id}`}));
 ---
-<button class="saved-list-launcher" data-open-saved type="button" aria-controls="saved-list-card" hidden>Saved list</button>
-<section class="saved-list-card" id="saved-list-card" data-save-card aria-labelledby="saved-list-title" hidden>
+<button class="saved-list-launcher" data-open-saved type="button" aria-haspopup="dialog" aria-controls="saved-list-card" hidden>Saved list</button>
+<dialog class="saved-list-dialog" id="saved-list-card" data-save-card aria-labelledby="saved-list-title" aria-describedby="saved-list-count">
  <button class="save-close" type="button" data-save-close aria-label="Close saved list">×</button>
- <h2 id="saved-list-title">Saved. Email your list?</h2>
- <p class="save-count" data-save-count aria-live="polite"></p>
- <form data-save-form>
-  <div class="footer-field">
-   <label class="visually-hidden" for="saved-list-email">Your email address</label>
-   <input id="saved-list-email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required maxlength="254" />
-   <button type="submit" data-save-send disabled>Send my list</button>
-  </div>
-  <p class="save-status" data-save-status role="status">Checking email availability…</p>
- </form>
+ <h2 id="saved-list-title" tabindex="-1">Your saved examples</h2>
+ <p class="save-count" id="saved-list-count" data-save-count aria-live="polite"></p>
+ <ul class="saved-links" data-saved-links></ul>
+ <p class="saved-empty" data-saved-empty hidden>No saved examples yet. Use the bookmark beside an example to add it here.</p>
  <button class="copy-saved" type="button" data-copy-saved>Copy saved links</button>
+ <p class="save-status" data-save-status role="status"></p>
  <textarea class="copy-fallback" data-copy-fallback readonly aria-label="Saved links to copy" hidden></textarea>
  <script type="application/json" data-save-items set:html={JSON.stringify(items).replace(/</g,'\u003c')}/>
-</section>
+</dialog>
 <style>
-.saved-list-card[hidden],.saved-list-launcher[hidden],.copy-fallback[hidden] {display:none!important;}
+.saved-list-launcher[hidden],.copy-fallback[hidden],.saved-empty[hidden] {display:none!important;}
 .saved-list-launcher {position:fixed;right:max(1.25rem,env(safe-area-inset-right));bottom:max(1.25rem,env(safe-area-inset-bottom));z-index:19;padding:0.75rem 1rem;font:500 var(--type-small) var(--sans);border:1px solid var(--ink);background:var(--page);color:var(--ink);cursor:pointer;}
-.saved-list-card {--footer-ink:var(--ink);--footer-muted:var(--muted);position:fixed;right:max(1.25rem,env(safe-area-inset-right));bottom:max(1.25rem,env(safe-area-inset-bottom));z-index:20;width:34rem;max-width:calc(100vw - 2.5rem);max-height:calc(100dvh - 2.5rem);overflow:auto;background:var(--page);color:var(--ink);border:1px solid var(--rule);padding:1.5rem;box-shadow:0 0.5rem 2rem #0002;}
-.saved-list-card h2 {font-size:var(--type-subheading);margin:0 2rem 0.75rem 0;}
-.save-close {position:absolute;right:0.75rem;top:0.5rem;border:0;background:transparent;font:400 1.5rem var(--sans);cursor:pointer;padding:0.25rem 0.5rem;color:var(--ink);}
-.save-count,.save-status {font-size:var(--type-small);color:var(--muted);margin:0.75rem 0;}
-.copy-saved {border:0;border-bottom:1px solid var(--ink);padding:0;background:transparent;font:inherit;color:var(--ink);cursor:pointer;font-size:var(--type-small);}
+.saved-list-dialog {position:fixed;margin:auto;width:min(42rem,calc(100% - 2.5rem));max-height:calc(100dvh - 2.5rem);overflow:auto;background:var(--page);color:var(--ink);border:1px solid var(--rule);padding:2rem;box-shadow:0 0.5rem 2rem #0002;}
+.saved-list-dialog::backdrop {background:rgb(0 0 0 / 0.58);}
+.saved-list-dialog h2 {font-size:var(--type-section);margin:0 2rem 1rem 0;}
+.save-close {position:absolute;right:0.75rem;top:0.5rem;border:0;background:transparent;font:400 1.5rem var(--sans);cursor:pointer;padding:0.25rem 0.5rem;color:var(--ink);min-width:2.75rem;min-height:2.75rem;}
+.save-count,.save-status,.saved-empty {font-size:var(--type-small);color:var(--muted);margin:0.75rem 0;}
+.saved-links {list-style:none;padding:0;margin:1.5rem 0;}
+.saved-links :global(li) {display:flex;align-items:start;gap:1rem;border-top:1px solid var(--hair);padding:1rem 0;}
+.saved-links :global(a) {flex:1;min-width:0;font-size:var(--type-body);line-height:1.5;text-decoration:underline;text-underline-offset:0.15em;}
+.saved-links :global(a:hover) {text-decoration:underline;}
+.saved-links :global(button) {border:1px solid var(--hair);padding:0.5rem 0.75rem;min-height:2.75rem;background:var(--page);color:var(--ink);font:500 var(--type-label) var(--mono);cursor:pointer;}
+.saved-links :global(button:hover) {border-color:var(--ink);}
+.copy-saved {border:0;border-bottom:1px solid var(--ink);padding:0.5rem 0;background:transparent;font:inherit;color:var(--ink);cursor:pointer;font-size:var(--type-small);}
+.copy-saved:disabled {opacity:0.5;cursor:default;}
 .copy-fallback {display:block;width:100%;margin-top:1rem;min-height:7rem;font:var(--type-small)/1.5 var(--mono);}
-.saved-list-card .footer-field button:disabled {opacity:0.5;cursor:default;}
-@media (max-width:40rem) {.saved-list-card .footer-field {display:grid;grid-template-columns:1fr;} .saved-list-card .footer-field input {min-height:3rem;} .saved-list-card .footer-field button {min-height:2.75rem;margin:0.35rem;} }
+@media (max-width:40rem) {.saved-list-dialog {padding:1.5rem;}}
 </style>
 <script>
- const card=document.querySelector<HTMLElement>('[data-save-card]');
+ const card=document.querySelector<HTMLDialogElement>('[data-save-card]');
  if(card){
   const items:{id:string;title:string;url:string}[]=JSON.parse(card.querySelector('[data-save-items]')!.textContent!);
-  const known=new Set(items.map(item=>item.id));
+  const byId=new Map(items.map(item=>[item.id,item]));
   const launcher=document.querySelector<HTMLButtonElement>('[data-open-saved]')!;
   const buttons=[...document.querySelectorAll<HTMLButtonElement>('[data-save]')];
-  const form=card.querySelector<HTMLFormElement>('[data-save-form]')!;
-  const email=card.querySelector<HTMLInputElement>('input[type="email"]')!;
-  const send=card.querySelector<HTMLButtonElement>('[data-save-send]')!;
+  const list=card.querySelector<HTMLUListElement>('[data-saved-links]')!;
+  const heading=card.querySelector<HTMLElement>('#saved-list-title')!;
   const status=card.querySelector<HTMLElement>('[data-save-status]')!;
-  let saved:string[]=[],available=false,persistent=true,sending=false,requestId=crypto.randomUUID(),lastTrigger:HTMLButtonElement|undefined;
-  const read=()=>{try{const value=JSON.parse(localStorage.getItem('normie-preview-saved')||'[]');saved=Array.isArray(value)?[...new Set(value.filter((id:unknown):id is string=>typeof id==='string'&&known.has(id)))]:[];}catch{persistent=false;}};
+  const copy=card.querySelector<HTMLButtonElement>('[data-copy-saved]')!;
+  const fallback=card.querySelector<HTMLTextAreaElement>('[data-copy-fallback]')!;
+  let saved:string[]=[],persistent=true;
+  const read=()=>{try{const value=JSON.parse(localStorage.getItem('normie-preview-saved')||'[]');saved=Array.isArray(value)?[...new Set(value.filter((id:unknown):id is string=>typeof id==='string'&&byId.has(id)))]:[];}catch{persistent=false;}};
+  const text=()=>saved.map(id=>`${byId.get(id)!.title}\n${byId.get(id)!.url}`).join('\n\n');
+  const persist=()=>{try{localStorage.setItem('normie-preview-saved',JSON.stringify(saved));persistent=true;}catch{persistent=false;}};
   const paint=()=>{
+   const listHadFocus=list.contains(document.activeElement);
    for(const button of buttons){const on=saved.includes(button.dataset.save!);button.setAttribute('aria-pressed',String(on));button.querySelector('[data-save-label]')!.textContent=on?'Saved':'Save';}
    card.querySelector('[data-save-count]')!.textContent=`${saved.length} ${saved.length===1?'example':'examples'} saved${persistent?' on this browser.':' for this visit. Browser storage is unavailable.'}`;
-   send.disabled=sending||!available||!saved.length;
-   if(!saved.length)card.hidden=true;
-   launcher.hidden=!saved.length||!card.hidden;launcher.textContent=`Saved list (${saved.length})`;
+   list.replaceChildren(...saved.map((id,index)=>{
+    const item=byId.get(id)!,row=document.createElement('li'),link=document.createElement('a'),remove=document.createElement('button');
+    link.href=new URL(item.url).pathname;link.textContent=item.title;
+    remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label',`Remove ${item.title}`);
+    remove.addEventListener('click',()=>{saved=saved.filter(value=>value!==id);persist();paint();const links=list.querySelectorAll('a');(links[Math.min(index,links.length-1)]||heading).focus();});
+    row.append(link,remove);return row;
+   }));
+   card.querySelector<HTMLElement>('[data-saved-empty]')!.hidden=saved.length>0;
+   copy.disabled=!saved.length;fallback.value=text();if(!saved.length)fallback.hidden=true;
+   status.textContent='';launcher.hidden=!saved.length||card.open;launcher.textContent=`Saved list (${saved.length})`;
+   if(listHadFocus)heading.focus();
   };
-  const close=()=>{card.hidden=true;paint();lastTrigger?.focus();};
-  launcher.addEventListener('click',()=>{lastTrigger=launcher;card.hidden=false;paint();email.focus();});
+  launcher.addEventListener('click',()=>{card.showModal();paint();heading.focus();});
   for(const button of buttons)button.addEventListener('click',()=>{
-   const id=button.dataset.save!,on=saved.includes(id);saved=on?saved.filter(value=>value!==id):[...saved,id];
-   try{localStorage.setItem('normie-preview-saved',JSON.stringify(saved));persistent=true;}catch{persistent=false;}
-   requestId=crypto.randomUUID();paint();
-   if(!on){lastTrigger=button;card.hidden=false;paint();}
+   const id=button.dataset.save!;saved=saved.includes(id)?saved.filter(value=>value!==id):[...saved,id];persist();paint();
   });
-  card.querySelector('[data-save-close]')!.addEventListener('click',close);
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!card.hidden){event.preventDefault();close();}});
+  card.querySelector('[data-save-close]')!.addEventListener('click',()=>card.close());
+  card.addEventListener('close',()=>{paint();const target=!launcher.hidden?launcher:(buttons.find(button=>button.getClientRects().length>0)||document.querySelector<HTMLElement>('#case-search,.breadcrumb a'));target?.focus();});
+  card.addEventListener('click',event=>{if(event.target!==card)return;const bounds=card.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)card.close();});
   window.addEventListener('storage',event=>{if(event.key==='normie-preview-saved'){read();paint();}});
-  email.addEventListener('input',()=>{requestId=crypto.randomUUID();send.disabled=sending||!available||!saved.length;});
-  const text=()=>items.filter(item=>saved.includes(item.id)).map(item=>`${item.title}\n${item.url}`).join('\n\n');
-  card.querySelector('[data-copy-saved]')!.addEventListener('click',async()=>{
+  copy.addEventListener('click',async()=>{
    try{await navigator.clipboard.writeText(text());status.textContent='Saved links copied.';}
-   catch{const fallback=card.querySelector<HTMLTextAreaElement>('[data-copy-fallback]')!;fallback.value=text();fallback.hidden=false;fallback.focus();fallback.select();status.textContent='Select and copy your saved links below.';}
-  });
-  form.addEventListener('submit',async event=>{
-   event.preventDefault();if(!available||!saved.length||!form.reportValidity())return;
-   sending=true;send.disabled=true;const submittedKey=requestId;status.textContent='Sending your list…';
-   try{
-    const response=await fetch('/api/discovery/email-list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value.trim(),ids:saved,requestId})});
-    const result=await response.json();if(!response.ok)throw Error(result.error||'Your list could not be emailed. Please try again.');
-    status.textContent=submittedKey===requestId?'Email queued. Check your inbox for your saved list.':'Your earlier list is queued. Send again to include your changes.';
-   }catch(error){status.textContent=error instanceof Error?error.message:'Your list could not be emailed. Please try again.';}
-   finally{sending=false;send.disabled=!available||!saved.length;}
+   catch{fallback.value=text();fallback.hidden=false;fallback.focus();fallback.select();status.textContent='Select and copy your saved links below.';}
   });
   read();paint();
-  void fetch('/api/discovery/email-list',{cache:'no-store'}).then(response=>response.ok?response.json():{available:false}).then(result=>{available=result.available===true;status.textContent=available?'We’ll email these links to you.':'Email delivery is not available yet. You can copy your saved links.';paint();}).catch(()=>{status.textContent='Email delivery is not available yet. You can copy your saved links.';paint();});
  }
 </script>
