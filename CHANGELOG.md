@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Aligned discovery headings, summaries, metadata, form controls and article/DIY sections with the site’s shared Geist type scale, colours, square corners and spacing.
+
 - Featured discovery cards have roomier typography and a generated Norm scene in place of the paper placeholder. Added responsive artwork, retained prompt/provenance and repeatable illustration guidance for future features.
 
 - Discovery uses the homepage’s left section menu, concrete page copy and a single content column. Removed the editorial strip, directory slogan, redundant right sidebar and inactive voting controls.

@@ -73,6 +73,15 @@
   --viz-axis: #8a8a86;
   --sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Shared type scale; discovery and reference pages use the same roles. */
+  --type-display: clamp(2.6rem, 6vw, 4.6rem);
+  --type-heading: clamp(1.8rem, 3.2vw, 2.6rem);
+  --type-section: clamp(1.5rem, 2.6vw, 2rem);
+  --type-subheading: 1.35rem;
+  --type-body: 1rem;
+  --type-lede: 1.15rem;
+  --type-small: 0.85rem;
+  --type-label: 0.72rem;
 }
 
 * { box-sizing: border-box; }
@@ -81,16 +90,16 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 h1, h2, h3 { font-family: var(--sans); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; margin: 0; }
-h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
-h2 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
-h3 { font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.15; }
+h1 { font-size: var(--type-display); }
+h2 { font-size: var(--type-heading); }
+h3 { font-size: var(--type-subheading); letter-spacing: -0.02em; line-height: 1.15; }
 p { margin: 0 0 0.8rem; }
 .wrap { max-width: 90rem; margin: 0 auto; padding-inline: 1.25rem; }
 .muted { color: var(--muted); }
-.small { font-size: 0.85rem; }
-.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 40rem; margin-top: 1.2rem; }
+.small { font-size: var(--type-small); }
+.lede { font-size: var(--type-lede); color: var(--ink-2); max-width: 40rem; margin-top: 1.2rem; }
 @media (min-width: 52.01rem) { .home-lede { max-width: 28rem; } }
-.eyebrow, .mono-label { font: 500 0.72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink); }
+.eyebrow, .mono-label { font: 500 var(--type-label)/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink); }
 .eyebrow a { text-decoration: none; }
 .num, td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
@@ -331,7 +340,7 @@ dl.facts dt { color: var(--muted); font-size: 0.85rem; }
 dl.facts dd { margin: 0; }
 .flag { background: var(--lavender); padding: 0.6rem 0.9rem; font-size: 0.9rem; margin: 0.5rem 0; }
 article h2 { margin-top: 2.5rem; }
-.page-h2 { margin: 3.5rem 0 1rem; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.page-h2 { margin: 3.5rem 0 1rem; font-size: var(--type-section); }
 .page-h2 + .section-sub { margin-top: 0; }
 .plain-list { margin: 0 0 0.5rem; padding-left: 1.1rem; }
 .plain-list li { margin: 0.15rem 0; }
