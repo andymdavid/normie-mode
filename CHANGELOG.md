@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Clarified the discovery page as AI agent use cases, added catalogue-specific search in the homepage style, simplified category selection and aligned the feature title with the card-heading scale.
+
 - Aligned discovery headings, summaries, metadata, form controls and article/DIY sections with the site’s shared Geist type scale, colours, square corners and spacing.
 
 - Featured discovery cards have roomier typography and a generated Norm scene in place of the paper placeholder. Added responsive artwork, retained prompt/provenance and repeatable illustration guidance for future features.
