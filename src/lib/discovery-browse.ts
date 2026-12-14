@@ -5,6 +5,7 @@ import { tokens } from './search';
 export const AGENTS: Record<string, string> = {
   'chatgpt': 'ChatGPT', 'claude-desktop': 'Claude Desktop', 'openclaw': 'OpenClaw',
   'hermes': 'Hermes', 'gemini': 'Gemini', 'grok-bot': 'Grok Bot',
+  'microsoft-365-copilot': 'Microsoft 365 Copilot', 'contextgate': 'ContextGate', 'agent-s': 'Agent-S',
   'custom': 'Custom agent', 'unspecified': 'Platform unspecified',
 };
 export const CATEGORIES: Record<string, string> = {'everyday-life':'Everyday life','small-business':'Small business'};

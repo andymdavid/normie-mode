@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-11T12:13:02.447Z",
+  "asOf": "2026-12-14T11:01:33.595Z",
   "status": "Drafts for live editorial review; not independently reproduced.",
   "reviews": [
     {
@@ -21,6 +21,54 @@
     {
       "batchHash": "7bcd637c938bba8a7c1e785dfaf1bb1923fb0a82a1bbcd275d922ede9034c8ff",
       "reviewHash": "6cb6cacc38566fa32f98e7cb692a5227eb86c4ba2b1365bbfc934da21d7a7325"
+    },
+    {
+      "batchHash": "97b120915029d6eecf7ef16a04cf4b4b84d34a9307fc0197246b8d610d00bfcb",
+      "reviewHash": "7b6cec0cac9913871e7f050701f9c83cd9494970d49f34b2c90b1418435baac8"
+    },
+    {
+      "batchHash": "18497e2a937d21114b437a3f199216ce067ccc4721773034f1785a16424c1e36",
+      "reviewHash": "91939c7c6541bc77ef6fbe3ef8f674ad56594fef9db20bb2fb21738024c0e1c9"
+    },
+    {
+      "batchHash": "d009ba1d079a661eb72e2955462940acc544652d38d3d7d47f0a6a851268b042",
+      "reviewHash": "c6fdba3fa0406b09f956f2daebf8b37c59670e81418d600101aeb718f4da51f1"
+    },
+    {
+      "batchHash": "1a75d6e9eb75732b45eb25657a1c2ee2a8bef42bf846135c987a46ee6ab35f9c",
+      "reviewHash": "aaf0f84c2323480cf083eca7b9f4b87d44644d2f3fdfdd3a887649e78b51ba82"
+    },
+    {
+      "batchHash": "c27440d67e3e7cee5f8b9eb1c64e7cdb0923b13e16db442c70e79274885ba26c",
+      "reviewHash": "cfa767025697d6540383500b6be4d57f2aeb290077c15bc08955b85dc017aa7b"
+    },
+    {
+      "batchHash": "e18e74e25c3a0e2116b389936dcb33ca70d6e43ea9e783d8dcdcf4bd71c2e5af",
+      "reviewHash": "be9268f0a6e0d9276f796c7afde6f6502499bd06e271bb53db66afb077d075b6"
+    },
+    {
+      "batchHash": "f142abaede6bc6263cfd4f35d0f9ee8f13d04640f4d3f8f1900ff3f3b3c3f8c7",
+      "reviewHash": "42ed2b11a34a39284f88d8c71159b7251c6824b79665e3a2fd3a17d821434377"
+    },
+    {
+      "batchHash": "012d69229e1f585b57c574df7ba44e2b8e8dd7bb16663df24dfa8f83fde08e10",
+      "reviewHash": "ca99bea1b108c588acf89f1252ac6a0dc7c040e0de61fe2af70c78e69e1bc5e7"
+    },
+    {
+      "batchHash": "9a61527dfe01bd89c906692ee59ba8f83cf9c205a271e3d560b0301e91311766",
+      "reviewHash": "cfa78bdc8a65d59fe9ee893f12f1fc1c0f86e66db6a93d527b4e4481c883b70f"
+    },
+    {
+      "batchHash": "c7f22188f971ea13336385bd4e34e174915b7fae3f753cb2c6e342cec2590a64",
+      "reviewHash": "d34b70f30dc57d643584657213835aeb872f51aec9983e027277f2bd0b3fb7cb"
+    },
+    {
+      "batchHash": "04a76527256cb7f10589b4cc19ea34d07e3337780529009c4d1a368e2d6da371",
+      "reviewHash": "1ae0931d8a03eb1771badda75f2a9c541ef36b359b919aebc3953d9cacdfbb84"
+    },
+    {
+      "batchHash": "d36e5199e0c14ca5edb80035a7c5f6ccb1f955a6171136b423813dcf2cfce37d",
+      "reviewHash": "bcb4303a87eea532e4e354a9a5a43f72d55c70f38cf68aa5909567234f7257a3"
     }
   ],
   "items": [
@@ -253,6 +301,606 @@
           "author": "Vlad Cealicu",
           "kind": "first-person",
           "publishedAt": "2026-10-16"
+        }
+      ]
+    },
+    {
+      "id": "caylin-lo-household-scheduling",
+      "revision": 1,
+      "title": "Coordinate family visits and dinner invitations with an AI assistant",
+      "summary": "Caylin Lo wanted help arranging plans with family and friends. She gave an AI assistant access to two calendars and a household email so it could check availability, email people and send calendar invitations.",
+      "audience": "everyday-life",
+      "tools": [
+        "Saige, Lo’s configured AI agent",
+        "Household email and two calendars"
+      ],
+      "context": "Lo configured an agent she called Saige for the household scheduling role.",
+      "steps": [],
+      "mechanism": "Lo created a dedicated household email account, gave Saige access to her and her husband’s calendars, and supplied a contact list. Saige could edit and add to the list when they forwarded emails. She enabled Saige to check their availability, email people on their behalf and send invitations.",
+      "result": "Lo says that in one week Saige coordinated dinner with a friend and sent an invitation once the logistics were confirmed. It also confirmed a family visit and sent an invitation, contacted friends about meeting and surfaced emails needing a response. After seeing a one-hour restaurant happy-hour block, Saige scheduled something immediately afterward, without realistic time to get to the next location. Saige also sent her too many updates. When she forwarded an email thread and requested an invitation for the dates and times in it, Saige could not read the thread or send the invitation. She concluded it was not yet reliable enough for the household role.",
+      "requirements": [
+        "Access to the relevant calendars, household email and contacts."
+      ],
+      "limitations": [
+        "The account is self-reported; complete setup instructions and message approval rules are unspecified."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "I Promoted My AI Agent to Run My Household. It's Trying... I Think.",
+          "url": "https://caylin.substack.com/p/i-promoted-my-ai-agent-to-run-my",
+          "author": "Caylin Lo",
+          "kind": "first-person",
+          "publishedAt": "2026-04-08"
+        }
+      ]
+    },
+    {
+      "id": "art-netsvetaev-grocery-cart",
+      "revision": 1,
+      "title": "Fill a supermarket cart from a grocery list with ChatGPT Agent",
+      "summary": "For a typical supermarket order in Paraguay, Art Netsvetaev asked ChatGPT Agent to find milk, bananas, mangoes and potato chips on a Spanish-language grocery website and add them to a cart. He says it found close matches in 12 minutes and stopped before checkout.",
+      "audience": "everyday-life",
+      "tools": [
+        "ChatGPT Agent",
+        "Online supermarket website",
+        "MacOS Notes for the later reusable checklist"
+      ],
+      "context": "The initial list called for one litre of milk, one kilogram of bananas, two mangoes and any potato chips.",
+      "steps": [],
+      "mechanism": "ChatGPT Agent used a browser it controlled to search the store and add items to the cart. After further experiments, Netsvetaev wrote a reusable checklist in a MacOS Notes document. He says an enabled app connection lets ChatGPT load the note when he asks it to run the task. The checklist names the store, a login, a saved products list and seven desired items. He added store product IDs to help the agent find exact products.",
+      "result": "Netsvetaev says the initial four-item order took 12 minutes. The agent returned milk, about 1.08 kg of bananas, two mangoes and chips; he describes the cart as close enough and says it stopped before checkout for user action. He also reports a previous seven-item test that took nine minutes. During his experiments, he encountered server errors, pop-ups, verification challenges and changing page controls. The article does not establish that every item in the later checklist was added in a completed run.",
+      "requirements": [
+        "The later checklist used a store account, saved products list and an enabled Notes app connection."
+      ],
+      "limitations": [
+        "These are the author’s 2025 observations, not an independently verified test; price and complete connection instructions are unspecified."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "Using New ChatGPT Agent In a Real Life",
+          "url": "https://netsvetaev.com/blog/ai/using-new-chatgpt-agent-in-a-real-life/",
+          "author": "Art Netsvetaev",
+          "kind": "first-person",
+          "publishedAt": "2025-07-24"
+        }
+      ]
+    },
+    {
+      "id": "school-email-digest-cox",
+      "revision": 1,
+      "title": "Turn school emails and messages into a daily digest",
+      "summary": "Geoff Cox and his wife were keeping up with messages from two schools. He set up a bot to read school emails and TalkingPoints messages, check his calendar and email them a digest of what needs attention.",
+      "audience": "everyday-life",
+      "tools": [
+        "Grok Bot",
+        "Gmail",
+        "TalkingPoints",
+        "Google Calendar"
+      ],
+      "context": "Cox and his wife Mimi have two children at different schools. Schools, teachers and other groups sent several messages a day, sometimes sending the same notice once for each child. TalkingPoints, a separate app for school announcements and teacher messages, added messages that did not arrive by email. Cox counted roughly 200 school emails over six weeks, before counting that app.",
+      "steps": [],
+      "mechanism": "Each afternoon the bot reads new school mail in Gmail and messages in TalkingPoints, follows links to full newsletters and groups the digest by school. It puts must-dos first, removes duplicate notices and leaves out sports mail. For each event, it gives a time or says the time was not listed. It checks Google Calendar: an existing must-do is marked as already on the calendar; otherwise the digest supplies a link for a parent to add it. A Saturday email looks ahead, and nothing is sent when there is nothing new. The bot sends from its own Gmail account to the couple’s shared mailing list. It does not reply to school messages or create, change or delete calendar events.\n\nGrok Bot runs the bot on a cloud computer with a browser, where it stays signed in to TalkingPoints. When the sign-in expires, Cox takes over the screen and enters a code sent to his phone. After a weekly email silently skipped TalkingPoints, he added a rule to put a warning at the top if it cannot be checked. The bot also calculates weekdays from dates after mixing them up, and a small program checks email formatting before sending. A written profile records the bot’s instructions, access and lessons in a folder that tracks changes. Cox can review proposed changes.",
+      "result": "Cox says the bot sent 44 digests from September 9 to October 20, including five corrections or second versions. He estimates it saves him 30–45 minutes of reading each week. He says it found an event posted only in TalkingPoints and flagged conflicting dates for a family night.",
+      "requirements": [
+        "A custom scheduled bot with access to school email and TalkingPoints, a calendar to check, and a separate account to send the digest."
+      ],
+      "limitations": [
+        "The family’s real digests are private; the example in the article is made up. The reported outcomes have not been independently verified."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "I built an AI bot to read our kids' school email. Here's what I'd tell you before you build one.",
+          "url": "https://dev.to/redgeoff/i-built-an-ai-bot-to-read-our-kids-school-email-heres-what-id-tell-you-before-you-build-one-42me",
+          "author": "Geoff Cox",
+          "kind": "first-person",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "id": "movie-date-night-schwartz",
+      "revision": 1,
+      "title": "Book movie tickets and send childcare invitations",
+      "summary": "Eric Hal Schwartz wanted a Superman date night with his wife and time to drop their child with her parents. He asked ChatGPT Agent to buy two theater tickets, mark the movie and childcare times on the calendar and make an invitation for his wife.",
+      "audience": "everyday-life",
+      "tools": [
+        "ChatGPT Agent",
+        "Calendar",
+        "Theater website",
+        "Slides"
+      ],
+      "context": "Schwartz wanted an evening at a theater he and his wife liked, with time in the calendar to drop their child off with her parents. He gave the agent the film, Saturday evening and theater, and asked it to make an invitation for his wife.",
+      "steps": [],
+      "mechanism": "The agent asked which showing and seats he preferred, then opened the theater’s website and selected two seats. Schwartz corrected the theater the agent initially identified. At payment it paused for him to enter his account details and asked him to confirm the purchase. With his calendar connected, it made an event and asked whom to invite; he supplied his wife’s and parents-in-law’s email addresses. The agent asked whether to make a separate babysitting event. He agreed, and it created the event and sent accompanying emails. It also made an invitation graphic in a slideshow.",
+      "result": "Schwartz says the tickets were purchased and the whole exercise took under ten minutes. He found the invitation wording excessive.",
+      "requirements": [
+        "Access to ChatGPT Agent, the theater booking site and a connected calendar; the author entered account details at payment."
+      ],
+      "limitations": [
+        "This was one journalist’s test; the account does not establish that the parents accepted the childcare invitation."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "I tried using ChatGPT Agent to plan a date night, and it worked surprisingly well",
+          "url": "https://www.techradar.com/computing/artificial-intelligence/i-tried-using-chatgpt-agent-to-plan-a-date-night-and-it-worked-surprisingly-well",
+          "author": "Eric Hal Schwartz",
+          "kind": "first-person",
+          "publishedAt": "2025-07-18"
+        }
+      ]
+    },
+    {
+      "id": "matt-shop-support-email-drafts",
+      "revision": 1,
+      "title": "Draft customer replies from email threads and shop order history",
+      "summary": "Matt runs three online shops and needs to answer customer enquiries using the conversation and order history. His agents read both and draft a reply in the existing email thread for him to review and authorize sending.",
+      "audience": "small-business",
+      "tools": [
+        "Matt’s custom HQ system",
+        "WooCommerce"
+      ],
+      "context": "Matt’s three online stores use WooCommerce to take orders. He built a custom system for the shops, with agents that can read customer email threads and retrieve order history. Its dashboard and shared agent memory are private.",
+      "steps": [],
+      "mechanism": "For a support enquiry, an agent reads the whole email thread and retrieves the customer’s order history from the store. It puts a short, plain reply in the existing thread. For a warranty problem, Matt instructs it to ask questions in the first reply without offering a replacement upfront. Matt reads the draft, changes it if needed and explicitly says send. If the price or shipping method changes, he says the old approval expires and the draft returns to him. A safeguard on his machine blocks customer emails promising money or product until he approves the exact text.",
+      "result": "Matt describes this as his support routine, but gives no individual customer exchange or measured support outcome. He says he introduced draft-first approval in April 2026 after an agent said he had 201 unread emails when the actual count was 15. Separately, a local model he tried for sorting email scored 75.5% and classified real customers as junk. He does not say how many messages were in that test or explain its method.",
+      "requirements": [
+        "A custom system able to read customer email threads and retrieve store order history; the source does not explain the connection or permissions."
+      ],
+      "limitations": [
+        "The source does not provide a complete setup, cost or setup time.",
+        "The account is self-reported and the author also offers AI development work. The extent of the safeguards across all sending routes is not established."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "HQ: the AI system that runs my shop",
+          "url": "https://github.com/nicedreamzapp/how-my-shop-runs",
+          "author": "nicedreamzapp (Matt; surname unknown)",
+          "kind": "first-person",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "id": "dominic-support-email",
+      "revision": 1,
+      "title": "Answer app support emails using product notes and help articles",
+      "summary": "Solo app developer Dominic Rodemer was spending hours each week answering repeat support questions. He built a program to read incoming emails, use product notes and help articles to write and send some replies, and forward other enquiries to him or configured addresses.",
+      "audience": "small-business",
+      "tools": [
+        "Custom email-processing program",
+        "AI language model",
+        "PDF Pro help site"
+      ],
+      "context": "His inbox also received bug reports, refund requests, feature requests and messages meant for other companies. Rodemer says that after writing many similar replies, his responses became terse and unhelpful. His program runs on a schedule, processes unread emails one at a time and files each original.",
+      "steps": [],
+      "mechanism": "The program connects to his email inbox and asks an AI model to sort each message by purpose. Rodemer says he originally combined sorting and answering, but the model treated vague sales pitches and misdirected enquiries as support because it found related material in the product notes. He split the calls so the sorter sees only the email. For support, a separate model call receives the email, a product-specific file of answers and policies, and earlier messages in the conversation. The notes include pricing information to help identify charges for another company’s app, and a list of unavailable features after the agent had claimed some existed. PNG and JPG screenshots are also sent to the model within size limits. The program preserves attachments for human review; PDFs and other non-image files are not sent to the model.\n\nFor one app, the model can choose to search the PDF Pro help site and retrieve articles before writing an answer, within a limit of ten rounds of tool use. It can include article links in the reply. The program stores incoming and outgoing messages locally, so later replies and forwarded conversations include their history.\n\nThe model supplies a confidence score, an estimate of its own certainty. Rodemer describes the program sending an answer automatically above 0.7 and asking the customer for clarification below 0.7; he does not specify what happens exactly at 0.7. An explicit escalation sends the conversation to him, including when the information sources do not cover the question or a user suspects they are talking to AI. For other categories, the code routes messages to addresses Rodemer configured. A second refund request from the same sender routes to him.",
+      "result": "After running it for a while, Rodemer says the agent handles routine support and he handles edge cases. His program puts messages from blocked senders into a folder without processing them. Contact-form submissions shared a no-reply sender address, so when he blocked that address, later submissions were also blocked. He changed the check for contact-form messages to use the reply address, the address intended for replies. He designed the program to forward errors to him with details.",
+      "requirements": [
+        "A custom program with access to the support mailbox and model service, configured routing addresses, and maintained product notes.",
+        "The help-search connection described is specific to one of Rodemer’s apps."
+      ],
+      "limitations": [
+        "The source does not identify an exact model version, workflow cost, setup time, or complete installable implementation.",
+        "The account has no inspectable run logs or independently verified outcome; confidence thresholds and routing are described behavior, not guarantees."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "How I Built an AI Agent to Handle My Support Email",
+          "url": "https://blog.dominicrodemer.com/how-i-built-an-ai-agent-to-handle-my-support-email/",
+          "author": "Dominic Rodemer",
+          "kind": "first-person",
+          "publishedAt": "2026-02-12"
+        }
+      ]
+    },
+    {
+      "id": "toki-shinkansen-work-booth",
+      "revision": 1,
+      "title": "Reserve a Shinkansen seat and a station work booth",
+      "summary": "TOKI wanted a Shinkansen high-speed train seat from Tokyo to Hamamatsu and a station work booth for an hour after arrival. He asked ChatGPT Agent mode to book the train and reserve the booth starting ten minutes after the train arrived.",
+      "audience": "everyday-life",
+      "tools": [
+        "ChatGPT Agent mode",
+        "EXPRESS Reservation",
+        "EXPRESS WORK"
+      ],
+      "context": "He requested a train departing after 3 p.m. that day through EXPRESS Reservation, followed by a booth at Hamamatsu Station through EXPRESS WORK. Agent mode can operate websites in a browser while a person watches and takes over when needed.",
+      "steps": [],
+      "mechanism": "The agent clicked the train site’s login button, encountered page errors and asked TOKI to log in. TOKI reached a login page and entered his ID and password, but he got an error because the agent had switched to Smart EX, a different service. He then searched for EXPRESS Reservation, where he was a member, and logged in again. He returned control to the agent, which found the destination and reached the reservation button. Before completing the train booking, it moved to the booth site and handed control back for another login. When TOKI tried to finish the train reservation first, the session had expired and the site no longer recognized his login.\n\nAfter he logged into EXPRESS WORK and returned control, the agent found Hamamatsu and the right time but chose tomorrow rather than today. The agent reported no suitable continuous one-hour slot and asked how to proceed. TOKI ended the attempt.",
+      "result": "TOKI says he later made both reservations himself. He reports 20 minutes for the agent attempt and 2 minutes 30 seconds for his own operation; those figures describe this attempt, not a general benchmark. His suggestion that different instructions might have changed the result was not tested.",
+      "requirements": [
+        "Access to ChatGPT Agent mode and the reservation sites; account login for the bookings."
+      ],
+      "limitations": [
+        "The account is a self-reported test and its captured English text is AI-translated. The attempt date and full video trace are not established.",
+        "The wrong booth date makes the reported availability unsuitable as evidence for the requested day."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "[Generative AI Utilization] Impressions of Using ChatGPT Agent Mode [Verification]",
+          "url": "https://note.com/systemdev/n/n897a42e9deda?hl=en",
+          "author": "TOKI",
+          "kind": "first-person",
+          "publishedAt": "2025-11-10"
+        }
+      ]
+    },
+    {
+      "id": "dreic-gmail-receipt-pdfs-to-spreadsheet",
+      "revision": 1,
+      "title": "Turn Gmail receipt PDFs into spreadsheet rows",
+      "summary": "John Dreic received receipts by email that his accountant wanted in a spreadsheet and his bookkeeping app needed as PDFs. He says he built an agent to read the receipts, record the vendor, date and amount in Google Sheets, and file the original PDFs in Google Drive.",
+      "audience": "small-business",
+      "tools": [
+        "ContextGate Workspace Assistant",
+        "Gmail",
+        "Google Drive",
+        "Google Sheets",
+        "Claude Sonnet 4.6"
+      ],
+      "context": "Dreic’s inbox held receipts for subscriptions, hotels and other expenses. His accountant wanted a spreadsheet, while his bookkeeping app needed the original PDFs. He describes the agent on ContextGate’s commercial site, which promotes the platform he used to build it.",
+      "steps": [],
+      "mechanism": "Dreic says he approved connections to Gmail, Google Drive and Google Sheets. He made a Gmail label, Paper Trail/Inbox, and a filter that applies this message tag to receipts from his usual senders. His instructions request a watch on that label to start processing; the article does not specify exactly which events trigger it. A separate check blocks messages without the label before the AI processes their receipts.\n\nOnce allowed, the agent reads the PDF attachments and extracts the vendor, date, amount, currency, category, value added tax (VAT) and a confidence score. It adds spreadsheet rows and archives the PDFs in Drive. His instructions route scores of at least 0.85 to Ready to post and lower scores to Needs review with a note. They also request filing PDFs under Paper Trail/Originals/<YYYY-MM>/ and replacing the inbox label with Processed or Review. The score is the agent’s estimate of certainty, not proof a field is correct. Dreic says the agent had access to eight actions across Gmail, Drive and Sheets.",
+      "result": "Dreic reports testing a five-page PDF containing four real receipts and one deliberately faded Joe’s Cafe receipt for £8.50 with no clear date. He says the four real receipts went to Ready to post, while the faded one went to Needs review with an unclear-date note. This is a small self-reported test; the account does not establish how often the full email-to-archive flow was used or whether all extracted fields were checked.",
+      "requirements": [
+        "ContextGate access and approved connections to Gmail, Google Drive and Google Sheets.",
+        "A receipt label, a label watch and a separate gate, plus destinations for spreadsheet rows and original PDFs. The article does not explain complete connector, watch or gate configuration."
+      ],
+      "limitations": [
+        "Exact connector permissions and the author’s actual review practice are not established."
+      ],
+      "tryYourself": {
+        "tool": "ContextGate Workspace Assistant",
+        "prerequisites": [
+          "ContextGate access and Gmail, Google Drive and Google Sheets accounts that can be connected.",
+          "A dedicated Gmail receipt label, sample receipt PDFs, a spreadsheet and a Drive folder for the originals."
+        ],
+        "setup": [
+          "Create a Gmail label (a tag on a message) and a filter that applies it to receipt messages from your usual senders. Request a watch on that label to start processing and a separate check that blocks untagged messages before the AI processes receipts. Approve the connections. The article does not explain complete connection, watch or gate configuration; a prompt alone does not establish that they work.",
+          "Use sample receipts without sensitive information. Prepare Ready to post and Needs review destinations and a folder for the originals."
+        ],
+        "resources": [
+          {
+            "label": "John Dreic’s original account and prompt",
+            "url": "https://www.contextgate.ai/articles/i-built-an-ai-agent-that-turns-gmail-receipts-into-a-spreadsheet/"
+          }
+        ],
+        "prompts": [
+          {
+            "label": "Adapted request for the Workspace Assistant",
+            "text": "Build a receipt-record agent in ContextGate. Set a Gmail watch on the message tag [LABEL] to start processing, and add a separate check that blocks messages without [LABEL] before AI receipt processing. For eligible messages, read each PDF receipt and extract vendor, date, amount, currency, category, value added tax (VAT) and a confidence score. Add rows to [SPREADSHEET]: use [READY TAB] for scores of at least 0.85 and [REVIEW TAB] with a note for lower scores. Archive the PDFs in [DRIVE FOLDER] and update Gmail labels as processed or review. Restrict available actions to those needed. Explain what connection and configuration steps I need to complete."
+          }
+        ],
+        "expectedOutput": "If the configured flow works, look for receipt rows in the appropriate spreadsheet tab or tabs, depending on the sample and scores, and original PDFs in the Drive folder. Both tabs need not contain rows.",
+        "reviewBefore": [
+          "Inspect the connections and permissions before activating the flow.",
+          "Using sample messages, check that the label watch starts processing and that the separate check blocks messages without the label before AI receipt processing.",
+          "Compare every extracted field, including rows marked ready, with its original receipt before using it for accounting or filing decisions."
+        ],
+        "basis": "editorial-adaptation",
+        "sourceIds": [
+          "contextgate-john-dreic-gmail-receipts"
+        ],
+        "verification": {
+          "status": "not-tested"
+        }
+      },
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "I built an AI agent that turns Gmail receipts into a spreadsheet — automatically",
+          "url": "https://www.contextgate.ai/articles/i-built-an-ai-agent-that-turns-gmail-receipts-into-a-spreadsheet/",
+          "author": "John Dreic",
+          "kind": "first-person",
+          "publishedAt": "2026-05-02"
+        }
+      ]
+    },
+    {
+      "id": "talos-match-supplier-invoices",
+      "revision": 1,
+      "title": "Match supplier invoices and card payments in Exact Online",
+      "summary": "Benjamin Naderi’s startup spent time chasing supplier invoices and matching foreign-currency purchases to euro payments. He built Talos to collect invoice documents, read their supplier, date, amounts, currency and tax, and record purchases with PDFs and matched payments in Exact Online, the company’s bookkeeping software.",
+      "audience": "small-business",
+      "tools": [
+        "Talos custom agent",
+        "Exact Online",
+        "Private language model in company cloud"
+      ],
+      "context": "Supplier invoices arrived as attachments, email text, links, portals or through colleagues. Each teammate, including Naderi, spent about an hour a week searching for and forwarding invoices. Their books were in euros, so a foreign-currency invoice and its bank payment showed different amounts.",
+      "steps": [],
+      "mechanism": "Talos reads email only from a maintained supplier list, identifies suppliers in forwarded messages, turns linked pages into PDFs and archives documents in cloud storage. A private language model in the company’s EU cloud checks whether each document is an invoice to the business and extracts supplier, date, amounts, currency and VAT (value added tax).\n\nTalos uses prior bookings to select the journal (a bookkeeping record), expense account and VAT treatment. The agent chooses and runs tested programs to post the purchase with its PDF in Exact Online and match payments; the programs perform the matching. For a foreign-currency invoice it books the euro amount charged by the bank.\n\nCard purchases could be in different currencies, while the bank showed only one card-company withdrawal for the month. A separate card account in Exact holds the individual purchases in euros, each paired with its invoice; Talos checks statement lines against the statement totals, and the bank withdrawal settles the card account. For PayPal purchases, confirmation emails supply the supplier and the amounts in the original currency and euros; Naderi did not build a PayPal integration.\n\nNaderi ran each program by hand before handing it to the agent; the team shadows its decisions. Before changing the books, commands can preview a change and run without committing it. Talos logs its decisions and reads changes back from Exact to confirm they landed. The mailbox reader cannot write to Exact; an unclear write waits for a person. Staff still download invoices that only exist behind supplier logins.",
+      "result": "Naderi reports 80–90% less manual work in the bookkeeping software and two to three hours saved weekly; these are self-reported, not independently measured.",
+      "requirements": [
+        "Custom cloud programs, supplier email access and an Exact Online connection",
+        "A maintained supplier list and staff to retrieve login-only invoices"
+      ],
+      "limitations": [
+        "The account does not establish error rates, exact model versions or running costs."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "The job nobody wanted: how I automated our bookkeeping and invoice matching",
+          "url": "https://bnaderi.com/posts/talos-agentic-bookkeeper/",
+          "author": "Benjamin Naderi",
+          "kind": "first-person",
+          "publishedAt": "2026-10-09"
+        }
+      ]
+    },
+    {
+      "id": "himadri-sen-meeting-prep",
+      "revision": 1,
+      "title": "Prepare a one-page sales brief from customer records and web research",
+      "summary": "Sales representatives had to piece together customer history and company news before calls. Consultant Himadri Sen built an assistant to read customer records, research the company and send them a one-page brief with suggested talking points.",
+      "audience": "small-business",
+      "tools": [
+        "AI agent",
+        "Customer-record system",
+        "Calendar",
+        "Web research"
+      ],
+      "context": "Sen says the team’s 16 sales representatives had to search customer records, company websites, LinkedIn, news, emails and call notes before external calls. He estimates preparation took 15 minutes per call and says representatives often skipped it. He shadowed three representatives to see which sources they used, designed a one-page template with the sales lead, and says he piloted the system with four representatives for two weeks before rolling it out.",
+      "steps": [],
+      "mechanism": "When an external meeting is scheduled, the calendar starts the assistant. It matches the attendee to an account and chooses what to retrieve from connected customer records and web research. It gathers deal stage, past activities, notes, open tasks and contacts, then adds company information such as news, funding, leadership changes and relevant job postings. The assistant combines these inputs in a one-page brief containing an account snapshot, recent signals, stakeholders, past calls and emails, risks, open questions and suggested talking points. The assistant refreshes the information shortly before the call and sends the brief through Slack or email with a link to the customer record. Representatives review the brief and lead the call.\n\nSen says early briefs sometimes invented facts or matched attendees to the wrong company. He responded by requiring a source for each claim, restricting the assistant to retrieved information and flagging gaps. He also added email-domain matching and a confidence check, with a note when the match is uncertain. The account does not establish whether these changes eliminated errors.",
+      "result": "Sen reports that preparation fell from 15 minutes to two minutes per call and that the team saved 28 hours per week. He also reports that the share of calls with a prepared brief rose from 35% to 100%. These results are self-reported and the measurement method is not supplied.",
+      "requirements": [
+        "A custom system connected to customer records and web research, with a calendar trigger and delivery through Slack or email; customer-record access must respect existing permissions."
+      ],
+      "limitations": [
+        "Sen sells related consulting. The exact model, applications, connectors, cost and original brief are not supplied, and the reported results and fixes are not independently verified."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "Meeting Prep AI Agent: How I Saved a RevOps Team 28 Hours Every Week",
+          "url": "https://himadrisen.com/meeting-prep-ai-agent/",
+          "author": "Himadri Sen",
+          "kind": "first-person",
+          "publishedAt": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "matt-vickers-advisory-agent",
+      "revision": 1,
+      "title": "Hear a client briefing before a call and review record changes afterward",
+      "summary": "Matt Vickers wanted client history ready for advisory calls and records kept up to date afterward. His agent gathers client records, emails, past call transcripts and calendar details into a voice briefing, then proposes contact links and relationship-history updates after the meeting.",
+      "audience": "small-business",
+      "tools": [
+        "AI agent",
+        "Client-record system",
+        "Calendar",
+        "Email"
+      ],
+      "context": "Vickers built the agent for his advisory practice. It runs persistently in an isolated environment.",
+      "steps": [],
+      "mechanism": "Before each call, the agent gathers client-record history, emails, written records of past calls and calendar context. Vickers receives a voice briefing on his way to the meeting. Afterward, it extracts contacts from the meeting transcript and proposes links to existing records and updates to relationship histories. Vickers says every client-record change needs his approval before it is written, including changes to existing records. He also reviews anything the agent sends.",
+      "result": "Vickers describes this as part of his practice. Across his broader work, he reports saving five to ten hours a week and more than 60% growth in booked advisory revenue over two weeks. The post does not measure the effect of the briefing or record updates on those results.",
+      "requirements": [
+        "Access to client records, email, past transcripts and calendar information; configuration is unspecified."
+      ],
+      "limitations": [
+        "The post provides no sample briefing or record change, independent outcome evidence, named agent implementation, connection setup, error rate or cost. Its publication date is unknown."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "An agent for an advisory practice",
+          "url": "https://www.linkedin.com/posts/mattvickers_two-weeks-ago-i-started-building-an-ai-agent-activity-7436846659155775488-0XMY",
+          "author": "Matt Vickers",
+          "kind": "first-person",
+          "publishedAt": null
+        }
+      ]
+    },
+    {
+      "id": "zhuo-sheng-weekly-reporting",
+      "revision": 1,
+      "title": "Send a weekly warranty insurance report with supporting figures",
+      "summary": "Zhuo Sheng rebuilt a weekly warranty insurance reporting workflow: an agent collects business figures, writes an emailed report and prepares supporting data and reasoning that a second assistant can use for colleagues’ follow-up questions.",
+      "audience": "small-business",
+      "tools": [
+        "GitHub Copilot",
+        "Microsoft 365 Copilot",
+        "Python"
+      ],
+      "context": "Sheng works in a regulated enterprise in warranty insurance, where sensitive business data could not be sent freely to external models. A colleague’s earlier Python program collected the figures, passed them to a language model running on a MacBook for commentary, and emailed the report. Sheng rebuilt that sequence using GitHub Copilot and Microsoft 365 Copilot, tools the company already paid for.",
+      "steps": [],
+      "mechanism": "The reporting agent first collects facts, then develops insights, and finally formats the email. Separate code checks key figures. Alongside the report, the agent prepares a supporting pack with deeper analysis, observations, data and the reasoning behind the highlights.\n\nA second assistant in Microsoft 365 Copilot can use that pack to answer a colleague who wants more detail. Sheng describes breaking a headline down by product, partner or category, and says the assistant can write and run Python code to calculate a comparison or make a chart. Instructions tell the assistant to use the supplied context, calculate additional figures where needed, avoid guessing about business changes and escalate when confidence is low. Sheng says he is adding a structured escalation log to record unanswered questions and missing context; its deployment is not established.",
+      "result": "Sheng reports that the system had run in production for two weeks. He says colleagues who reviewed the reports preferred the new version and praised the follow-up assistant. The article does not provide the reports or actual follow-up exchanges; a systematic evaluation was still on his list of future work.",
+      "requirements": [
+        "Access to the enterprise reporting data and configured reporting and follow-up assistants."
+      ],
+      "limitations": [
+        "The current system sees only four weeks of history. Sheng warns that, in warranty insurance, a seasonal spike around an iPhone launch or Black Friday can therefore look unusual. The article does not provide the confidential data, detailed configuration or permissions."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "What I learned building AI agents inside a regulated enterprise",
+          "url": "https://www.linkedin.com/pulse/what-i-learned-building-ai-agents-inside-regulated-enterprise-sheng-rzfte",
+          "author": "Zhuo Sheng",
+          "kind": "first-person",
+          "publishedAt": "2026-05-12"
+        }
+      ]
+    },
+    {
+      "id": "michael-rouveure-gobriefed",
+      "revision": 1,
+      "title": "Prepare a fund meeting brief from relationship notes and company research",
+      "summary": "Before external calls, Black Matter VC founder Michael Rouveure spent time checking relationship notes, company developments and an attendee’s role. He built GoBriefed to gather those details and email him a one-page brief with suggested talking points an hour before each call.",
+      "audience": "small-business",
+      "tools": [
+        "GoBriefed",
+        "Affinity",
+        "LinkedIn",
+        "Perplexity",
+        "Claude",
+        "Postmark"
+      ],
+      "context": "The fund already kept its relationship records in Affinity.",
+      "steps": [],
+      "mechanism": "GoBriefed reads the day’s calendar and skips internal standups, one-on-ones and pipeline reviews. For each external attendee, it pulls recent notes, deal stage and relationship owner from Affinity. It adds the person’s current role and recent moves from LinkedIn; Perplexity supplies company research with links to sources. Claude combines the material into a one-page brief and suggests three talking points tied to the fund’s investment thesis: the ideas that guide what it invests in. Postmark emails the brief an hour before the call.",
+      "result": "Rouveure says he uses and reads the briefs himself. He warns that web research and citations can be wrong, especially for obscure, recently funded companies, so a person needs to read the brief before the call. His account supplies no actual brief or independent measurement of accuracy or time saved.",
+      "requirements": [
+        "A calendar, Affinity relationship records and access to GoBriefed and the research and email services described; the article does not provide a complete connection setup."
+      ],
+      "limitations": [
+        "Rouveure sells the product and implementation services. In his 7 October 2026 article, he described invite-only access as free for design-partner funds and a future price of $29 per user per month after opening. Current access and pricing are unverified."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "How I Built GoBriefed to Automate Meeting Prep",
+          "url": "https://www.blackmatter.vc/lab/how-i-built-gobriefed-to-automate-meeting-prep",
+          "author": "Michael Rouveure",
+          "kind": "first-person",
+          "publishedAt": "2026-10-07"
+        }
+      ]
+    },
+    {
+      "id": "nate-harlow-business-reports",
+      "revision": 1,
+      "title": "Build a weekly report from Stripe revenue, website traffic and sales leads",
+      "summary": "Nate Harlow says compiling his weekly business report from six services took over two hours, and he sometimes skipped it. He handed an agent the job of gathering Stripe revenue, Google Analytics website traffic and HubSpot sales leads, then preparing a Google Doc for him to review.",
+      "audience": "small-business",
+      "tools": [
+        "Agent-S",
+        "Stripe",
+        "Google Analytics",
+        "HubSpot",
+        "Gmail",
+        "LinkedIn",
+        "Asana",
+        "Google Docs"
+      ],
+      "context": "Harlow wanted a consistent view of his business without spending Monday morning copying figures from dashboards. He wrote a plain-English brief specifying the figures to collect from each service and designed a report template with a summary, key figures, unusual changes, recommended actions and raw numbers.",
+      "steps": [],
+      "mechanism": "Agent-S gives the agent its own computer and browser. The accounts were already connected for other work. The agent logs into the six services, collecting revenue from Stripe, website traffic from Google Analytics and sales leads and deal movements from HubSpot. It also checks client emails in Gmail, LinkedIn activity and project status in Asana. Scheduled for 11 p.m. on Sunday, it compares figures and prepares a formatted Google Doc for his inbox on Monday. It flags unavailable sources. Harlow says the first two reports had accurate data but generic suggestions, so he noted what was useful, what was noise and what was missing after each report. He says the quality improved by the third week.",
+      "result": "Harlow shares a report excerpt with numbers modified for privacy: it flags three deals stuck at the proposal stage for at least 18 days and recommends direct outreach. He says he now spends five to ten minutes reviewing the report and estimates saving about eight hours a month. These figures and the reported business effects are his own account and have not been independently verified. He decides what to do with the recommendations.",
+      "requirements": [
+        "An Agent-S subscription, scheduled tasks, previously connected business accounts and a destination for the report."
+      ],
+      "limitations": [
+        "The agent recommended investigating refund patterns and tightening the refund policy after Harlow had deliberately refunded an unhappy client. He now adds notes about decisions the figures alone do not explain. He also turned off analysis of individual email tone after misleading flags and treats correlations as hypotheses.",
+        "Harlow says expired sessions and changed data definitions required maintenance: he had to reauthenticate Stripe twice. The account promotes Agent-S and his own automation content; a subscription is required, but its price and the account connection procedure are not established."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "My AI Agent Now Writes My Weekly Business Reports",
+          "url": "https://nateautomates.com/blog/ai-agent-data-analysis-reporting/",
+          "author": "Nate Harlow",
+          "kind": "first-person",
+          "publishedAt": "2026-06-25"
+        }
+      ]
+    },
+    {
+      "id": "onlycfo-prepaid-reconciliation",
+      "revision": 1,
+      "title": "Check prepaid expenses and prepare a journal-entry file",
+      "summary": "For the month-end close, OnlyCFO built an agent to read current prepaid account activity, update a copy of the previous month’s supporting spreadsheet and prepare a journal-entry file for the team to review.",
+      "audience": "small-business",
+      "tools": [
+        "Slack",
+        "Claude",
+        "Accounting system connector",
+        "Shared drive connector",
+        "Spreadsheet"
+      ],
+      "context": "Prepaid expenses are expenses paid ahead and recognised over the period they cover. At month-end, the team reconciles them by checking accounting records against a supporting spreadsheet, known as a workpaper. The team previously copied the prior workpaper, downloaded account activity, updated the spreadsheet and created a file for uploading the entry. The article does not specify exactly how the checks are performed.",
+      "steps": [],
+      "mechanism": "The author wrote reusable instructions for the agent’s inputs, rules, outputs and exceptions, with changeable settings in a separate file. Those settings include prepaid account codes, supplier coding, a significance threshold, the partial-month convention and who receives notifications. One connection lets the agent read current-period activity for the specified accounts in the accounting system; another lets it read and create workpapers in a shared drive. The article does not identify the systems or connection settings.\n\nOnlyCFO starts the job with a Slack command such as /prepaid April, or a request in Claude. The agent finds the previous workpaper and copies it into the current close folder. Using the current account activity, it updates the copied spreadsheet: it adds new prepaid items and another month of expense calculations, carrying forward the formulas. It prepares a journal-entry CSV, a simple table file for accounting review, then posts a Slack digest with the workpaper and file and tags the preparer.\n\nThe preparer reviews the work and fixes flagged issues in the workpaper. A check mark in the Slack thread tells the agent to reread the corrected files; it updates them and posts a follow-up for a separate reviewer, who provides final sign-off. The agent does not automatically post the accounting entry, and the source does not say who ultimately posts it. For a recurring issue, the author may update the instructions or settings.",
+      "result": "OnlyCFO reports that human work fell from about two hours to five minutes after the team iterated on the instructions and settings. The first reconciliation took longer. The timing is a self-report and has not been independently verified.",
+      "requirements": [
+        "Access to current accounting records and shared workpapers through connectors.",
+        "Custom workflow instructions and settings for accounts, coding, thresholds, partial months and routing."
+      ],
+      "limitations": [
+        "The employer and its size, actual accounting system and shared drive, model version, connector permissions, costs and error rates are unknown. The article does not provide the actual workpaper, output, instructions or settings files.",
+        "A commenter raises risks from external text, sensitive accounting data and agent actions before human review; the discussion does not establish an incident or resolution.",
+        "The Slack image is AI-generated illustration, not an actual output. OnlyCFO promotes a separate finance AI newsletter, CFOpilot; the article is sponsored by Deel."
+      ],
+      "proposal": {
+        "treatment": "case",
+        "sourceLabel": "Source-reported attempt",
+        "publication": "draft"
+      },
+      "sourceRecords": [
+        {
+          "title": "How I Built AI Agents to Close the Books",
+          "url": "https://www.onlycfo.io/p/building-ai-agents-in-accounting",
+          "author": "OnlyCFO",
+          "kind": "first-person",
+          "publishedAt": "2026-05-15"
         }
       ]
     }

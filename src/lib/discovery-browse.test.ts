@@ -13,12 +13,14 @@ describe('discovery browsing',()=>{
  it('intersects category, agent and search, without counting models as agent platforms',()=>{
   expect(selectItems(items,{...state,agent:'claude-desktop'}).map(c=>c.id)).toEqual(['batchoo-mentoring-sessions']);
   expect(selectItems(items,{...state,agent:'claude-desktop',category:'small-business'})).toEqual([]);
-  expect(selectItems(items,{...state,agent:'custom'})).toHaveLength(2);
+  const custom=selectItems(items,{...state,agent:'custom'}).map(c=>c.id);
+  expect(custom).toEqual(expect.arrayContaining(['mira-investment-document-preparation','jacobo-repair-shop-customer-requests']));
+  expect(custom).not.toContain('batchoo-mentoring-sessions');
  });
  it('uses first-added time for newness, excludes future dates and expires at 14 days',()=>{
   const added='2026-12-11T12:18:15Z',now=Date.parse(added);
   expect(isNew(added,now)).toBe(true);expect(isNew(added,now-1)).toBe(false);expect(isNew(added,now+14*86400000)).toBe(false);
-  expect(selectItems(items,{...state,view:'new'},{},now+15*86400000)).toEqual([]);
+  expect(selectItems([{...items[0],addedAt:added}],{...state,view:'new'},{},now+15*86400000)).toEqual([]);
  });
  it('ranks actual vote counts inside the chosen filters and never promotes nonmatches',()=>{
   const id='batchoo-mentoring-sessions';

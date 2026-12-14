@@ -4,6 +4,16 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Expanded the noindex discovery review catalogue from five to twenty source-backed agent accounts, with job search terms and accurate platform filters. Retained reported failures, human review steps and source limitations.
+
+- Recognize ContextGate, Microsoft 365 Copilot and Agent-S as distinct discovery platforms for reviewed catalogue metadata.
+
+- Completed source and duplicate review of two repaired discovery accounts; prepared a seven-account private seed shortlist and resumed fresh business/work sourcing.
+
+- Recorded a partial discovery catalogue source review and the remaining seeding and audit handoff.
+
+- Started fresh agent-use catalogue seeding with separate writing, editing and evidence review; configured daily seeding supervision and weekly quality audits in the discovery thread. New entries remain subject to editorial review.
+
 - Saved list now opens a modal with direct article links, individual removal and copy-links. Saving no longer interrupts browsing. Removed unavailable email controls from this flow.
 
 - Folded New into the discovery Categories menu and removed the separate View selector. New badges and existing New-view links still open the filtered list.
