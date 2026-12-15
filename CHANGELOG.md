@@ -4,6 +4,9 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Added the ten latest catalogue additions after Featured and renamed the full directory “All use cases”, preserving full-catalogue search and filters.
+- Raised the pre-launch catalogue target to at least 100 substantive reviewed entries, with a separate depth review, source-led repairs for lightweight articles and new v14 discovery instructions.
+
 - Expanded the noindex discovery review catalogue from five to twenty source-backed agent accounts, with job search terms and accurate platform filters. Retained reported failures, human review steps and source limitations.
 
 - Recognize ContextGate, Microsoft 365 Copilot and Agent-S as distinct discovery platforms for reviewed catalogue metadata.

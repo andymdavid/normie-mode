@@ -30,3 +30,8 @@ For the V11 writing path, read [Clarity writing and Humanizer editing](CLARITY_W
 
 
 Practical guidance: follow [Try it yourself](TRY_IT_YOURSELF.md). Apply the same clarity, source fidelity and single Humanizer editing discipline to optional guidance, preserving tool prerequisites, placeholders, links, source/adapted status and truthful testing status. A useful omission is preferable to unsupported setup instructions.
+
+
+## Launch-depth requirement (15 December 2026)
+
+Read [Launch catalogue depth](LAUNCH_DEPTH.md). The launch target is at least 100 substantive reviewed entries. Source fidelity alone is insufficient: preserve available context, access, decision rules, concrete output and reported experience. Diagnose missing evidence versus detail lost in writing, seek original follow-ups where useful, and hold insufficient accounts rather than padding. The independent reviewer must block lightweight full articles even when every sentence is supported. Existing preview and historical review counts are not launch qualification; revisions never increase the unique-entry count. No fixed word minimum is introduced.

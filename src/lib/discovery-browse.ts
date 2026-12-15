@@ -53,3 +53,9 @@ export function validateBrowse(entries:ReviewEntry[]):string[] {
  }
  return errors;
 }
+
+/** Latest means first added to this catalogue, independently of source publication dates. */
+export function latestAdditions<T extends {id:string;addedAt:string}>(items:readonly T[],featuredId?:string,limit=10):T[]{
+ return items.filter(c=>c.id!==featuredId&&Number.isFinite(Date.parse(c.addedAt)))
+  .sort((a,b)=>Date.parse(b.addedAt)-Date.parse(a.addedAt)).slice(0,limit);
+}

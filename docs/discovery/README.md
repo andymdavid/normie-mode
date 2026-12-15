@@ -200,3 +200,8 @@ The directory no longer embeds complete articles in a modal or a JSON template. 
 
 
 Featured-card art direction, production recipe and the current supervised generation boundary are in [Featured illustrations](FEATURE_ARTWORK.md). Reviewed assets are separate from accepted article text and joined by case ID.
+
+
+## Launch-depth selection (v14, 15 December 2026)
+
+The runtime adapter now selects immutable definition v14. Read [Launch catalogue depth](LAUNCH_DEPTH.md): source correctness is necessary but does not excuse a lightweight full article. Research/plan/write/edit/review stages must retain the substantive mechanism and experience, seek original follow-up where useful, and hold thin evidence rather than pad. Independent review can reject for depth alone. The target is100 launch-qualified unique entries, counted after independent and manager source/depth acceptance. Historical v13 runs and the 20-entry preview are not automatically qualified. Definitions v13 and earlier remain unchanged for provenance. Install v14 through the existing runtime command; preserve all other evidence/attestation/draft-only boundaries.
