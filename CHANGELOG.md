@@ -4,6 +4,8 @@ This file records meaningful changes to the Normie Mode product, implementation,
 
 ## Unreleased
 
+- Preserve DeepSeek Flash 1017 as historical evidence after its mutable API alias moved to the 1214 successor; do not transfer scores between versions.
+
 ### Added
 
 - A consolidated release of ten provider-verified model additions including Gemini 4 Argon, current accepted-source snapshots and explicit separation of routine release checks from human review of new editorial advice.

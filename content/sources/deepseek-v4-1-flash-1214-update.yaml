@@ -1,0 +1,9 @@
+id: deepseek-v4-1-flash-1214-update
+title: DeepSeek V4.1 Flash 1214 update
+publisher: DeepSeek
+url: https://api-docs.deepseek.com/updates/
+kind: provider-report
+evidence_class: provider-reported
+published_on: 2026-12-14
+retrieved_on: 2026-12-18
+notes: The provider states its web, app and mutable deepseek-flash API route serve the 1214 successor. This is not a consumer app test or evidence of 1017 availability.

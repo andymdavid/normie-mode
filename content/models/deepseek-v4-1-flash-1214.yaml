@@ -1,0 +1,13 @@
+id: deepseek-v4-1-flash-1214
+family: deepseek
+name: DeepSeek V4.1 Flash 1214
+released_on: 2026-12-14
+lifecycle: current
+verification:
+  status: verified
+  sources:
+    - deepseek-v4-1-flash-1214-update
+summary: DeepSeek says this version serves its web app and mutable deepseek-flash API route. Independent task evidence has not yet been mapped.
+source_ids:
+  epoch: []
+  lmarena: []
