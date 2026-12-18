@@ -284,6 +284,7 @@
   },
   {
    "model": "deepseek-v4-1-flash-1017",
+   "archived_retrieved_at": "2026-12-08T06:16:53.545Z",
    "source_model": "deepseek/deepseek-flash",
    "name": "DeepSeek V4.1 Flash 1017",
    "released_on": "2026-10-17",
